@@ -1,0 +1,1140 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Révisions IFAS</title>
+<meta name="claude:search" content="Site de révision pour élèves aides-soignants : un corps humain en 3D et des planches cliquables ouvrent les fiches de cours de chaque système, avec quiz, situations cliniques, partiel blanc noté sur 20 et répétition espacée. Ressemble à un atlas d'anatomie couplé à des fiches de révision et des QCM.">
+<script>try{const p=JSON.parse(localStorage.getItem('ifas-prefs')||'{}'),r=document.documentElement;r.dataset.host=r.getAttribute('data-theme')||'';if(p.theme&&p.theme!=='auto')r.setAttribute('data-theme',p.theme);if(p.contrast)r.dataset.contrast='1';if(p.font)r.dataset.font='1';if(p.motion===0)r.dataset.motion='off';if(p.size)r.style.setProperty('--z',p.size)}catch(e){}</script>
+<style>
+@font-face{font-family:Signika;font-style:normal;font-display:swap;font-weight:300 700;src:url(fonts/signika-latin-wght-normal.woff2) format("woff2-variations");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Signika;font-style:normal;font-display:swap;font-weight:300 700;src:url(fonts/signika-latin-ext-wght-normal.woff2) format("woff2-variations");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+/* fenêtre des nouveautés */
+#patch,#report{border:0;padding:0;border-radius:20px;max-width:min(560px,calc(100vw - 24px));width:100%;max-height:calc(100vh - 32px);background:var(--paper);color:var(--ink);box-shadow:0 30px 70px -30px #0b152099}
+#patch::backdrop,#report::backdrop{background:#0b1520a6}
+#patch[open],#report[open]{animation:pnIn .35s cubic-bezier(.2,.7,.2,1)}
+@keyframes pnIn{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
+.pn{margin:0;padding:26px 28px 22px;border:2px solid var(--brand);outline:1px dashed color-mix(in srgb,var(--brand) 55%,transparent);outline-offset:-8px;border-radius:20px;max-height:calc(100vh - 32px);overflow:auto}
+.pn h2{font-size:clamp(26px,4vw,32px);margin:2px 0 14px;outline:none}
+.pn h3{font-size:17px;margin:18px 0 8px;color:var(--brand)}
+.pn-date{margin:0;font-size:14px;color:var(--soft)}
+.pn-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.pn-list li{display:grid;gap:1px;padding:9px 12px;border-radius:10px;background:var(--chip);border:1px solid var(--line)}.pn-list li:has(.pn-go){padding:0}.pn-go{display:grid;gap:1px;width:100%;text-align:left;padding:10px 12px;min-height:48px;border:0;border-radius:10px;background:none;color:inherit;font:inherit;cursor:pointer}.pn-go:hover{background:var(--brandbg)}.pn-go span{font-size:14.5px;color:var(--soft)}.pn-go{position:relative;padding-right:36px!important}.pn-go::after{content:'';position:absolute;right:16px;top:50%;width:8px;height:8px;border:solid var(--brand);border-width:2px 2px 0 0;transform:translateY(-50%) rotate(45deg)}.pn-hint{margin:-4px 0 8px;font-size:14px;color:var(--soft)}
+.pn-list span{font-size:14.5px;color:var(--soft)}
+.pn-note{font-size:15px;margin:10px 0 0;color:var(--soft)}
+.pn-actions{display:flex;justify-content:flex-end;margin-top:20px;position:sticky;bottom:-22px;padding:10px 0 4px;background:linear-gradient(transparent,var(--paper) 30%)}
+.linkbtn{background:none;border:0;padding:10px 4px;min-height:44px;color:var(--brand);font:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+@media(max-width:600px){.pn{padding:20px 18px 18px}}
+/* signalement */
+.rp-q{margin:0 0 14px;padding:10px 12px;border-radius:10px;background:var(--chip);font-size:15px;color:var(--soft)}
+.rp-opts{border:0;margin:0;padding:0;display:grid;gap:8px}.rp-opts legend{font-weight:600;margin-bottom:8px;padding:0}
+.rp-opts label{display:flex;gap:10px;align-items:center;padding:10px 12px;min-height:48px;border:1.5px solid var(--line);border-radius:12px;cursor:pointer;background:var(--paper)}
+.rp-opts label:has(input:checked){border-color:var(--brand);background:var(--brandbg)}.rp-opts input{width:20px;height:20px;accent-color:var(--brand);flex:none}
+.rp-com{display:block;font-weight:600;margin:16px 0 6px}#rpCom{min-height:90px}
+.rp-fb{scroll-margin-bottom:84px}.rp-fb a{color:var(--brand);font-weight:600}
+.flag{display:inline-flex;align-items:center;gap:7px}.flag svg{width:15px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round}
+@media(prefers-reduced-motion:reduce){#patch[open],#report[open]{animation:none}}
+/* Univers : la tenue soignante (voir .impeccable/surfaces). */
+:root{color-scheme:light dark;
+--bg:light-dark(#edf1f3,#0b1520);--paper:light-dark(#ffffff,#13202d);--ink:light-dark(#1b2732,#e3eaf0);
+--soft:light-dark(#55616d,#9fb0bf);--line:light-dark(#d5dde2,#253747);--chip:light-dark(#f1f5f7,#192a39);
+--brand:light-dark(#0f6684,#5cc2df);--brandink:light-dark(#ffffff,#06202b);--brandbg:light-dark(#e2eff4,#10293a);
+--blue:var(--brand);--coral:#d2393e;--ok:light-dark(#17824f,#4fd391);--bad:light-dark(#c2343a,#ff7a7d);
+--okbg:light-dark(#e4f3ea,#10301f);--badbg:light-dark(#fbeaea,#3a1517);--amber:#f0bd3c;
+--sc:var(--brand);--plate:light-dark(#fbfcfc,#8d99a3);
+--fd:Signika,"Segoe UI",system-ui,sans-serif;--r:14px}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Signika,"Segoe UI",system-ui,sans-serif;font-weight:400;overflow-x:clip;zoom:var(--z,1)}
+b,strong{font-weight:600}
+h1,h2,h3,h4{font-family:var(--fd);font-weight:600;line-height:1.15;text-wrap:balance;margin:0;letter-spacing:-.01em}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--brand);outline-offset:2px}::selection{background:color-mix(in srgb,var(--brand) 28%,transparent);color:inherit}textarea,input{caret-color:var(--brand)}html{scrollbar-color:color-mix(in srgb,var(--ink) 28%,transparent) transparent}
+.skip{position:absolute;left:-9999px;top:8px;z-index:10;background:var(--ink);color:var(--paper);padding:10px 16px;border-radius:10px;font-weight:600}
+.skip:focus{left:12px}
+
+/* en-tête */
+header{max-width:1320px;margin:auto;padding:24px max(4vw,16px) 16px;position:relative;display:flex;flex-wrap:wrap;gap:14px 24px;align-items:flex-end;justify-content:space-between}
+header h1{font-size:clamp(30px,3.8vw,44px);letter-spacing:-.015em}header::after{content:"";position:absolute;left:max(4vw,16px);right:max(4vw,16px);bottom:4px;height:3px;border-radius:3px;background:var(--sc);box-shadow:0 5px 0 -2px var(--paper),0 6px 0 -2px color-mix(in srgb,var(--sc) 45%,transparent);transition:background .4s}
+header p{margin:4px 0 0;color:var(--soft)}
+.hmeta{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.hbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.mdefi{display:none}@media(max-width:900px){.is-home .mdefi{display:block;flex:1 0 100%!important;order:-1}}@media(max-width:600px){header{padding-top:12px;padding-bottom:12px;gap:8px}header h1{font-size:26px}header p{font-size:14.5px;line-height:1.4}.hbar .btn{min-height:42px;padding:8px 12px}.prog{padding:0}.prog svg{width:34px;height:34px}}
+.prog{display:flex;align-items:center;gap:10px;padding:4px 12px 4px 4px}
+.prog b{font-family:var(--fd);font-size:18px;display:block;line-height:1}
+.prog small{color:var(--soft);font-size:13px}
+.pill{display:inline-flex;align-items:center;gap:6px;background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:14px;color:var(--soft)}
+.pill b{color:var(--ink)}
+.pill[hidden]{display:none}
+
+/* boutons */
+.btn{border:1.5px solid transparent;border-radius:12px;min-height:46px;padding:10px 18px;cursor:pointer;background:var(--brand);color:var(--brandink);font-weight:600}
+.btn:hover:not(:disabled){filter:brightness(1.06)}
+.btn.alt{background:var(--paper);color:var(--ink);border-color:var(--line)}
+.btn.alt:hover:not(:disabled){border-color:var(--ink);filter:none}
+.btn.coral{background:var(--brand);color:var(--brandink)}
+.btn:disabled{opacity:.5;cursor:default}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.qfoot{justify-content:flex-end;margin-top:6px;padding-top:14px;border-top:1px solid var(--line)}.qfoot .btn{min-height:42px;padding:8px 16px}
+
+/* réglages */
+#prefs{max-width:1320px;margin:0 auto 10px;padding:0 max(4vw,16px)}
+#prefs .in{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:18px 20px;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+#prefs h3{font-size:15px;margin:0 0 8px}
+#prefs p{margin:6px 0 0;font-size:14px;color:var(--soft)}
+
+main{max-width:1320px;margin:auto;display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:22px;padding:6px max(4vw,16px) 34px;align-items:start}
+@media(max-width:900px){main{grid-template-columns:minmax(0,1fr)}}
+
+/* négatoscope */
+.plate{position:relative;border-radius:22px;overflow:hidden;background:var(--plate);border:2px solid var(--sc);outline:1px dashed color-mix(in srgb,var(--sc) 55%,transparent);outline-offset:-8px;box-shadow:0 18px 40px -30px #1b273266;color:#2a2622;transition:border-color .4s,outline-color .4s}
+@media(min-width:901px){.plate{position:sticky;top:12px}}
+.phead{position:relative;z-index:1;display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:10px 16px;padding:18px 20px 0}
+.plabel{font-size:14px;color:#5b5650;min-width:0}
+.plabel b{display:block;font-family:var(--fd);font-size:20px;color:#1f1b18;font-weight:600;line-height:1.2}
+.views{display:flex;gap:2px;padding:3px;border-radius:11px;background:#ece9e4}
+.views button{border:0;background:none;color:#4a4540;min-height:44px;padding:4px 11px;border-radius:9px;cursor:pointer;font-size:14px;font-weight:500}
+.views button:hover{color:#1f1b18}
+.views button[aria-pressed=true]{background:#2a2622;color:#fff;font-weight:600}
+.fig{position:relative;height:clamp(440px,calc(100vh - 270px),760px)}
+.fig svg{position:absolute;inset:0;width:100%;height:100%;touch-action:manipulation}
+:root[data-theme=dark] .fig svg{filter:brightness(.93)}
+.zbtn{position:relative;z-index:1;display:flex;flex-wrap:wrap;gap:6px;margin:0 16px 10px;padding-top:12px;border-top:1px dashed #00000026}
+.zbtn button,.pchip{min-height:40px;padding:6px 12px;border-radius:10px;border:1px solid #00000024;background:#fff;color:#2a2622;cursor:pointer;font-weight:500;font-size:14px}
+.zbtn button:hover,.pchip:hover{border-color:#2a2622}
+.zbtn button[aria-pressed=true]{background:#2a2622;color:#fff;border-color:#2a2622}
+.ptools{position:relative;z-index:1;display:flex;flex-wrap:wrap;gap:6px;padding:0 16px 18px}@media(min-width:901px){.is-home .ptools{display:none}.is-home .zbtn{margin-bottom:16px}}
+.pchip{display:inline-flex;align-items:center;gap:8px;border-radius:8px;padding:6px 12px 6px 9px;border:1.5px solid color-mix(in srgb,var(--c) 60%,transparent)!important;background:#fff}
+.pchip i{width:7px;height:18px;border-radius:3px;flex:none}
+.pchip i{color:#00000033}
+.pchip.on{background:color-mix(in srgb,var(--c) 16%,#fff);color:#1f1b18;border:2px solid var(--c)!important;outline:1px dashed color-mix(in srgb,var(--c) 70%,transparent);outline-offset:-5px;font-weight:600}
+
+.pchip.done::after{content:"";width:12px;height:7px;border:solid var(--ok);border-width:0 0 2.5px 2.5px;transform:translateY(-2px) rotate(-45deg);margin-left:2px}
+@media(max-width:600px){.zbtn button,.pchip{padding:6px 10px;font-size:13px;min-height:44px}.plabel b{font-size:17px}.fig{height:64vh;min-height:420px}header .hbar{width:100%}header .hbar .prog{flex:1 0 100%}header .hbar .btn{flex:1 1 0}.phead{padding:14px 14px 0}}
+/* zones interactives */
+.sys{transition:opacity .45s cubic-bezier(.2,.7,.2,1),filter .25s;cursor:pointer;outline:none}
+.sys:hover,.sys.hov{filter:drop-shadow(0 0 .7px #1f1b18) drop-shadow(0 0 .7px #1f1b18)}
+.sys:focus-visible{filter:drop-shadow(0 0 1.5px #1f1b18) drop-shadow(0 0 2px #1f1b18) drop-shadow(0 0 2px #fff)}
+.sys.on{filter:drop-shadow(0 0 .6px #1f1b18)}
+.fig.dim .sys:not(.on){opacity:.2}
+.fig.dim #g-peau:not(.on),.fig.dim [id$="-peau"]:not(.on){opacity:.42}
+.nohit{pointer-events:none}
+.vrow{display:flex;flex-wrap:wrap;gap:8px}.vrow .views{flex-wrap:wrap}
+.hit{fill:#000;fill-opacity:0;pointer-events:all}
+.org{fill:var(--c);fill-opacity:0;transition:fill-opacity .25s}
+.sys.hov .org{fill-opacity:.18;stroke:var(--c);stroke-width:1.5}.sys.on .org{fill-opacity:.12;stroke:var(--c);stroke-width:1.2}
+.fig.orgq .org{fill-opacity:0}
+.org.okflash{fill:#17824f;fill-opacity:.5}.org.koflash{fill:#c2343a;fill-opacity:.45}
+.credit{font-size:9px;fill:#6b737a}
+.v3d{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 35%,#f3f7f9 0%,#d5dfe5 100%);border-radius:inherit;overflow:hidden}
+.v3d[hidden]{display:none}.v3d canvas{display:block;width:100%;height:100%;touch-action:none}
+.v3d-nav{position:absolute;right:10px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:8px;z-index:2}.v3d-nav button{width:44px;height:44px;border-radius:50%;border:1px solid #c8d3da;background:#ffffffe6;color:#1b2732;font-size:16px;cursor:pointer;box-shadow:0 1px 6px #0002}.v3d-nav button:focus-visible{outline:3px solid #0f6684;outline-offset:2px}
+.v3d-load{position:absolute;inset:0;display:grid;place-items:center;margin:0;color:#4a4540}
+.v3d-cred{position:absolute;right:8px;bottom:4px;margin:0;font-size:10.5px;color:#5b6670;pointer-events:none}
+.v3d-tag{position:absolute;left:10px;bottom:22px;margin:0;background:#fff;border-radius:9px;padding:6px 10px;box-shadow:0 2px 8px #0002;font-size:14px;max-width:80%}
+.atlpl{position:absolute;inset:0;display:flex;flex-direction:column;padding:6px 14px 8px;overflow:hidden}
+.pl-bar{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;justify-content:space-between;margin-bottom:6px}
+.pl-tabs{display:flex;flex-wrap:wrap;gap:4px}.pl-tabs button,.pl-hide{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:6px 12px;min-height:40px;font:inherit;font-size:13.5px;cursor:pointer}
+.pl-tabs button[aria-selected=true]{background:#2a2622;color:#fff;border-color:#2a2622}.pl-hide[aria-pressed=true]{background:#0f6684;color:#fff;border-color:#0f6684}.pl-t{font-size:15px}
+.pl-scroll{flex:1;min-height:0;overflow:auto;display:flex;align-items:flex-start;justify-content:center}
+.pl-fig{position:relative;margin:0 auto;width:100%;flex:none;background:#fff;border-radius:10px;container-type:inline-size}
+.pl-fig img{display:block;width:100%;height:auto}
+.pl-l{position:absolute;transform:translateY(-50%);border:0;background:#fff;color:#1b2732;font:inherit;font-size:max(10px,calc(var(--fs) * 1cqw * .55));line-height:1.1;padding:0 2px;white-space:normal;width:max-content;cursor:pointer;border-radius:3px}
+.pl-l.r{text-align:right}.pl-l:hover,.pl-l.show{background:#fff3c4}
+.pl-fig.hide .pl-l{color:transparent;background:#e3ecf0;min-width:4.2em;outline:1px dashed #9db3bf}.pl-fig.hide .pl-l.show{color:#1b2732;background:#fff3c4;outline:0}
+@media(max-width:600px){.pl-l{font-size:max(8px,calc(var(--fs) * 1cqw * .55))}}
+.pl-cap{font-size:12px;color:#5b6670;margin:6px 0 0;text-align:center}
+.atlpl[hidden]{display:none}.pl-empty{margin:auto;max-width:28em;text-align:center;color:#4a4540;font-size:15px}
+
+.view[hidden]{display:none}
+/* animations physiologiques */
+#heart{transform-box:fill-box;transform-origin:50% 60%;animation:beat .86s infinite}
+#lungs,#diaph{transform-box:fill-box;transform-origin:50% 0}
+.flow{stroke-dasharray:3 15;animation:flow 1.6s linear infinite}
+.flow.v{animation-direction:reverse;animation-duration:2.4s}
+#drop{animation:drip 1.6s ease-in infinite}
+.air,.imp,.peri,.urf,.ins{opacity:0;transition:opacity .4s}
+.sys.on .air{opacity:.9;stroke-dasharray:2 10;animation:air 4.6s ease-in-out infinite}
+.sys.on #lungs{animation:breath 4.6s ease-in-out infinite}
+.sys.on #diaph{animation:diaph 4.6s ease-in-out infinite}
+.sys.on .imp,.sys.on~#g-brain.on .imp{opacity:1;stroke-dasharray:3 46;animation:imp 1.3s linear infinite}
+.sys.on .peri{opacity:.9;stroke-dasharray:14 34;animation:peri 3.4s linear infinite}
+.sys.on .urf{opacity:1;stroke-dasharray:1.5 16;animation:flow 2.6s linear infinite}
+.sys.on .ins{opacity:1;stroke-dasharray:1.5 8;animation:flow 1.8s linear infinite}
+#sHeart,#tHeart{transform-box:fill-box;transform-origin:50% 50%}
+.sys.on #sHeart,.sys.on #tHeart{animation:beat .86s infinite}
+#heartDetail{opacity:0;pointer-events:none;transition:opacity .5s .25s}
+.fig.zc #heartDetail{opacity:1}
+.fig.zc #heartF{opacity:0;transition:opacity .3s}
+#hdAtria,#hdVent{transform-box:fill-box}
+#hdAtria{transform-origin:50% 100%}.fig.zc #hdAtria{animation:atria .86s infinite}
+#hdVent{transform-origin:50% 0}.fig.zc #hdVent{animation:vent .86s infinite}
+.fig.zc .avv{animation:avv .86s infinite}.fig.zc .slv{animation:slv .86s infinite}
+.fig.zc .bf{animation:bf .86s linear infinite}
+.hdl{font-size:11px}@media(max-width:600px){.hdl{font-size:14px}}.hdl line{stroke:#1f1b18;stroke-width:1.1}.hdl circle{fill:#1f1b18;stroke:#fbfcfc;stroke-width:1}.hdl text{font-family:var(--fd);font-weight:600;fill:#1f1b18;paint-order:stroke;stroke:#fbfcfc;stroke-width:3.5px;stroke-linejoin:round}
+@keyframes beat{0%,27%,100%{transform:scale(1)}37%{transform:scale(.93)}52%{transform:scale(.95)}64%{transform:scale(1)}}
+@keyframes breath{0%,100%{transform:scale(1)}45%{transform:scale(1.04,1.07)}}
+@keyframes diaph{0%,100%{transform:translateY(0)}45%{transform:translateY(9px)}}
+@keyframes air{0%{stroke-dashoffset:0}45%{stroke-dashoffset:-60}55%{stroke-dashoffset:-60}100%{stroke-dashoffset:0}}
+@keyframes imp{to{stroke-dashoffset:-49}}
+@keyframes peri{to{stroke-dashoffset:-96}}
+@keyframes flow{to{stroke-dashoffset:-36}}
+@keyframes drip{0%{transform:translateY(0);opacity:1}80%{transform:translateY(13px);opacity:1}100%{transform:translateY(13px);opacity:0}}
+@keyframes atria{0%,9%{transform:scale(1)}17%{transform:scale(.93,.9)}26%,100%{transform:scale(1)}}
+@keyframes vent{0%,27%{transform:scale(1)}36%{transform:scale(.9,.87)}52%{transform:scale(.91,.88)}64%,100%{transform:scale(1)}}
+@keyframes avv{0%,26%{transform:rotate(0)}28%,57%{transform:rotate(-38deg)}61%,100%{transform:rotate(0)}}
+@keyframes slv{0%,29%{transform:scaleY(.35)}33%,53%{transform:scaleY(1)}57%,100%{transform:scaleY(.35)}}
+@keyframes bf{0%,9%{stroke-dashoffset:0}24%{stroke-dashoffset:-6}29%{stroke-dashoffset:-6}56%{stroke-dashoffset:-35}100%{stroke-dashoffset:-44}}
+/* tracé ECG du cœur */
+.ecg{display:none;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:6px 16px;align-items:center;margin:0 16px 12px;padding:10px 14px;background:#fff;border:1px solid #0000001f;border-radius:12px;font-size:14px;line-height:1.4;color:#3b3632}
+.fig.zc~.ecg{display:grid}@media(min-width:901px){.fig.zc{height:clamp(380px,calc(100vh - 400px),640px)}}
+.ecg svg{width:100%;height:52px;display:block}@media(max-width:600px){.plate .ecg{grid-template-columns:1fr;margin:0 12px 10px;font-size:14px}.plate .ecg svg{height:46px}}.ecg .txt p{margin:0}.ecg .txt p+p{margin-top:3px}
+.ecg .tr{stroke-dasharray:46 400}.fig.zc~.ecg .tr{animation:ecg .86s linear infinite}
+.ecg p{margin:4px 0 0}.ecg i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px;vertical-align:0}
+@keyframes ecg{from{stroke-dashoffset:6}to{stroke-dashoffset:-294}}
+/* étiquettes */
+.lbl{font-weight:600;font-family:var(--fd);font-size:inherit;fill:#1f1b18;paint-order:stroke;stroke:#fbfcfc;stroke-width:3.5px;stroke-linejoin:round}
+.lbls line{stroke:#3b3632;stroke-width:.8}
+.lbls circle{fill:#3b3632}
+.lbls{opacity:0;transition:opacity .3s;pointer-events:none}.lbls.show{opacity:1}.fig.dim #g-lbl{opacity:0}
+.cutnote text,.cuttitle{font-family:var(--fd);fill:#5b5650;font-size:14px}.cuttitle{font-weight:600;fill:#1f1b18;font-size:16px}
+.tip{position:absolute;z-index:2;pointer-events:none;background:#1f1b18;color:#fff;font-weight:600;font-size:14px;padding:5px 11px;border-radius:8px;opacity:0;transform:translate(-50%,-140%);transition:opacity .12s;white-space:nowrap}
+[data-organ].okflash{filter:drop-shadow(0 0 1px #17824f) drop-shadow(0 0 1px #17824f) drop-shadow(0 0 1px #17824f) brightness(1.1)!important}
+[data-organ].koflash{filter:drop-shadow(0 0 1px #c2343a) drop-shadow(0 0 1px #c2343a) drop-shadow(0 0 1px #c2343a)!important}
+.fig.orgq .sys{opacity:1!important}
+@media(prefers-reduced-motion:reduce){#heart,#lungs,#diaph,.flow,#drop,.air,.imp,.peri,.urf,.ins,#hdAtria,#hdVent,.avv,.slv,.bf,.ecg .tr,#sHeart,#tHeart{animation:none!important}.sys,.lbls,#heartDetail,.ecg{transition:none}}
+
+/* dossier (colonne de droite) */
+.book{background:var(--paper);border:2px solid var(--sc);outline:1px dashed color-mix(in srgb,var(--sc) 55%,transparent);outline-offset:-8px;transition:border-color .4s,outline-color .4s;border-radius:20px;padding:clamp(18px,3vw,34px);min-height:400px}
+.book>*+*{margin-top:18px}
+.pop{animation:pop .18s ease-out}@keyframes pop{from{opacity:.4}}
+@media(prefers-reduced-motion:reduce){.pop{animation:none}}
+.book h2{font-size:clamp(26px,3vw,34px)}
+.book h3.sec{font-size:15px;font-weight:600;color:var(--soft);margin:30px 0 -6px}
+.kick{display:inline-flex;align-items:center;gap:8px;font-weight:500;color:var(--soft);font-size:14px}
+.kick i{width:12px;height:12px;border-radius:4px}.sysh{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px}.sysh>i{width:14px;height:14px;border-radius:50%;flex:none;box-shadow:0 0 0 4px color-mix(in srgb,currentColor 0%,transparent)}.sysh .badge{font-size:13px}
+.lead{color:var(--soft);margin:8px 0 0;font-size:16.5px;max-width:62ch}
+
+/* aujourd'hui */
+.today{background:var(--brandbg);border-radius:18px;padding:20px 22px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px 20px;align-items:center}
+.today h3{font-size:20px}
+.today p{margin:4px 0 0;color:var(--soft);font-size:15px}
+.today .btn{min-height:52px;padding:12px 22px;font-size:16.5px}
+@media(max-width:600px){.today{grid-template-columns:1fr}.today .btn{width:100%}}
+
+/* intercalaires des systèmes */
+.tabsys{display:grid;gap:8px}
+.tabsys button{display:grid;grid-template-columns:12px minmax(0,1fr) auto;align-items:center;gap:0 14px;text-align:left;background:var(--paper);border:1.5px solid color-mix(in srgb,var(--c) 55%,transparent);outline:1px dashed color-mix(in srgb,var(--c) 45%,transparent);outline-offset:-6px;border-radius:12px;padding:0 16px;min-height:64px;cursor:pointer;transition:background .2s}
+
+.tabsys button:hover{background:color-mix(in srgb,var(--c) 14%,var(--paper))}
+.tabsys .tb{width:12px;height:12px;border-radius:50%;background:var(--c);box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 22%,transparent)}
+.tabsys .nm{padding:10px 0}
+.tabsys .nm b{display:block;font-size:16.5px}
+.tabsys .nm span{display:block;color:var(--soft);font-size:14px}
+.tabsys .sc{display:flex;align-items:center;gap:10px;color:var(--soft);font-size:14px;white-space:nowrap}
+.newq{font-size:12.5px;font-weight:600;color:var(--brand);background:var(--brandbg);border-radius:6px;padding:1px 6px;white-space:nowrap}.tabsys .sc .meter{width:72px;margin:0;background:var(--line)}.tabsys .sc .meter div{background:var(--c)}
+.tabsys .ok{color:var(--ok);font-weight:600}
+@media(max-width:480px){.tab{padding:8px 10px;font-size:14px}.tabsys button{grid-template-columns:12px minmax(0,1fr);grid-template-areas:"d n" ". s";padding:10px 16px}.tabsys .tb{grid-area:d}.tabsys .nm{grid-area:n;padding:0}.tabsys .sc{grid-area:s;margin-top:4px;font-size:13px}.tabsys .sc .meter{width:56px}}
+
+/* autres entraînements */
+.modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:12px}
+.mode{border:1px solid var(--line);border-radius:16px;padding:16px 18px;display:flex;flex-direction:column;gap:8px}
+.mode h3{font-size:17px}
+.mode p{margin:0;color:var(--soft);font-size:15px}
+.mode .btn{align-self:flex-start;margin-top:auto}
+.mode.wide{grid-column:1/-1}
+
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:10px}
+.card{text-align:left;border:1px solid var(--line);background:var(--paper);border-radius:16px;padding:14px 16px;cursor:pointer;display:flex;flex-direction:column;gap:4px;min-height:110px}
+.card:hover{border-color:var(--ink)}
+.card b{font-weight:600;font-size:16.5px;display:flex;align-items:center;gap:8px}
+.card span{color:var(--soft);font-size:14px}
+.meter{height:6px;border-radius:9px;background:var(--line);overflow:hidden;margin-top:auto}.meter div{height:100%;border-radius:9px;background:var(--brand);transition:width .4s}
+
+/* onglets en intercalaires */
+.tabs{display:flex;gap:2px;border-bottom:2px solid var(--line);overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain}.tabs::-webkit-scrollbar{display:none}
+.tab{flex:0 0 auto;border:0;background:none;color:var(--soft);min-height:46px;cursor:pointer;padding:8px 16px;font-weight:500;font-size:15px;white-space:nowrap;border-radius:10px 10px 0 0;margin-bottom:-2px;border-bottom:3px solid transparent}
+.tab:hover{color:var(--ink)}
+.tab[aria-selected=true]{color:var(--ink);font-weight:600;border-bottom-color:var(--sc,var(--brand));background:var(--chip)}
+.pane h3{font-size:20px;margin:26px 0 8px}.pane h3:first-child{margin-top:6px}
+.pane h4{font-size:16.5px;margin:16px 0 4px}
+.pane ul,.pane ol{padding-left:1.15em;margin:6px 0}.pane li{margin:6px 0}
+.pane p{margin:8px 0}
+.pane{max-width:70ch}
+.key{background:var(--brandbg);border:1.5px solid color-mix(in srgb,var(--brand) 45%,transparent);border-radius:12px;padding:12px 16px;margin:16px 0}
+.vals{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin:12px 0}
+.val{border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.val b{display:block;font-weight:600;font-size:19px;white-space:nowrap}
+.val span{font-size:14px;color:var(--soft)}@media(max-width:600px){.vals{grid-template-columns:minmax(0,1fr);gap:0;border:1px solid var(--line);border-radius:12px}.val{border:0;border-top:1px solid var(--line);border-radius:0;display:flex;align-items:baseline;justify-content:space-between;gap:12px}.val:first-child{border-top:0}.val b{font-size:17px}.val span{text-align:right}}
+details.acc{border:1px solid var(--line);border-radius:14px;margin:10px 0;background:var(--paper)}
+details.acc summary{cursor:pointer;padding:14px 16px;font-weight:600;font-size:16.5px;list-style:none;display:flex;justify-content:space-between;gap:10px;min-height:50px;align-items:center}
+details.acc summary::-webkit-details-marker{display:none}
+details.acc summary::after{content:"";width:9px;height:9px;border-right:2px solid var(--soft);border-bottom:2px solid var(--soft);transform:rotate(45deg);flex:none;margin-right:4px;transition:transform .2s}
+details.acc[open] summary::after{transform:rotate(-135deg)}
+details.acc>div{padding:0 16px 12px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.types{display:flex;flex-wrap:wrap;gap:8px}
+.tchip{border:1px solid var(--line);background:var(--paper);border-radius:999px;min-height:40px;padding:6px 14px;cursor:pointer;font-weight:500;font-size:14px}
+.tchip:hover{border-color:var(--ink)}
+.tchip[aria-pressed=true]{background:var(--brandbg);color:var(--ink);border-color:var(--brand);font-weight:600}
+.tchip[aria-pressed=true]::before{content:"";display:inline-block;width:9px;height:5px;border:solid var(--brand);border-width:0 0 2px 2px;transform:translateY(-3px) rotate(-45deg);margin-right:7px}.ck{width:12px;height:10px;vertical-align:0;margin-left:4px}.ck path{fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.badge{display:inline-block;font-weight:500;font-size:13px;padding:3px 10px;border-radius:999px;background:var(--chip);border:1px solid var(--line)}
+.badge.trap{background:#fdf1c4;color:#5a4200;border-color:var(--amber)}
+
+/* quiz */
+.qbar{height:6px;border-radius:9px;background:var(--line);overflow:hidden}.qbar div{height:100%;background:var(--brand);transition:width .3s}
+.qmeta{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:var(--soft);font-size:14px;align-items:center}
+.q{font-weight:600;font-size:19px;line-height:1.5;max-width:62ch}
+.opts{display:grid;gap:8px}
+.opts.grid{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+.opt{text-align:left;border:1.5px solid var(--line);background:var(--paper);border-radius:12px;min-height:52px;padding:10px 16px;cursor:pointer;font-weight:400;display:flex;gap:12px;align-items:center}
+.opt:hover:not(:disabled){border-color:var(--ink)}
+.opt:disabled{cursor:default}
+.opt .box{width:22px;height:22px;border-radius:6px;border:2px solid var(--soft);flex:none;display:grid;place-items:center;font-size:14px}
+.opt[aria-pressed=true]{border-color:var(--brand);background:var(--brandbg)}.opt[aria-pressed=true] .box{background:var(--brand);border-color:var(--brand);color:#fff}
+.opt.good{border-color:var(--ok);background:var(--okbg)}.opt.wrong{border-color:var(--bad);background:var(--badbg)}.opt.miss{border-style:dashed;border-color:var(--ok)}
+.opt.good::after{content:"juste";margin-left:auto;font-size:13px;font-weight:600;color:var(--ok)}
+.opt.wrong::after{content:"✗ faux";margin-left:auto;font-size:13px;font-weight:600;color:var(--bad)}
+.opt.chosen{border-color:var(--brand);background:var(--brandbg)}.opt.chosen::after{content:"choisi";margin-left:auto;font-size:13px;font-weight:600;color:var(--brandink)}
+.hcb{border:1.5px dashed var(--amber);border-radius:12px;padding:12px 16px;margin:14px 0}.hcb>.badge{background:#fdf1c4;color:#5a4200;border-color:var(--amber)}.hcb>p:first-of-type{margin-top:8px}.hcs{font-size:13.5px;color:var(--soft);margin:8px 0 0}
+.psys{margin-top:14px;border-bottom:1px solid var(--line)}.prow{display:grid;grid-template-columns:minmax(0,1fr) minmax(4em,8em) 4.6em;gap:6px 12px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.prow b{display:block;font-size:15.5px}.prow small{display:block;color:var(--soft);font-size:13px}.pbar{height:9px;border-radius:9px;background:var(--line);overflow:hidden}.pbar i{display:block;height:100%;border-radius:9px}
+.pv{text-align:right;font-weight:700;font-size:15px}.pv small{font-weight:500}.prow .btn{grid-column:1/-1;justify-self:start;min-height:40px;padding:6px 14px;font-size:14.5px}
+@media(max-width:600px){.prow{grid-template-columns:minmax(0,1fr) 4.6em}.prow>span:first-child{grid-column:1/-1}}
+.ans{margin:6px 0 0;font-size:14.5px}.ans b{color:var(--ok)}
+.opt.miss::after{content:"oubliée";margin-left:auto;font-size:13px;font-weight:600;color:var(--ok)}
+.opts.grid .opt{justify-content:center;text-align:center;min-height:72px;flex-wrap:wrap}
+.opts.grid .opt.good::after,.opts.grid .opt.wrong::after{margin-left:6px}
+.vf{display:grid;grid-template-columns:1fr 1fr;gap:10px}.vf .opt{justify-content:center;font-size:18px;font-weight:500;min-height:64px}
+.trous{font-size:18px;line-height:2.4;max-width:62ch}
+.trous input{margin:0 3px;font:inherit;font-size:16px;font-weight:500;color:var(--ink);background:var(--paper);border:0;border-bottom:2px solid var(--ink);border-radius:6px 6px 0 0;padding:2px 8px;min-height:40px;width:11em;max-width:100%;background:var(--chip)}
+.trous input:focus-visible{outline:3px solid var(--brand)}
+.trous input.good{border-color:var(--ok);background:var(--okbg)}.trous input.wrong{border-color:var(--bad);background:var(--badbg)}
+.trous em{font-style:normal;color:var(--ok);font-weight:600;font-size:15px;margin:0 4px}
+textarea{width:100%;min-height:140px;font:inherit;font-size:16px;line-height:1.6;color:var(--ink);background:var(--paper);border:1.5px solid var(--line);border-radius:12px;padding:12px 14px}
+textarea:focus-visible{outline:3px solid var(--brand);outline-offset:1px}
+.lx{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;border-bottom:1.5px dotted var(--brand);cursor:help;text-align:inherit;line-height:inherit;display:inline;border-radius:0}
+.lx:hover,.lx[aria-expanded=true]{background:var(--brandbg)}
+.lx:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+#lxb{position:fixed;z-index:60;width:max-content;max-width:min(340px,calc((100vw - 24px)/var(--z,1)));max-height:calc((100vh - 16px)/var(--z,1));overflow:auto;background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:14px;box-shadow:0 10px 30px rgba(10,30,45,.2);padding:10px 14px 12px;font-size:15px;line-height:1.45}
+#lxb[hidden]{display:none}
+#lxb .lxh{display:flex;justify-content:space-between;align-items:center;gap:8px}
+#lxb .lxt{font-weight:600;font-size:16px}
+#lxb .lxc{min-width:44px;min-height:44px;margin:-8px -10px -6px 0;border:0;background:none;color:var(--soft);font-size:22px;line-height:1;cursor:pointer;border-radius:10px}
+#lxb .lxc:focus-visible{outline:2px solid var(--brand)}
+#lxb p{margin:4px 0 0}
+#lxb .lxs{font-size:13px;color:var(--soft);margin-top:6px}
+#lxb .lxs a{color:var(--brand)}
+#lxb .badge{margin-top:6px}
+.lxp .lxq{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--paper);border:1.5px solid var(--line);border-radius:12px;padding:10px 14px;margin-top:14px}
+.lxp .lxq:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+.lxp .lxab{display:flex;flex-wrap:wrap;gap:4px;margin:12px 0 4px}
+.lxp .lxab a{display:inline-flex;align-items:center;justify-content:center;min-width:36px;min-height:36px;border-radius:10px;color:var(--brand);font-weight:600;text-decoration:none;background:var(--chip)}
+.lxp .lxab a:focus-visible{outline:2px solid var(--brand)}
+.lxp h3{margin:22px 0 4px;font-size:20px;color:var(--brand);border-bottom:1px solid var(--line);padding-bottom:4px;scroll-margin-top:12px}
+.lxp dl{margin:0}
+.lxp dt{font-weight:600;font-size:17px;margin-top:14px}
+.lxp dd{margin:2px 0 0;max-width:68ch}
+.lxp dd p{margin:4px 0 0}
+.lxp .lxs{font-size:13.5px;color:var(--soft);margin-top:4px}
+.lxp .lxs a{color:var(--brand)}
+.lxp .lxgo{margin-top:6px;font:inherit;font-size:14px;color:var(--brand);background:none;border:0;padding:6px 0;min-height:36px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.lxp .lxnone{margin-top:16px}
+.fb{border-radius:14px;padding:14px 18px;background:var(--chip)}
+.fb.good{background:var(--okbg)}.fb.wrong{background:var(--badbg)}
+.fb b.t{display:block;font-weight:600;font-size:18px;margin-bottom:4px}
+.kw{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.kw span{font-size:14px;font-weight:500;padding:3px 10px;border-radius:999px;background:var(--paper);border:1px solid var(--line)}
+.kw span.y{border-color:var(--ok);color:var(--ok)}.kw span.n{color:var(--soft);text-decoration:line-through}
+.big{font-weight:600;font-size:60px;line-height:1;letter-spacing:-.02em}
+.wrongs{padding-left:1.1em}.wrongs li{margin:10px 0}
+.timer{font-variant-numeric:tabular-nums;display:inline-flex;align-items:center;gap:6px;padding-left:6px}.fob{width:17px;height:23px;flex:none;overflow:visible}.fob circle,.fob path:not(.clip),.fob line{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}.fob .clip{fill:currentColor}.fob circle{fill:color-mix(in srgb,currentColor 8%,transparent)}#fobH{transform-origin:11px 19px;transition:transform .4s}.timer.low{background:var(--coral);color:#fff;border-color:var(--coral)}
+input[type=date]{font:inherit;font-size:16px;color:var(--ink);background:var(--paper);border:1.5px solid var(--line);border-radius:12px;padding:8px 12px;min-height:46px}
+
+/* constantes */
+.band{background:#0d1b30;color:#e6edf5;padding:clamp(30px,4vw,56px) max(4vw,16px)}
+.band .in{max-width:1320px;margin:auto}
+.band h2{font-size:clamp(24px,2.8vw,32px)}
+.band p{color:#a9b8d2;margin:6px 0 20px;max-width:70ch}
+.cst{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 24px;border-top:1px solid #ffffff1f}
+@media(max-width:900px){.cst{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:420px){.cst{grid-template-columns:1fr}}
+.cst div{padding:16px 18px 16px 0;border-bottom:1px solid #ffffff1f}
+.cst b{display:block;font-weight:600;font-size:22px;white-space:nowrap;color:#fff;font-variant-numeric:tabular-nums}
+.cst small{display:block;color:#a9b8d2;font-size:14px;margin-top:2px}
+footer{text-align:center;color:var(--soft);font-size:14px;padding:20px}
+
+/* accessibilité */
+:root[data-contrast="1"]{--soft:var(--ink);--line:light-dark(#3d4a5c,#c3cdf0);--chip:light-dark(#fff,#000);--paper:light-dark(#fff,#000);--bg:light-dark(#fff,#000);--brand:light-dark(#005a4e,#5fe3cc)}
+:root[data-contrast="1"] .opt,:root[data-contrast="1"] .card,:root[data-contrast="1"] .tchip,:root[data-contrast="1"] .book,:root[data-contrast="1"] details.acc,:root[data-contrast="1"] .tabsys,:root[data-contrast="1"] .mode,:root[data-contrast="1"] .btn.alt{border-width:2px}
+:root[data-contrast="1"] .pchip,:root[data-contrast="1"] .zbtn button{border:2px solid #000}
+:root[data-contrast="1"] :focus-visible{outline:4px solid #ffcc00;outline-offset:3px}
+:root[data-font="1"] body,:root[data-font="1"] h1,:root[data-font="1"] h2,:root[data-font="1"] h3,:root[data-font="1"] h4,:root[data-font="1"] .lbl{font-family:"Atkinson Hyperlegible",Verdana,sans-serif;letter-spacing:.01em}
+:root[data-font="1"] body{line-height:1.7;font-weight:400}
+:root[data-motion="off"] *,:root[data-motion="off"] *::before,:root[data-motion="off"] *::after{animation:none!important;transition:none!important}
+/* ateliers tableau de synthèse */
+.atstep{color:var(--soft);font-size:14px;font-weight:600}
+.atcib{border-left:4px solid var(--brand);padding:8px 14px;background:var(--brandbg);border-radius:0 12px 12px 0;font-weight:600;max-width:70ch}
+.opt .tag{margin-left:auto;font-size:13px;font-weight:600;padding:2px 9px;border-radius:999px;border:1px solid var(--line);white-space:nowrap;flex:none}
+.opt .tag.f{color:var(--ok);border-color:var(--ok)}.opt .tag.l{color:var(--ink);border-color:var(--ink);border-style:dashed}
+.opt .why{display:block;font-size:14px;color:var(--soft);margin-top:4px}
+.opt.at.good::after,.opt.at.wrong::after,.opt.at.miss::after{flex:none}
+.atrec h4{margin:12px 0 4px}.atrec ul{margin:0;padding-left:1.1em}
+table.cdar{width:100%;border-collapse:collapse;font-size:15px;line-height:1.5}
+table.cdar th,table.cdar td{border:1px solid var(--line);padding:10px 12px;vertical-align:top;text-align:left}
+table.cdar th{background:var(--chip);font-weight:600}
+table.cdar thead tr:first-child th{background:var(--brandbg)}
+table.cdar ul{margin:0;padding-left:1.1em}
+table.cdar col.c1{width:20%}table.cdar col.c2{width:22%}table.cdar col.c3{width:38%}table.cdar col.c4{width:20%}
+#atl{container-type:inline-size}
+@container (max-width:640px){table.cdar thead{display:none}table.cdar,table.cdar tbody,table.cdar tr,table.cdar td{display:block;width:100%}table.cdar tr{border:1px solid var(--line);border-radius:12px;margin-bottom:12px;overflow:hidden}table.cdar td{border:0;border-top:1px solid var(--line)}table.cdar td:first-child{border-top:0;background:var(--brandbg)}table.cdar td::before{content:attr(data-l);display:block;font-size:13px;font-weight:600;color:var(--soft)}}
+</style>
+<link rel="stylesheet" href="fonts/atkinson.css">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0f6684">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<style>#report .rp-opts,#report .rp-com,#rpCom,#rpSend{display:none!important}#foot .hl-note{margin:.5em 0 0}</style>
+</head>
+<body>
+<a class="skip" href="#book">Aller au contenu</a>
+<header>
+  <div><h1>Mon corps de révision</h1><p id="hSub">IFAS CHU de Poitiers. Clique sur un organe pour ouvrir son cours.</p><div class="hmeta"><span class="pill" id="pStreak" hidden></span><span class="pill" id="pExam" hidden></span></div></div>
+  <div class="hbar">
+    <div class="prog" title="Un système est validé quand ton dernier passage sur toutes ses questions atteint 70 %"><svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="18" fill="none" stroke="var(--line)" stroke-width="6"/><circle id="ring" cx="22" cy="22" r="18" fill="none" stroke="var(--coral)" stroke-width="6" stroke-linecap="round" stroke-dasharray="113.1" stroke-dashoffset="113.1" transform="rotate(-90 22 22)" style="transition:stroke-dashoffset .5s"/></svg><div><b id="progTxt">0 / 8</b><small>systèmes validés</small></div></div>
+    <button class="btn mdefi" data-day="*">Commencer le défi</button><button class="btn alt" id="hErr">Mes erreurs</button><button class="btn alt" id="hLex">Lexique</button>
+    <button class="btn alt" id="hPrefs" aria-expanded="false" aria-controls="prefs">Affichage</button>
+  </div>
+</header>
+<section id="prefs" hidden aria-labelledby="prefsH"><h2 id="prefsH" class="sr">Réglages d'affichage</h2><div class="in">
+  <div><h3>Thème</h3><div class="types" data-pref="theme"><button class="tchip" data-v="auto">Automatique</button><button class="tchip" data-v="light">Clair</button><button class="tchip" data-v="dark">Sombre</button></div><p>Automatique suit le réglage de ton appareil.</p></div>
+  <div><h3>Taille du texte</h3><div class="types" data-pref="size"><button class="tchip" data-v="1">Normale</button><button class="tchip" data-v="1.15">Grande</button><button class="tchip" data-v="1.3">Très grande</button></div></div>
+  <div><h3>Lisibilité</h3><div class="types"><button class="tchip" data-tog="contrast">Contraste élevé</button><button class="tchip" data-tog="font">Police très lisible</button></div><p>La police Atkinson Hyperlegible a été conçue pour les personnes malvoyantes.</p></div>
+  <div><h3>Confort</h3><div class="types"><button class="tchip" data-tog="motion">Animations</button><button class="tchip" data-tog="tts">Lecture à voix haute</button></div><p>La lecture à voix haute ajoute des boutons « Écouter » aux fiches et aux questions.</p></div>
+</div></section>
+
+<main>
+  <section class="plate" aria-label="Planche anatomique interactive">
+    <div class="phead"><div class="plabel" id="plabel"><b>Vue d'ensemble</b>Clique sur un organe</div><div class="vrow"><div class="views sexes" role="group" aria-label="Mannequin"><button data-sex="m" aria-pressed="true">Homme</button><button data-sex="f" aria-pressed="false">Femme</button></div><div class="views" role="group" aria-label="Vue"><button data-view="3d" aria-pressed="true">Corps 3D</button><button data-view="plate" aria-pressed="false">Planche</button></div></div></div>
+    <div class="fig" id="fig">
+      <svg id="svg" viewBox="0 0 520 900" role="img" aria-label="Corps humain : organes cliquables">
+        <defs>
+          <linearGradient id="gSkin" x1="0" x2="1"><stop offset="0" stop-color="#c98e6e"/><stop offset=".22" stop-color="#e8b998"/><stop offset=".5" stop-color="#f1c9aa"/><stop offset=".78" stop-color="#e8b998"/><stop offset="1" stop-color="#c98e6e"/></linearGradient>
+          <radialGradient id="gLung" cx=".45" cy=".35" r=".75"><stop offset="0" stop-color="#f7c4c4"/><stop offset=".7" stop-color="#e08d93"/><stop offset="1" stop-color="#b9606c"/></radialGradient>
+          <radialGradient id="gHeart" cx=".4" cy=".3" r=".8"><stop offset="0" stop-color="#ef6a6f"/><stop offset=".6" stop-color="#c0303a"/><stop offset="1" stop-color="#7c1621"/></radialGradient>
+          <radialGradient id="gLiver" cx=".35" cy=".3" r=".9"><stop offset="0" stop-color="#c0644f"/><stop offset="1" stop-color="#6e2a22"/></radialGradient>
+          <radialGradient id="gStom" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="#f9c09a"/><stop offset="1" stop-color="#d8794f"/></radialGradient>
+          <radialGradient id="gKid" cx=".35" cy=".35" r=".8"><stop offset="0" stop-color="#d06a5c"/><stop offset="1" stop-color="#7a2a25"/></radialGradient>
+          <radialGradient id="gBrain" cx=".45" cy=".35" r=".8"><stop offset="0" stop-color="#fad0dc"/><stop offset="1" stop-color="#d68aa6"/></radialGradient>
+          <radialGradient id="gBlad" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="#fbe39a"/><stop offset="1" stop-color="#d9a92f"/></radialGradient>
+        </defs>
+        <g id="zoomable"></g>
+      </svg>
+      <div class="tip" id="tip"></div>
+      <div id="plate" class="atlpl" hidden></div>
+      <div id="v3d" class="v3d"><p class="v3d-load">Chargement du corps en 3D…</p><p class="v3d-cred">Modèles 3D : BodyParts3D, © The Database Center for Life Science (CC BY-SA 2.1 JP) · rendu three.js</p><p class="v3d-tag" id="v3dTag" hidden></p><div class="v3d-nav" role="group" aria-label="Se déplacer le long du corps"><button type="button" data-pan="1" aria-label="Monter vers la tête">▲</button><button type="button" data-pan="-1" aria-label="Descendre vers les pieds">▼</button></div></div>
+
+    </div>
+<div class="ecg" aria-hidden="true"><svg viewBox="0 0 300 60"><path d="M0 34 H40 C44 34 46 28 50 28 C54 28 56 34 60 34 H74 L78 38 L84 6 L90 44 L94 34 H112 C122 34 126 22 136 22 C146 22 150 34 160 34 H300" fill="none" stroke="#c9c2ba" stroke-width="2"/><text x="50" y="20" font-size="15" font-weight="700" text-anchor="middle" fill="#3b3632">P</text><text x="84" y="57" font-size="15" font-weight="700" text-anchor="middle" fill="#3b3632">QRS</text><path class="tr" d="M0 34 H40 C44 34 46 28 50 28 C54 28 56 34 60 34 H74 L78 38 L84 6 L90 44 L94 34 H112 C122 34 126 22 136 22 C146 22 150 34 160 34 H300" fill="none" stroke="#c4323b" stroke-width="2.4" stroke-linecap="round"/></svg><div class="txt"><p><b>Onde P</b> : signal des oreillettes, qui se contractent juste après.</p><p><b>QRS</b> : signal des ventricules, qui éjectent le sang.</p><p><i style="background:#3e5fb4"></i>Sang pauvre en oxygène <i style="background:#c4323b;margin-left:8px"></i>riche en oxygène</p></div></div>
+    <div class="zbtn"><button id="zOrg">Quiz des organes</button><button id="zReset">Tout le corps</button><button id="zSkin" aria-pressed="true">Masquer la peau</button><button id="zLbl" hidden aria-pressed="false">Afficher les noms</button></div>
+    <div class="ptools" id="pchips"></div>
+  </section>
+
+  <section class="book pop" id="book" aria-live="polite" tabindex="-1"></section>
+</main>
+
+<section class="band">
+  <div class="in">
+    <h2>Les valeurs de tes cours à connaître par cœur</h2>
+    <p>Adulte au repos, d'après le cours « Les paramètres vitaux ». Toute anomalie se transmet à l'IDE et se trace.</p>
+    <div class="cst">
+      <div><b>60 – 100 bpm</b>Pouls<small>tachycardie &gt; 100, bradycardie &lt; 60</small></div>
+      <div><b>≈ 120/80 mmHg</b>Pression artérielle<small>HTA &gt; 140/90, hypotension &lt; 100/60</small></div>
+      <div><b>12 – 20 /min</b>Fréquence respiratoire<small>nouveau-né 40 à 60</small></div>
+      <div><b>95 – 100 %</b>SpO₂ en air ambiant<small>en dessous : hypoxie</small></div>
+      <div><b>36,5 – 37,5 °C</b>Température<small>fébricule jusqu'à 38, hypothermie &lt; 35,5</small></div>
+      <div><b>0,80 – 1,20 g/L</b>Glycémie à jeun<small>hypoglycémie &lt; 0,70 g/L, hyperglycémie &gt; 1,80 g/L après un repas</small></div>
+      <div><b>≈ 1,5 L / 24 h</b>Diurèse<small>besoin d'uriner dès 200 mL</small></div>
+      <div><b>15 / 15</b>Score de Glasgow<small>9 à 7 coma lourd, 6 à 3 coma profond</small></div>
+    </div>
+  </div>
+</section>
+<dialog id="patch" aria-labelledby="patchH">
+ <form method="dialog" class="pn">
+  <p class="pn-date">Mise à jour du 15 décembre 2026 (soir)</p>
+  <h2 id="patchH" tabindex="-1">Quoi de neuf ?</h2>
+  <h3>Nouvelles façons de réviser</h3>
+  <p class="pn-note">Sur l'accueil, sous « Autres façons de réviser » :</p>
+  <ul style="margin:6px 0 10px;padding-left:20px">
+   <li><b>Partiel blanc sur 20</b> : 20 questions de tous les systèmes, en temps limité. Pas de correction pendant l'épreuve : ta note sur 20 et la correction arrivent à la fin.</li>
+   <li><b>À revoir aujourd'hui</b> : toutes les questions qui reviennent aujourd'hui (une erreur revient le lendemain, une bonne réponse après 1, 3, 7, 14 puis 30 jours), situations cliniques comprises.</li>
+   <li><b>Ma progression par système</b> : ton pourcentage de réussite dans chaque système, du plus fragile au plus solide, avec un bouton pour refaire tes erreurs.</li>
+  </ul>
+  <h3>Système endocrinien : thyroïde et surrénales</h3><p class="pn-hint">Touche la ligne pour l'ouvrir.</p>
+  <ul class="pn-list">
+   <li><button type="button" class="pn-go" data-sys="endocrinien" data-tab2="cours" data-h="Les glandes endocrines"><b>Les glandes endocrines</b> <span>Pancréas, surrénales, thyroïde : où elles sont, ce qu'elles fabriquent</span></button></li>
+   <li><button type="button" class="pn-go" data-sys="endocrinien" data-tab2="patho" data-h="La thyroïde : hypo et hyperthyroïdie"><b>La thyroïde</b> <span>Hypo et hyperthyroïdie, Levothyrox®</span></button></li>
+   <li><button type="button" class="pn-go" data-sys="endocrinien" data-tab2="patho" data-h="Les glandes surrénales"><b>Les glandes surrénales</b> <span>Cortisol, aldostérone, adrénaline</span></button></li>
+  </ul>
+  <p class="pn-note">10 nouvelles questions. Tes cours ne détaillent pas la thyroïde ni les surrénales : ces fiches et ces questions sont marquées « Hors de tes cours », avec leurs sources (documents du Genially de l'IFAS, Vidal). Vérifie-les avec ton formateur.</p>
+  <p class="pn-note">Le lien « Revoir le passage du cours » mène maintenant à la bonne fiche pour 16 questions qui renvoyaient ailleurs (par exemple les bas de contention de Mme D. ou les médicaments des situations), et il cherche aussi dans l'onglet « Rôle de l'AS ».</p>
+  <hr style="border:0;border-top:1px solid var(--line);margin:22px 0 14px">
+  <p class="pn-date">Mise à jour précédente : 15 décembre 2026 (matin)</p>
+  <h3>Deux nouveaux cours</h3><p class="pn-hint">Touche la ligne pour l'ouvrir.</p>
+  <ul class="pn-list">
+   <li><button type="button" class="pn-go" data-sys="soins" data-tab2="cours" data-h="Le bon usage des antiseptiques"><b>Le bon usage des antiseptiques</b> <span>Soins : choisir, appliquer (temps de contact, séchage), conserver un flacon, contre-indications, conduite en cas d'AES</span></button></li>
+   <li><button type="button" class="pn-go" data-sys="digestif" data-tab2="cours" data-h="Les soins de bouche non médicamenteux"><b>Les soins de bouche non médicamenteux</b> <span>Digestif : bouche saine ou sèche, grille d'évaluation de l'état buccal, mucite, mycose</span></button></li>
+  </ul>
+  <p class="pn-note">27 nouvelles questions, dont 6 dans 2 situations. Douche préopératoire : ton ancien cours et le protocole du CHU ne disent pas la même chose ; la fiche « Avant et pendant l'opération » montre les deux versions. 3 mots ajoutés au lexique (AES, AMM, bactéricide).</p>
+  <hr style="border:0;border-top:1px solid var(--line);margin:22px 0 14px">
+  <p class="pn-date">Mise à jour précédente : 14 décembre 2026</p>
+  <h3>Un lexique dans les fiches</h3><p class="pn-hint">Touche la ligne pour l'ouvrir.</p>
+  <ul class="pn-list">
+   <li><button type="button" class="pn-go" data-sys="nerveux" data-tab2="patho" data-h="La douleur"><b>Les mots soulignés en pointillés</b> <span>Touche-les (ou survole-les à la souris) pour voir leur définition : Algoplus®, Glasgow, dysurie, PAVM… 64 termes</span></button></li>
+  </ul>
+  <p class="pn-note">Nouveau : le bouton <b>Lexique</b>, en haut à côté de « Mes erreurs », liste toutes les définitions par ordre alphabétique, avec une recherche et un lien vers la fiche où le terme apparaît.</p>
+  <p class="pn-note">Les définitions viennent de tes cours. Quand un cours ne fait que citer un terme (Algoplus®, Doloplus®, FLACC, grille AGGIR), la bulle le complète avec une source officielle (HAS, SFAP, service-public) et l'indique « Hors de tes cours ». Le lexique apparaît dans les fiches et dans les explications après ta réponse, jamais dans les questions.</p>
+  <hr style="border:0;border-top:1px solid var(--line);margin:22px 0 14px">
+  <p class="pn-date">Mise à jour précédente : 12 décembre 2026</p>
+  <h3>Un nouveau système : Santé mentale</h3>
+  <ul class="pn-list">
+   <li><button type="button" class="pn-go" data-sys="mental" data-tab2="cours" data-h="Psychose, névrose et états limites"><b>Psychose, névrose et états limites</b> <span>Les 5 repères, les signes, la posture de l'AS, les signaux d'alerte, le poids des mots</span></button></li>
+   <li><button type="button" class="pn-go" data-sys="mental" data-tab2="patho" data-h="La dépression"><b>Les pathologies</b> <span>Schizophrénie, dépression, troubles bipolaires, personnalité état limite</span></button></li>
+   <li><button type="button" class="pn-go" data-sys="mental" data-tab2="cours" data-h="Isolement et contention en psychiatrie"><b>Isolement et contention</b> <span>Déplacé de Soins vers Santé mentale, avec ses questions</span></button></li>
+  </ul>
+  <h3>Trois nouveaux cours</h3>
+  <ul class="pn-list">
+   <li><button type="button" class="pn-go" data-sys="locomoteur" data-tab2="patho" data-h="Les fractures"><b>Fractures, luxations et entorses</b> <span>Locomoteur : types, signes, complications primaires, secondaires et tardives, traitements</span></button></li>
+   <li><button type="button" class="pn-go" data-sys="soins" data-tab2="cours" data-h="La chirurgie ambulatoire"><b>La chirurgie ambulatoire</b> <span>Soins : séjour de 12 h maximum, parcours au CHU, ton rôle avant et après l'intervention, la sortie</span></button></li>
+   <li><button type="button" class="pn-go" data-sys="respiratoire" data-tab2="cours" data-h="Le patient sous assistance respiratoire"><b>Le patient sous assistance respiratoire</b> <span>Respiratoire : signes de lutte et de gravité, intubation, décubitus ventral, ECMO, sevrage</span></button></li>
+  </ul>
+  <p class="pn-note">73 nouvelles questions, dont 15 dans 5 situations. Débits des masques à oxygène : les deux cours ne donnent pas les mêmes chiffres, la fiche « Oxygénothérapie » montre les deux versions.</p>
+  <hr style="border:0;border-top:1px solid var(--line);margin:22px 0 14px">
+  <p class="pn-date">10 décembre 2026 (fin de journée)</p>
+  <h3>Un nouveau cours</h3>
+  <ul class="pn-list">
+   <li><button type="button" class="pn-go" data-sys="soins" data-tab2="cours" data-h="Le parcours de soins"><b>Le parcours de soins</b> <span>Soins : les piliers, l'évaluation globale en 5 domaines, le chemin clinique, ton rôle de « yeux et oreilles » de l'équipe</span></button></li>
+  </ul>
+  <p class="pn-note">10 nouvelles questions, dont 3 dans une situation : Mme Roche rentre chez elle après une prothèse de hanche. Précisé : à partir de 70 ans, le repère de dénutrition est un IMC &lt; 21. Corps 3D : le cartilage du nez a été retiré du squelette (le nez n'est pas en os).</p>
+  <hr style="border:0;border-top:1px solid var(--line);margin:22px 0 14px">
+  <p class="pn-date">Mise à jour précédente : 10 décembre 2026 (soir)</p>
+  <h3>Un nouveau corps en 3D</h3>
+  <ul class="pn-list">
+   <li>Le mannequin est maintenant un <b>corps en 3D</b> : fais-le tourner avec le doigt ou la souris, touche un organe pour ouvrir son cours.</li>
+   <li>Bouton <b>Homme / Femme</b> en haut du corps.</li>
+   <li>Pour <b>monter ou descendre</b> le long du corps, glisse vers le haut ou vers le bas, ou utilise les flèches ▲ ▼ à droite du corps.</li>
+   <li>Onglet <b>Planche</b> : les planches de l'atlas avec les légendes en français, et un mode « Cacher les légendes » pour réviser.</li>
+   <li>Le <b>quiz des organes</b> se joue directement sur le corps 3D.</li>
+  </ul>
+  <p class="pn-note">Si le corps 3D ne s'affiche pas sur ton appareil, tes cours, quiz et situations restent tous accessibles. Modèles 3D : BodyParts3D (CC BY-SA 2.1 JP) ; planches : atlas OpenStax (CC BY 4.0).</p>
+  <hr style="border:0;border-top:1px solid var(--line);margin:22px 0 14px">
+  <p class="pn-date">Plus tôt ce 10 décembre</p>
+  <h3>Trois nouveaux cours</h3><p class="pn-hint">Touche une ligne pour l'ouvrir.</p>
+  <ul class="pn-list">
+   <li><button type="button" class="pn-go" data-sys="soins" data-tab2="cours" data-h="L'approche du corps et le toucher relationnel"><b>Le toucher relationnel</b> <span>Soins : les 3 dimensions du toucher, le toucher-massage en 3 temps</span></button></li>
+   <li><button type="button" class="pn-go" data-sys="locomoteur" data-tab2="cours" data-h="Attelles, plâtres et tractions"><b>Attelles, plâtres et tractions</b> <span>Os : rôle de l'AS, complications (compression, phlébite, syndrome des loges), surveillance d'une traction</span></button></li>
+   <li><button type="button" class="pn-go" data-sys="urinaire" data-tab2="patho" data-h="Le patient hémodialysé"><b>Le patient hémodialysé</b> <span>Urinaire : stades de l'insuffisance rénale, fistule, rôle de l'AS avant, pendant et après la séance</span></button></li>
+  </ul>
+  <p class="pn-note">36 nouvelles questions, dont 8 dans 2 situations : M.&nbsp;Hugo et son plâtre (Os), M.&nbsp;Bernard en hémodialyse (Urinaire). Précisé d'après le cours des plâtres : sous un plâtre, la phlébite donne une fébricule avec un pouls moins élevé que ne le voudrait la température.</p>
+  <hr style="border:0;border-top:1px solid var(--line);margin:22px 0 14px">
+  <p class="pn-date">Mise à jour précédente : 8 décembre 2026 (soir)</p>
+  <h3>Les diapositives en images de tes cours ont été relues</h3><p class="pn-hint">Touche une ligne pour l'ouvrir.</p>
+  <ul class="pn-list">
+   <li><button type="button" class="pn-go" data-sys="peau" data-tab2="cours" data-h="L'escarre"><b>Escarre</b> <span>4 stades (le stade 4 = ulcération profonde), seuils de Norton, positions, nutrition</span></button></li>
+   <li><button type="button" class="pn-go" data-sys="peau" data-tab2="patho" data-h="Plaies aiguës et chroniques"><b>Bas de contention</b> <span>Comment les enfiler (et DAI ou escarre ?)</span></button></li>
+   <li><button type="button" class="pn-go" data-sys="digestif" data-tab2="patho" data-h="Alimentation et dénutrition de la personne âgée"><b>Dénutrition</b> <span>Critères HAS, dénutrition sévère, arbre de décision, régime peu salé</span></button></li>
+   <li><button type="button" class="pn-go" data-sys="respiratoire" data-tab2="patho" data-h="Oxygénothérapie"><b>Oxygène, aspiration, asthme, BPCO</b> <span>Débits selon le matériel, signes d'efficacité, tenue pour l'aspiration, DEP</span></button></li>
+   <li><button type="button" class="pn-go" data-sys="cardio" data-tab2="patho" data-h="Phlébite (TVP) et embolie pulmonaire"><b>Phlébite, transfusion, infarctus, HTA</b> <span>Transport allongé, vérifications avant transfusion, facteurs de risque</span></button></li>
+   <li><button type="button" class="pn-go" data-sys="nerveux" data-tab2="patho" data-h="Épilepsie et crises convulsives"><b>Épilepsie et AVC</b> <span>Idées reçues, pas héréditaire ; AIT, communiquer avec un aphasique</span></button></li>
+   <li><button type="button" class="pn-go" data-sys="soins" data-tab2="cours" data-h="Les paramètres vitaux"><b>Paramètres vitaux et perfusion</b> <span>Signes de fièvre et d'hypothermie, tension manuelle, FR de l'enfant ; perfusion</span></button></li>
+   <li><button type="button" class="pn-go" data-sys="urinaire" data-tab2="patho" data-h="Troubles de la miction"><b>Troubles de la miction</b> <span>Rétention, dysurie, incontinence d'effort, facteurs favorisants ; sonde et étui</span></button></li>
+  </ul>
+  <p class="pn-note">39 nouvelles questions, plus une dans la situation de Mme&nbsp;D. (bas de contention). Corrigé : l'escarre compte 4 stades ; l'épilepsie n'est pas héréditaire ; Alzheimer : aphasie, apathie, agnosie (et apraxie).</p>
+  <hr style="border:0;border-top:1px solid var(--line);margin:22px 0 14px">
+  <p class="pn-date">En fin d'après-midi</p>
+  <h3>Nouveau : la glycémie capillaire et 5 situations</h3><p class="pn-hint">Touche une ligne pour l'ouvrir.</p>
+  <ul class="pn-list">
+   <li><button type="button" class="pn-go" data-sys="soins" data-tab2="cours" data-h="La glycémie capillaire"><b>La glycémie capillaire</b> <span>Soins : pré- et postprandiale, où piquer, pour un résultat fiable</span></button></li>
+  </ul>
+  <p class="pn-note">25 nouvelles questions dans 5 situations tirées de tes exercices : M.&nbsp;F. et son diabète de type 1, Mme&nbsp;D. et ses bas de contention (Endocrinien) ; Mme&nbsp;L. et sa colique néphrétique, Mme&nbsp;B. et ses brûlures urinaires, M.&nbsp;H. et son globe vésical (Urinaire).</p>
+  <hr style="border:0;border-top:1px solid var(--line);margin:22px 0 14px">
+  <p class="pn-date">Cet après-midi</p>
+  <h3>Nouveau : les médicaments (livret de pharmacologie)</h3><p class="pn-hint">Touche une ligne pour l'ouvrir.</p>
+  <ul class="pn-list">
+   <li><button type="button" class="pn-go" data-sys="soins" data-tab2="cours" data-h="Les grandes classes de médicaments : la méthode"><b>La méthode</b> <span>DCI, rôle, effets secondaires, rôle de l'AS ; l'astuce « Je surveille la survenue des effets secondaires par… »</span></button></li>
+   <li><button type="button" class="pn-go" data-sys="soins" data-tab2="cours" data-h="Médicaments : antalgiques et anti-inflammatoires"><b>Antalgiques et anti-inflammatoires</b> <span>Paliers 1 à 3, AINS, corticoïdes</span></button></li>
+   <li><button type="button" class="pn-go" data-sys="soins" data-tab2="cours" data-h="Médicaments : antibiotiques et anticoagulants"><b>Antibiotiques et anticoagulants</b> <span>Pénicillines, fluoroquinolones ; héparines, AVK, AOD</span></button></li>
+   <li><button type="button" class="pn-go" data-sys="soins" data-tab2="cours" data-h="Médicaments : laxatifs et antidiabétiques"><b>Laxatifs et antidiabétiques</b> <span>Macrogol, lavements ; insulines, metformine, sulfamides, glucagon</span></button></li>
+   <li><button type="button" class="pn-go" data-sys="soins" data-tab2="cours" data-h="Médicaments : antihypertenseurs et diurétiques"><b>Antihypertenseurs et diurétiques</b> <span>Inhibiteurs calciques, bêtabloquants, IEC ; furosémide…</span></button></li>
+   <li><button type="button" class="pn-go" data-sys="soins" data-tab2="cours" data-h="Médicaments : psychotropes"><b>Psychotropes</b> <span>Anxiolytiques, somnifères, neuroleptiques, antidépresseurs</span></button></li>
+   <li><button type="button" class="pn-go" data-sys="soins" data-tab2="atelier"><b>Tableaux de synthèse complétés</b> <span>Les traitements entrent dans les tableaux : tramadol de Mme&nbsp;D., metformine et Amlor® de Mme&nbsp;R., Préviscan® de M.&nbsp;R.</span></button></li>
+  </ul>
+  <p class="pn-note">60 nouvelles questions, dont 29 dans 9 situations tirées de tes exercices (cardiologie, pneumologie, endocrinologie, chirurgie).</p>
+  <hr style="border:0;border-top:1px solid var(--line);margin:22px 0 14px">
+  <p class="pn-date">En fin de matinée</p>
+    <h3>Nouveau : le tableau de synthèse clinique</h3><p class="pn-hint">Touche une ligne pour l'ouvrir.</p>
+  <ul class="pn-list">
+   <li><button type="button" class="pn-go" data-sys="soins" data-tab2="cours" data-h="Le raisonnement clinique et le tableau de synthèse"><b>La méthode du raisonnement clinique</b> <span>Soins : macro-cible, situation à ce jour, CDAR, devenir ; formuler un problème, un risque, une capacité</span></button></li>
+   <li><button type="button" class="pn-go" data-sys="soins" data-tab2="atelier"><b>4 tableaux à construire pas à pas</b> <span>Nouvel onglet « Tableau de synthèse » : Mme&nbsp;D. à l'EHPAD, Mme&nbsp;R. en cardiologie, M.&nbsp;R. aux urgences, M.&nbsp;P. après un AVC. Cibles, données, actions de l'AS détaillées, résultat, puis le tableau corrigé.</span></button></li>
+  </ul>
+  <p class="pn-note">14 nouvelles questions sur la méthode, dans Soins.</p>
+  <hr style="border:0;border-top:1px solid var(--line);margin:22px 0 14px">
+  <p class="pn-date">Ce matin</p>
+    <h3>Nouveaux cours ajoutés</h3><p class="pn-hint">Touche un cours pour l'ouvrir.</p>
+  <ul class="pn-list">
+   <li><button type="button" class="pn-go" data-sys="soins" data-tab2="cours" data-h="Avant et pendant l'opération (pré et per-opératoire)"><b>Avant et pendant l'opération</b> <span>Soins : jeûne, préparation cutanée, prémédication, chambre à 20 °C</span></button></li>
+   <li><button type="button" class="pn-go" data-sys="soins" data-tab2="cours" data-h="Après l'opération (post-opératoire)"><b>Après l'opération</b> <span>Soins : SSPI, hémorragie, drains, diurèse dans les 6 h, 1er lever</span></button></li>
+   <li><button type="button" class="pn-go" data-sys="soins" data-tab2="cours" data-h="Vessie de glace et hypothermie"><b>Vessie de glace et hypothermie</b> <span>Soins : effets du froid, le soin, les 3 stades, réchauffer</span></button></li>
+   <li><button type="button" class="pn-go" data-sys="soins" data-tab2="cours" data-h="Le champ de compétences de l'AS"><b>Le champ de compétences de l'AS</b> <span>Soins : vie quotidienne ou soins aigus, ce que l'IDE peut te confier (arrêté du 26 juin 2026)</span></button></li>
+   <li><button type="button" class="pn-go" data-sys="locomoteur" data-tab2="cours" data-h="La prothèse totale de hanche (PTH)"><b>La prothèse totale de hanche</b> <span>Locomoteur : risques, luxation, mobiliser en sécurité, conseils</span></button></li>
+  </ul>
+  <p class="pn-note">50 nouvelles questions, dont 10 dans 2 situations cliniques tirées de tes exercices de chirurgie : M.&nbsp;Théodore au retour du bloc, Mme&nbsp;Agathe et sa prothèse de hanche.</p>
+  <h3>Précisé</h3>
+  <ul class="pn-list">
+   <li><button type="button" class="pn-go" data-sys="soins" data-tab2="cours" data-h="Les paramètres vitaux"><b>Hypothermie : deux repères</b> <span>Sous 35,5 °C à la prise de température ; hypothermie clinique sous 35 °C</span></button></li>
+   <li><button type="button" class="pn-go" data-sys="cardio" data-tab2="patho" data-h="Phlébite (TVP) et embolie pulmonaire"><b>Phlébite : le pouls</b> <span>Fébricule + pouls qui accélère en général ; après une prothèse de hanche, le pouls baisse (dissociation pouls-température)</span></button></li>
+  </ul>
+  <div class="pn-actions"><button class="btn" value="ok">C'est parti</button></div>
+ </form>
+</dialog>
+<dialog id="report" aria-labelledby="rpH">
+ <form method="dialog" class="pn" id="rpForm">
+  <h2 id="rpH" tabindex="-1">Signaler un problème</h2>
+  <p class="rp-q" id="rpQ"></p>
+  <fieldset class="rp-opts"><legend>Qu'est-ce qui ne va pas ?</legend>
+   <label><input type="checkbox" value="Ma réponse aurait dû être acceptée">Ma réponse aurait dû être acceptée</label>
+   <label><input type="checkbox" value="La réponse attendue me semble fausse">La réponse attendue me semble fausse</label>
+   <label><input type="checkbox" value="La question est ambiguë ou mal formulée">La question est ambiguë ou mal formulée</label>
+   <label><input type="checkbox" value="Faute de frappe ou d'orthographe">Faute de frappe ou d'orthographe</label>
+   <label><input type="checkbox" value="Ce n'est pas ce que dit mon cours">Ce n'est pas ce que dit mon cours</label>
+   <label><input type="checkbox" value="Autre problème">Autre problème</label>
+  </fieldset>
+  <label class="rp-com" for="rpCom">Explique en quelques mots (facultatif)</label>
+  <textarea id="rpCom" maxlength="500" placeholder="Par exemple : mon cours dit 30 min, pas 15."></textarea>
+  <p class="pn-note hl-rp">Cette copie hors ligne n'envoie pas les signalements. Pour signaler cette question, ouvre le <a href="https://claude.ai/artifact/2Y8CKp1kNWrkxnSWEnRoFx" target="_blank" rel="noopener">site principal</a> (connexion Internet nécessaire).</p>
+  <div class="rp-fb pn-note" id="rpMsg" role="status"></div>
+  <div class="pn-actions" style="gap:10px"><button class="btn alt" value="cancel" formnovalidate>Fermer</button><button class="btn" type="button" id="rpSend">Envoyer le signalement</button></div>
+ </form>
+</dialog>
+<footer id="foot">Contenu construit à partir de tes cours (IFAS CHU de Poitiers). Ta progression et tes erreurs restent dans ce navigateur : pense à copier ton code de sauvegarde. <button class="linkbtn" id="openPatch">Voir les nouveautés</button></footer>
+
+<script type="importmap">{"imports":{"three":"./vendor/three/three.module.min.js","three/addons/":"./vendor/three/examples/jsm/"}}</script><script src="atlas-data.js"></script><script src="anat.js"></script>
+<script src="data.js"></script><script src="lexique.js"></script>
+<script>
+{
+const D=window.IFAS||{},ids=Object.keys(D),$=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const svg=$('#svg'),fig=$('#fig'),book=$('#book'),tip=$('#tip');
+const TYPES={qcm:"QCM",multi:"Plusieurs réponses",trous:"Texte à trous",redac:"Rédaction",intrus:"Trouve l'intrus",vf:"Vrai ou faux ?"};
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const BLOC=window.BLOC||{id:'b2',nom:'Bloc 2'},KEY='ifas-'+BLOC.id;
+let st={v:3,last:{},err:[],seen:{},box:{},casd:{},daily:null,types:Object.keys(TYPES)};
+let saved={};try{saved=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){}
+const hadData=Object.keys(saved).length>0;st=Object.assign(st,saved);
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+/* index de toutes les questions (quiz + situations cliniques), par identifiant stable */
+const IX={};
+ids.forEach(sid=>{D[sid].quiz.forEach(q=>IX[q.id]={sid,q});(D[sid].cas||[]).forEach(c=>c.q.forEach(q=>IX[q.id]={sid,q,cas:c}))});
+/* migration des anciennes clés « système:position » */
+function migrate(){const mp=k=>{const m=/^(\w+):(\d+)$/.exec(k);if(!m)return IX[k]?k:null;const q=D[m[1]]&&D[m[1]].quiz[+m[2]];return q?q.id:null};
+ st.err=[...new Set((st.err||[]).map(mp).filter(Boolean))];const s2={};for(const k in st.seen||{}){const n=mp(k);if(n)s2[n]=st.seen[k]}st.seen=s2;
+ st.last=Object.assign({},st.best||{},st.last||{});delete st.best;st.daily=null;st.v=3;save()}
+if(hadData&&(!saved.v||saved.v<3))migrate();
+['last','seen','box','casd'].forEach(k=>{if(!st[k]||typeof st[k]!=='object')st[k]={}});
+st.err=(st.err||[]).filter(k=>IX[k]);if(!Array.isArray(st.types)||!st.types.length)st.types=Object.keys(TYPES);
+const done=id=>(st.last[id]||0)>=70;
+const ADDED={soins:134,digestif:20,respiratoire:27,peau:10,nerveux:16,endocrinien:11,locomoteur:34,cardio:5,urinaire:13};/* questions ajoutées les 4, 6, 8, 10, 12 et 15 décembre, pour ceux qui ont validé avant */
+const newQ=id=>{if(st.last[id]==null)return 0;const base=(st.lastN||{})[id]!=null?st.lastN[id]:D[id].quiz.length-(ADDED[id]||0);return Math.max(0,D[id].quiz.length-base)};
+const newBadge=id=>{const n=newQ(id);return n?` <span class="newq">+${n} nouvelle${n>1?'s':''}</span>`:''};
+const shuf=(a,r=Math.random)=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=r()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const addDays=(d,n)=>{const x=new Date(d+'T12:00:00');x.setDate(x.getDate()+n);return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0')};
+const seeded=str=>{let h=1779033703;for(const c of str)h=Math.imul(h^c.charCodeAt(0),3432918353),h=h<<13|h>>>19;return()=>{h=Math.imul(h^h>>>16,2246822507);h=Math.imul(h^h>>>13,3266489909);return((h^=h>>>16)>>>0)/4294967296}};
+/* répétition espacée : boîtes de Leitner, la question revient à J+1, J+3, J+7, J+14 puis J+30 */
+const GAP=[1,3,7,14,30];
+function learn(id,ok){st.days=st.days||{};st.days[today()]=1;const b=(st.box[id]||{b:0}).b,nb=ok?Math.min(b+1,5):0;st.box[id]={b:nb,due:addDays(today(),ok?GAP[nb-1]:1)};st.seen[id]=today();st.err=st.err.filter(x=>x!==id);if(!ok)st.err.push(id)}
+const keysOf=sid=>(sid==='*'?ids:[sid]).flatMap(s=>D[s].quiz.map(q=>q.id));
+const item=k=>IX[k]?Object.assign({id:k},IX[k]):null;
+function daily(sid){const t=today();if(!st.daily||st.daily.date!==t)st.daily={date:t,sets:{},done:{}};
+ if(st.daily.sets[sid]&&st.daily.sets[sid].every(k=>IX[k]))return st.daily.sets[sid];
+ const r=seeded(t+sid),pool=keysOf(sid),N=sid==='*'?12:10,B=st.box,E=new Set(st.err);
+ const due=shuf(pool.filter(k=>B[k]&&B[k].due<=t),r).sort((a,b)=>B[a].due<B[b].due?-1:B[a].due>B[b].due?1:B[a].b-B[b].b);
+ const legacy=shuf(pool.filter(k=>!B[k]&&st.seen[k]),r).sort((a,b)=>E.has(b)-E.has(a));
+ const fresh=shuf(pool.filter(k=>!B[k]&&!st.seen[k]),r);
+ const later=shuf(pool.filter(k=>B[k]&&B[k].due>t),r).sort((a,b)=>B[a].due<B[b].due?-1:B[a].due>B[b].due?1:0);
+ const keepNew=Math.min(3,fresh.length),pick=[...due,...legacy].slice(0,N-keepNew);
+ for(const k of [...fresh,...later])if(pick.length<N&&!pick.includes(k))pick.push(k);
+ st.daily.sets[sid]=pick;save();return pick}
+const dailyDone=sid=>st.daily&&st.daily.date===today()&&st.daily.done[sid]!=null?st.daily.done[sid]:null;
+const dueCount=sid=>keysOf(sid).filter(k=>st.box[k]&&st.box[k].due<=today()).length;
+/* correction des rédactions : début de mot, négation par proposition */
+const norm=s=>String(s).toLowerCase().replace(/œ/g,'oe').replace(/₂/g,'2').normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[’`]/g,"'").replace(/[,;:!?]/g,'.').replace(/[^a-z0-9.' ]+/g,' ').replace(/\s+/g,' ').trim();
+const NEG=/(^|[^a-z0-9])(ne|n|pas|jamais|sans|aucun|aucune|eviter|evite|evitez|ni|non|interdit)(?![a-z0-9])/;
+const esc=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+const clauses=t=>norm(t).split(/[.;:!?]| et | puis | mais | ensuite | car | donc | ou /).map(c=>c.trim()).filter(Boolean);
+function grpHit(cl,g){const needNeg=/^ne (pas|jamais|rien|plus)/i.test(g[0]),stems=g.length>1?g.slice(1):g;
+ return stems.some(raw=>{const exact=/\$$/.test(raw),s=norm(raw.replace(/\$$/,''));if(!s)return false;
+  const re=new RegExp('(^|[^a-z0-9])'+esc(s)+(exact?'(?![a-z0-9])':'')),stemNeg=NEG.test(s);
+  return cl.some(c=>{const m=re.exec(c);if(!m)return false;if(needNeg)return NEG.test(c);if(stemNeg)return true;
+  /* une négation compte si elle précède le mot-clé ou le suit immédiatement (« je masse pas ») */
+  const e=m.index+m[0].length,zone=c.slice(0,e)+c.slice(e).match(/^\S*\s*\S*/)[0];return !NEG.test(zone)})})}
+
+/* ---------- zoom ---------- */
+const SEX='m';const Z={nerveux:[150,0,220,260],mental:[150,0,220,260],cardio:[177,116,196,220],respiratoire:[150,110,220,250],digestif:[160,315,200,215],urinaire:[160,370,200,175],peau:[0,0,520,900],locomoteur:[90,150,340,740],soins:[290,80,230,480],endocrinien:[120,265,280,250]};
+let vb=[0,0,520,900],anim,view='front';const TAP=matchMedia('(hover:none)').matches?'Touche':'Clique';
+function fit([x,y,w,h]){const r=svg.clientWidth/svg.clientHeight||.6;let W=w,H=h;if(W/H<r)W=H*r;else H=W/r;return[x+w/2-W/2,y+h/2-H/2,W,H]}
+function zoomTo(t){const to=fit(t),fr=vb.slice(),t0=performance.now(),dur=reduce?0:650;cancelAnimationFrame(anim);
+ const step=n=>{const k=dur?Math.min(1,(n-t0)/dur):1,e=k<.5?2*k*k:1-(-2*k+2)**2/2;vb=fr.map((v,i)=>v+(to[i]-v)*e);svg.setAttribute('viewBox',vb.join(' '));{const k=Math.min(svg.clientWidth/vb[2],svg.clientHeight/vb[3])||1;$$('.lbls').forEach(g=>{g.style.fontSize=Math.max(13.5*vb[2]/520,(view==='trans'?12:10.5)/k)+'px'});$$('.cutnote text').forEach(t=>t.style.fontSize=Math.max(14,12/k)+'px');$$('.cuttitle').forEach(t=>t.style.fontSize=Math.max(16,12/k)+'px')}if(k<1)anim=requestAnimationFrame(step)};anim=requestAnimationFrame(step)}
+
+/* ---------- planche ---------- */
+function pchips(){$('#pchips').innerHTML=ids.map(id=>`<button class="pchip${cur===id?' on':''}${done(id)?' done':''}" data-open="${id}" style="--c:${D[id].c}"><i style="background:${D[id].c}"></i>${D[id].n}</button>`).join('')}
+function light(id){if(id!==PLID){PLID=id;PLI=0}if(typeof view!=='undefined'&&view==='plate')setTimeout(drawPlate);$$('.sys').forEach(g=>g.classList.toggle('on',!!id&&(g.dataset.id===id||g.dataset.for===id)));fig.classList.toggle('dim',!!id);fig.classList.toggle('zc',id==='cardio'&&view==='front');document.documentElement.style.setProperty('--sc',id?D[id].c:'var(--brand)');
+ $('#plabel').innerHTML=id?`<b>${D[id].n}</b>${D[id].zone}`:`<b>Vue d'ensemble</b>${TAP} sur un organe`}
+$$('.sys[data-id][tabindex]').forEach(g=>g.setAttribute('role','button'));
+$$('.sys[data-id]').forEach(g=>{
+ g.addEventListener('pointermove',e=>{if(OQ)return;const r=fig.getBoundingClientRect(),id=g.dataset.id;g.style.setProperty('--hc',D[id].c);tip.textContent=D[id].n;tip.style.left=(e.clientX-r.left)+'px';tip.style.top=(e.clientY-r.top)+'px';tip.style.opacity=1;$$(`.sys[data-id="${id}"],.sys[data-for="${id}"]`).forEach(x=>x.classList.add('hov'))});
+ g.addEventListener('pointerleave',()=>{tip.style.opacity=0;$$('.hov').forEach(x=>x.classList.remove('hov'))});
+ g.addEventListener('click',e=>{e.stopPropagation();openSys(g.dataset.id)});
+ g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openSys(g.dataset.id)}})});
+$('#zReset').onclick=()=>home();
+$('#zLbl').onclick=e=>{const b=e.currentTarget,on=b.getAttribute('aria-pressed')!=='true';if(view==='front')lblUser=on;b.setAttribute('aria-pressed',on);b.textContent=on?'Masquer les noms':'Afficher les noms';$$('.lbls').forEach(g=>g.classList.toggle('show',on))};
+addEventListener('resize',()=>{if(!anim)return;zoomTo(view==='front'&&cur?Z[cur]:[0,0,520,900])});
+function setView(v){view=v;$$('.view').forEach(g=>g.toggleAttribute('hidden',g.id!=='v-'+v));svg.toggleAttribute('hidden',v==='plate'||v==='3d');$('#plate').toggleAttribute('hidden',v!=='plate');$('#v3d').toggleAttribute('hidden',v!=='3d');if(v==='plate')drawPlate();if(v==='3d')go3d();$$('.views [data-view]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.view===v));
+ vb=[0,0,520,900];svg.setAttribute('viewBox',vb.join(' '));zoomTo(v==='front'&&cur?Z[cur]:[0,0,520,900]);light(cur);
+ if(!OQ){const on=v!=='front'||lblUser,b=$('#zLbl');b.setAttribute('aria-pressed',on);b.textContent=on?'Masquer les noms':'Afficher les noms';$$('.lbls').forEach(g=>g.classList.toggle('show',on))}}
+let lblUser=false;
+$$('.views [data-view]').forEach(b=>b.onclick=()=>{if(OQ&&b.dataset.view!=='front')return;setView(b.dataset.view)});
+/* ---- Planches de l'atlas ---- */
+
+/* ---- Corps 3D ---- */
+if($('#zMus'))$('#zMus').onclick=async e=>{const b=e.currentTarget,on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);b.textContent=on?'Masquer les muscles':'Afficher les muscles';if(view!=='3d')setView('3d');const v=await V3P;if(!v)return;b.disabled=true;await v.setMuscles(on);b.disabled=false};
+$('#zSkin').onclick=async e=>{const b=e.currentTarget,on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);b.textContent=on?'Masquer la peau':'Afficher la peau';const v=await V3P;v&&v.setSkin(on)};
+const F3={nerveux:['cerveau','moelle','yeux'],cardio:['coeur','aorte'],respiratoire:['poumons','trachee'],digestif:['foie','estomac','grele','colon'],urinaire:['reins','vessie'],endocrinien:['surrenales','thyroide','pancreas'],locomoteur:['squelette'],mental:['cerveau'],peau:['peau'],soins:null};
+let V3=null,V3P=null;
+$$('[data-pan]').forEach(b=>{let t=null;const go=()=>V3&&V3.pan(+b.dataset.pan);b.onpointerdown=e=>{e.preventDefault();go();t=setInterval(go,120)};const stop=()=>{clearInterval(t);t=null};b.onpointerup=b.onpointerleave=b.onpointercancel=stop;b.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}}});
+function go3d(){if(!V3P)V3P=import('./corps3d.js').then(m=>m.corps3d($('#v3d'),{sex:SEXP,onProgress:(g,t)=>{const l=$('.v3d-load');if(l)l.textContent=`Chargement du corps en 3D… ${t?Math.round(100*g/t)+' %':(g/1e6).toFixed(1)+' Mo'}`},onPick:(id,o)=>{if(OQ)return orgCheck3d(id);const sys=o&&o.sys;const t=$('#v3dTag');t.textContent=o?o.n:id;t.hidden=false;if(sys&&D[sys]&&sys!==cur)openSys(sys)}})).then(v=>{V3=v;window.__v3=v;$('.v3d-load')?.remove();return v}).catch(e=>{$('.v3d-load').textContent='La 3D ne s\'affiche pas sur cet appareil : utilise l\'onglet Planche ; tes cours et quiz sont juste en dessous.';console.warn(e)});
+ V3P.then(v=>{if(!v)return;if(OQ){v.show(null);v.home();return}const id=cur;v.show(id&&F3[id]?(id==='mental'?'nerveux':id):null);id&&F3[id]&&id!=='locomoteur'&&id!=='peau'?v.focus(F3[id]):v.home()})}
+var PLI=0,PLHIDE=false,PLID=null;
+$$('.org').forEach(p=>{const g=p.closest('.sys'),k=g&&(g.dataset.id||g.dataset.for);if(k&&D[k])p.style.setProperty('--c',D[k].c)});
+function drawPlate(){const el=$('#plate');if(!el)return;const id=cur,all=(window.ATLAS_PL||{})[id==='mental'?'nerveux':id];
+ if(!id){el.innerHTML=`<p class="pl-empty">${TAP} sur un organe du corps, puis reviens ici pour voir la planche de l'atlas.</p>`;return}
+ if(!all){el.innerHTML=`<p class="pl-empty">Pas de planche de l'atlas pour ${D[id].n}. Regarde le corps en 3D.</p>`;return}
+ const L=all.filter(p=>!p.sex||p.sex===SEXC);if(PLI>=L.length)PLI=0;const p=L[PLI];const FS=(()=>{const f=p.labels.map(l=>l.fs).sort((a,b)=>a-b);return f.length?f[Math.floor(f.length/2)]:2})();
+ el.innerHTML=`<div class="pl-bar">${L.length>1?`<div class="pl-tabs" role="tablist">${L.map((q,i)=>`<button role="tab" aria-selected="${i===PLI}" data-pli="${i}">${q.t}</button>`).join('')}</div>`:`<b class="pl-t">${p.t}</b>`}<button class="pl-hide" aria-pressed="${PLHIDE}">${PLHIDE?'Montrer les légendes':'Cacher les légendes (révision)'}</button></div>
+ <div class="pl-scroll"><figure class="pl-fig${PLHIDE?' hide':''}" style="aspect-ratio:${p.w}/${p.h}"><img src="${p.f}" alt="Planche de l'atlas : ${p.t}">${p.labels.map((l,i)=>`<button class="pl-l ${l.a}" data-i="${i}" style="${l.a==='l'?'left':'right'}:${l.a==='l'?l.x:(100-l.x).toFixed(2)}%;top:${l.y}%;max-width:${(l.a==='l'?100-l.x:l.x).toFixed(1)}%;--fs:${(FS*p.w/p.h*0.9).toFixed(2)}">${l.t}</button>`).join('')}</figure></div>
+ <p class="pl-cap">Planche adaptée de l'atlas OpenStax « Anatomy and Physiology 2e » (fig. ${p.fig}), licence CC BY 4.0, légendes traduites.${PLHIDE?' Touche une case pour voir le nom.':''}</p>`;
+ el.querySelectorAll('[data-pli]').forEach(b=>b.onclick=()=>{PLI=+b.dataset.pli;drawPlate()});
+ el.querySelector('.pl-hide').onclick=()=>{PLHIDE=!PLHIDE;drawPlate()};
+ el.querySelectorAll('.pl-l').forEach(b=>b.onclick=()=>b.classList.toggle('show'))}
+const SEXP=(()=>{try{return JSON.parse(localStorage.getItem('ifas-prefs')||'{}').sex==='f'?'f':'m'}catch(e){return 'm'}})();
+let SEXC=SEXP;
+$$('[data-sex]').forEach(b=>{b.setAttribute('aria-pressed',b.dataset.sex===SEXP);b.onclick=async()=>{const g=b.dataset.sex;SEXC=g;if(view==='plate')drawPlate();$$('[data-sex]').forEach(x=>x.setAttribute('aria-pressed',x===b));try{const P=JSON.parse(localStorage.getItem('ifas-prefs')||'{}');P.sex=g;localStorage.setItem('ifas-prefs',JSON.stringify(P))}catch(e){}if(view==='3d'){const v=await V3P;v&&v.setSex(g)}else if(V3P){V3P.then(v=>v&&v.setSex(g))}}});
+
+/* ---------- vues ---------- */
+let cur=null,tab='cours',S=null;
+const esch=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function paint(h){document.body.classList.remove('is-home');book.innerHTML=h;book.classList.remove('pop');void book.offsetWidth;book.classList.add('pop')}
+function progress(){pills();const n=ids.filter(done).length;$('#progTxt').textContent=n+' / '+ids.length;$('#ring').style.strokeDashoffset=113.1*(1-n/ids.length);$('#hErr').textContent='Mes erreurs'+(st.err.length?` (${st.err.length})`:'');pchips()}
+function home(){stopOrg();clearInterval(TICK);cur=null;S=null;light(null);if(view==='3d')go3d();zoomTo([0,0,520,900]);progress();
+ const total=ids.reduce((n,id)=>n+D[id].quiz.length,0),ncas=ids.reduce((n,id)=>n+(D[id].cas||[]).length,0),due=dueCount('*');
+ paint(`<h2>Qu'est-ce qu'on révise aujourd'hui ?</h2>
+ <p class="lead">${TAP} sur un organe de la planche ou choisis un système ci-dessous. ${total+ids.reduce((n,id)=>n+(D[id].cas||[]).reduce((m,c)=>m+c.q.length,0),0)} questions, dont une partie dans ${ncas} situations cliniques, tirées de tes cours du ${BLOC.nom}.</p>
+ ${dayCard(due)}
+ <h3 class="sec">Les systèmes</h3>
+ <div class="tabsys">${ids.map(id=>`<button data-open="${id}" style="--c:${D[id].c}"><span class="tb"></span><span class="nm"><b>${D[id].n}</b><span>${D[id].zone}</span></span><span class="sc">${done(id)?'<span class="ok">Validé<svg class="ck" viewBox="0 0 12 10" aria-hidden="true"><path d="M1.5 5.5 L4.5 8.5 L10.5 1.5"/></svg></span>':st.last[id]!=null?st.last[id]+' %':'À commencer'}${newBadge(id)}<span class="meter" aria-hidden="true"><div style="width:${st.last[id]||0}%"></div></span></span></button>`).join('')}</div>
+ <p style="margin:8px 0 0;font-size:14px;color:var(--soft)">Un système est validé quand ton dernier passage sur toutes ses questions atteint 70&nbsp;%.</p>
+ ${progCard()}
+ <h3 class="sec">Autres façons de réviser</h3>
+ ${modesCard()}
+ 
+ ${examDateCard()}${saveBox()}`);bindMix();const ed=$('#examDate');if(ed)ed.onchange=()=>{st.examDate=ed.value||null;save();progress()}}
+const _home=home;home=function(){_home();document.body.classList.add('is-home')};
+function dayCard(due){const d=dailyDone('*'),n=daily('*').length;return `<div class="today"><div><h3>Défi du jour</h3><p>${n} questions choisies pour aujourd'hui${due?`, dont ${due} à revoir`:''}. Une erreur revient le lendemain, une bonne réponse après 1, 3, 7, 14 puis 30 jours.${d!=null?` <b>Fait aujourd'hui : ${d} %.</b>`:''}</p></div><button class="btn" data-day="*">${d!=null?'Refaire le défi':'Commencer le défi'}</button></div>`}
+function mixForm(){return `<div class="mode wide"><h3>Quiz général</h3><p>Des questions de tous les systèmes, au hasard. Choisis les formats :</p>
+ <div class="types" id="mixT">${Object.entries(TYPES).map(([k,v])=>`<button class="tchip" aria-pressed="${st.types.includes(k)}" data-t="${k}">${v}</button>`).join('')}</div>
+ <p id="mixMsg" style="color:var(--bad);font-weight:600" hidden>Choisis au moins un format.</p>
+ <div class="row"><button class="btn alt" data-mix="10">10 questions</button><button class="btn alt" data-mix="20">20 questions</button><button class="btn alt" data-mix="40">40 questions</button></div></div>`}
+function bindMix(){$$('#mixT .tchip').forEach(b=>b.onclick=()=>{b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true');st.types=$$('#mixT .tchip[aria-pressed=true]').map(x=>x.dataset.t);save();$('#mixMsg').hidden=st.types.length>0})}
+function saveBox(){return `<details class="acc" style="margin-top:12px"><summary>Sauvegarder ou restaurer ma progression</summary><div>
+ <p>Ta progression est enregistrée dans ce navigateur seulement. Copie ton code de sauvegarde et garde-le (notes, mail à toi-même) : il te permet de la retrouver sur un autre appareil ou après avoir vidé ton navigateur.</p>
+ <div class="row"><button class="btn" id="bkCopy">Copier mon code de sauvegarde</button></div>
+ <textarea id="bkTa" placeholder="Colle ici un code de sauvegarde pour le restaurer…" style="min-height:90px;margin-top:10px"></textarea>
+ <div class="row" style="margin-top:8px"><button class="btn alt" id="bkLoad">Restaurer ce code</button><span id="bkMsg" style="font-weight:700"></span></div></div></details>`}
+const enc=o=>btoa(unescape(encodeURIComponent(JSON.stringify(o)))),dec=s=>JSON.parse(decodeURIComponent(escape(atob(s.trim()))));
+
+function openSys(id,t,focusH){AT=null;document.body.classList.remove('is-home');stopOrg();clearInterval(TICK);cur=id;tab=t||'cours';S=null;light(id);if(view==='3d')go3d();zoomTo(view==='front'?Z[id]:[0,0,520,900]);progress();renderSys();
+ if(innerWidth<=900&&!focusH)$('.plate').scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});if(focusH)setTimeout(()=>{const el=[...book.querySelectorAll('h3,summary')].find(x=>x.textContent.trim().startsWith(focusH));if(!el)return;const d=el.closest('details');if(d)d.open=true;el.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'})},reduce?0:420)}
+
+/* ---------- ateliers : tableau de synthèse clinique (CDAR) ---------- */
+let AT=null;
+const TYP={P:'Problème',R:'Risque',C:'Capacité'};
+function atRecueil(a,open){return `<details class="acc atrec"${open?' open':''}><summary>${open?'Le recueil de données':'Revoir le recueil de données'}</summary><div><p><b>${a.lieu}.</b> ${a.intro}</p>${a.recueil.map(([h,l])=>`<h4>${h}</h4><ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul>`).join('')}</div></details>`}
+function atSteps(a){const st=[['cib']];a.lignes.forEach((l,i)=>{st.push(['don',i],['act',i],['res',i])});st.push(['fin']);return st}
+function atStart(id){const a=D[cur].ateliers.find(x=>x.id===id);AT={a,steps:atSteps(a),k:-1,pts:0,tot:0};atNext()}
+function atNext(){AT.k++;const [kind,i]=AT.steps[AT.k];AT.sel=new Map();AT.checked=false;const a=AT.a,l=a.lignes[i];
+ AT.items=kind==='cib'?shuf(a.cibles.map((c,j)=>({t:c[0],ok:c[1],why:c[2],j}))):kind==='don'?shuf(l.don.map((d,j)=>({t:d[0],exp:d[1],j}))):kind==='act'?shuf(l.act.map((d,j)=>({t:d[0],ok:d[1],why:d[2],j}))):kind==='res'?shuf(l.res.map((d,j)=>({t:d[0],ok:d[1],why:d[2],j}))):[];
+ if(kind==='fin'){const p=AT.tot?Math.round(100*AT.pts/AT.tot):0;st.casd[a.id]=p;save()}
+ $('#atl').innerHTML=atHTML();const h=$('#atl h3');if(h){h.setAttribute('tabindex','-1');h.focus({preventScroll:true});$('#atl').scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'})}}
+function atHTML(){const s=D[cur];
+ if(!AT)return `<h3>S'entraîner au tableau de synthèse clinique</h3><p>Construis le <b>CDAR</b> pas à pas : repère les bonnes cibles, choisis les données qui les justifient, les actions de l'aide-soignant (détaillées, comme tu les ferais vraiment) et le résultat attendu. À la fin, tu obtiens le tableau corrigé complet.</p><p style="color:var(--soft)">La méthode est dans l'onglet <b>Le cours</b>, fiche « Le raisonnement clinique et le tableau de synthèse ».</p><div class="cards">${s.ateliers.map(a=>`<button class="card" data-at="${a.id}"><b>${a.titre}</b><span>${a.lignes.length} cibles à construire${st.casd[a.id]!=null?', dernier score '+st.casd[a.id]+' %':''}</span><span style="font-size:13px">${a.lieu}</span></button>`).join('')}</div>`;
+ const a=AT.a,[kind,i]=AT.steps[AT.k],l=a.lignes[i],n=AT.steps.length-1,c=AT.checked;
+ const head=`<p class="atstep">${a.titre} · étape ${Math.min(AT.k+1,n)} sur ${n}</p><div class="qbar" aria-hidden="true"><div style="width:${Math.round(100*AT.k/n)}%"></div></div>`;
+ if(kind==='fin'){const p=AT.tot?Math.round(100*AT.pts/AT.tot):0;
+  return `${head}<h3>Ton tableau de synthèse clinique corrigé</h3><p><span class="big">${p}&nbsp;%</span> de bons choix (${AT.pts} sur ${AT.tot}).</p>${atRecueil(a,false)}
+  <table class="cdar"><colgroup><col class="c1"><col class="c2"><col class="c3"><col class="c4"></colgroup><thead><tr><th colspan="2">Démarche clinique</th><th colspan="2">Projet de soins</th></tr><tr><th>Cibles</th><th>Données</th><th>Actions</th><th>Résultats</th></tr></thead><tbody>${a.lignes.map(l=>{const g=k=>l.don.filter(d=>d[1]===k).map(d=>`<li>${d[0]}</li>`).join('');
+   const don=l.type==='C'?`<b>Facteurs facilitants</b><ul>${g('f')}</ul><b>Facteurs limitants</b><ul>${g('l')}</ul>`:`<ul>${g('o')}</ul>`;
+   return `<tr><td data-l="Cible (${TYP[l.type]})"><b>${l.cible}</b></td><td data-l="Données">${don}</td><td data-l="Actions de l'AS"><ul>${l.act.filter(x=>x[1]).map(x=>`<li>${x[0]}</li>`).join('')}</ul></td><td data-l="Résultat">${l.res.find(x=>x[1])[0]}</td></tr>`}).join('')}</tbody></table>
+  <p style="margin-top:14px">${a.autres}</p><p style="font-size:14px;color:var(--soft)">Sources : ${a.src}.</p>
+  <div class="row"><button class="btn coral" data-at="${a.id}">Recommencer cette situation</button><button class="btn alt" data-atlist>Autres situations</button></div>`}
+ let q,help,opts;
+ const box=(it,on)=>`<span class="box" aria-hidden="true">${on?'✓':''}</span>`;
+ if(kind==='cib'){q='Parmi ces propositions, lesquelles sont des cibles correctement formulées pour cette situation ?';help='Plusieurs réponses. Une cible n\'est ni un acte de soins, ni un état, ni un jugement de valeur, ni un besoin, ni une fonction.'}
+ if(kind==='don'){q=l.type==='C'?'Classe les données utiles à cette capacité : touche une fois pour « facilitant », deux fois pour « limitant », trois fois pour la retirer.':'Quelles données justifient cette cible ?';help=l.type==='C'?'Une capacité se présente toujours avec ses facteurs facilitants (ressources) et ses facteurs limitants (freins). Certaines données ne servent pas ici.':'Garde seulement les données qui justifient la cible (signes, facteurs de risque). Certaines vont plutôt dans la macro-cible.'}
+ if(kind==='act'){q='Quelles actions mets-tu en place, en tant qu\'aide-soignant ?';help='Plusieurs réponses. Une bonne action est personnalisée, dans ton champ de compétences, et aide à résoudre ou à pallier le problème.'}
+ if(kind==='res'){q='Quel résultat écris-tu ?';help='Une seule réponse. Un résultat est centré sur le patient, mesurable : hypothèse (« portera sur… ») ou avéré (« est… »).'}
+ opts=AT.items.map((it,x)=>{const v=AT.sel.get(x);let cls='opt at',tag='',why='';
+  if(kind==='don'){const lab=v==='f'?'facilitant':v==='l'?'limitant':v==='o'?'retenue':'';tag=lab?`<span class="tag ${v}">${lab}</span>`:'';
+   if(c){const ok=(v||'')===it.exp;if(ok&&it.exp)cls+=' good';else if(!ok&&v)cls+=' wrong';else if(!ok)cls+=' miss';
+    if(!ok)why=`<span class="why">${it.exp==='f'?'C\'est un facteur facilitant.':it.exp==='l'?'C\'est un facteur limitant.':it.exp==='o'?'Cette donnée justifie la cible.':'Cette donnée ne justifie pas la cible.'}</span>`}}
+  else{if(c){if(it.ok&&v)cls+=' good';else if(!it.ok&&v)cls+=' wrong';else if(it.ok)cls+=' miss';if(it.why&&(v||it.ok))why=`<span class="why">${it.why}</span>`}}
+  return `<button class="${cls}" data-ai="${x}" aria-pressed="${!!v}"${c?' disabled':''}>${box(it,!!v)}<span>${it.t}${why}</span>${tag}</button>`}).join('');
+ let fb='';if(c){fb=`<div class="fb ${AT.last===AT.lastTot?'good':'wrong'}" role="status"><b class="t">${AT.last} sur ${AT.lastTot}</b>${kind==='cib'?'Les cibles justes sont construites une par une dans les étapes suivantes.':kind==='res'?'Le résultat évalue l\'efficacité des actions.':'Relis les explications sous les propositions.'}</div>`}
+ return `${head}${kind!=='cib'?`<p class="atstep" style="margin-top:12px">${TYP[l.type]} · ${['Données','Actions','Résultat'][['don','act','res'].indexOf(kind)]}</p><div class="atcib">${l.cible}</div>`:''}
+ ${atRecueil(a,kind==='cib'&&!c)}<h3 class="q">${q}</h3><p style="color:var(--soft)">${help}</p><div class="opts">${opts}</div>${fb}
+ <div class="row">${c?`<button class="btn" data-atnext>${AT.k+1===n?'Voir le tableau corrigé':'Étape suivante'}</button>`:`<button class="btn" data-atcheck>Valider</button>`}<button class="btn alt" data-atlist>Quitter</button></div>`}
+function atPaint(){const d=$('#atl details.atrec'),o=d?d.open:null;$('#atl').innerHTML=atHTML();const n=$('#atl details.atrec');if(n&&o!=null)n.open=o}
+function atClick(t){
+ if(t.dataset.at!=null)return atStart(t.dataset.at);
+ if(t.hasAttribute('data-atlist')){AT=null;$('#atl').innerHTML=atHTML();return}
+ if(t.hasAttribute('data-atnext'))return atNext();
+ const [kind,i]=AT.steps[AT.k];
+ if(t.dataset.ai!=null&&!AT.checked){const x=+t.dataset.ai,v=AT.sel.get(x),C=kind==='don'&&AT.a.lignes[i].type==='C';
+  if(kind==='res'){AT.sel.clear();AT.sel.set(x,1)}
+  else if(C){const nx=!v?'f':v==='f'?'l':null;nx?AT.sel.set(x,nx):AT.sel.delete(x)}
+  else if(kind==='don'){v?AT.sel.delete(x):AT.sel.set(x,'o')}
+  else{v?AT.sel.delete(x):AT.sel.set(x,1)}
+  atPaint();const b=$(`#atl [data-ai="${x}"]`);if(b)b.focus();return}
+ if(t.hasAttribute('data-atcheck')){if(!AT.sel.size){const h=$('#atl .q+p');if(h){h.style.color='var(--bad)';h.setAttribute('role','alert');h.textContent='Fais au moins un choix avant de valider.'}return}
+  let ok=0,tot=0;AT.items.forEach((it,x)=>{const v=AT.sel.get(x);
+   if(kind==='don'){tot++;if((v||'')===it.exp)ok++}
+   else if(kind==='res'){if(it.ok){tot++;if(v)ok++}}
+   else{tot++;if(!!v===!!it.ok)ok++}});
+  AT.last=ok;AT.lastTot=tot;AT.pts+=ok;AT.tot+=tot;AT.checked=true;atPaint();const f=$('#atl .fb');if(f){f.setAttribute('tabindex','-1');f.focus({preventScroll:true});f.scrollIntoView({behavior:reduce?'auto':'smooth',block:'nearest'})}}}
+function renderSys(){const s=D[cur],tabs=[['cours','Le cours'],...(s.patho.length?[['patho','Maladies']]:[]),['role',"Rôle de l'AS"],['quiz',"S'entraîner"],...(s.ateliers?[['atelier','Tableau de synthèse']]:[])];
+ let body='';
+ if(tab==='atelier')body='<div id="atl">'+atHTML()+'</div>';
+ if(tab==='cours')body=s.cours.map(c=>`<h3>${c.h}</h3>${c.b}`).join('');
+ if(tab==='patho')body=`<p>${s.patho.length} fiches. Ouvre-les une par une :</p>`+s.patho.map((p,i)=>`<details class="acc"${i?'':' open'}><summary>${p.h}</summary><div>${p.b}</div></details>`).join('');
+ if(tab==='role')body=`<h3>Ce que fait l'aide-soignant</h3>${s.role}`;
+ if(tab==='quiz'){const c={};s.quiz.forEach(q=>c[q.t]=(c[q.t]||0)+1);
+  const dn=dailyDone(cur),ds=daily(cur),due=ds.filter(k=>st.box[k]&&st.box[k].due<=today()).length,nn=ds.filter(k=>!st.seen[k]).length;
+  body=`<h3>Série du jour : ${ds.length} questions</h3><p>Renouvelée chaque jour à minuit. Aujourd'hui : ${due?`<b>${due}</b> à revoir, `:''}<b>${nn}</b> jamais vue${nn>1?'s':''}, le reste parmi celles qui reviennent bientôt.${dn!=null?` <b>Faite aujourd'hui : ${dn} %.</b>`:''}</p>
+  <div class="row"><button class="btn coral" data-day="${cur}">${dn!=null?'Refaire la série du jour':'Lancer la série du jour'}</button><button class="btn alt" data-full="${cur}">Toutes les questions (${s.quiz.length})</button></div>
+  <p style="margin-top:10px;color:var(--soft)">C'est le passage sur <b>toutes les questions</b> qui valide le système (70&nbsp;%)${st.last[cur]!=null?`. Ton dernier score : <b>${st.last[cur]} %</b>`:''}.</p>
+  <div class="types">${Object.entries(c).map(([k,v])=>`<span class="badge${k==='vf'?' trap':''}">${TYPES[k]} : ${v}</span>`).join('')}</div>
+  ${(s.cas||[]).length?`<h3>Situations cliniques</h3><p>Comme à l'évaluation : un patient, puis des questions qui s'enchaînent. Rédige tes réponses avant de regarder le corrigé.</p><div class="cards">${s.cas.map(c=>`<button class="card" data-cas="${c.id}"><b>${c.titre}</b><span>${c.q.length} questions${st.casd[c.id]!=null?', dernier score '+st.casd[c.id]+' %':''}</span><span style="font-size:13px">${c.src}</span></button>`).join('')}</div>`:''}`}
+ const next=tabs[tabs.findIndex(x=>x[0]===tab)+1];
+ paint(`<h2 class="sysh"><i style="background:${s.c}" aria-hidden="true"></i>${s.n}${done(cur)?' <span class="badge" style="color:var(--ok);border-color:var(--ok)">Validé<svg class="ck" viewBox="0 0 12 10" aria-hidden="true"><path d="M1.5 5.5 L4.5 8.5 L10.5 1.5"/></svg></span>':''}</h2><p class="lead">${s.intro}</p>
+ <div class="tabs" role="tablist" style="--sc:${s.c}">${tabs.map(([k,l])=>`<button class="tab" role="tab" aria-selected="${tab===k}" data-tab="${k}">${l}</button>`).join('')}</div>
+ ${P.tts?'<div class="row"><button class="btn alt" data-say="pane">Écouter cette fiche</button></div>':''}<div class="pane">${body}</div>
+ <div class="row"><button class="btn alt" data-home>← Accueil</button>${next?`<button class="btn" data-tab="${next[0]}">${next[1]} →</button>`:''}</div>`);const at=$('.tab[aria-selected=true]');if(at&&at.parentNode.scrollWidth>at.parentNode.clientWidth)at.parentNode.scrollLeft=at.offsetLeft-at.parentNode.offsetLeft-24}
+
+/* ---------- quiz ---------- */
+function start(list,title,o={}){document.body.classList.remove('is-home');list=list.filter(Boolean);
+ if(!list.length){paint(`<h2>Rien à réviser ici</h2><p class="lead">${o.empty||'Aucune question ne correspond.'}</p><button class="btn" data-home>← Accueil</button>`);return}
+ stopOrg();clearInterval(TICK);S=Object.assign({list:o.ordered?list:shuf(list),i:0,pts:0,title,wrong:[],state:null},o);if(S.exam){S.exam.start=Date.now();TICK=setInterval(tick,1000)}drawQ()}
+function head(){const it=S.list[S.i],q=it.q,c=it.cas;
+ return `<div class="qmeta"><span>${S.title}, question ${S.i+1} sur ${S.list.length}</span><span class="row" style="gap:6px">${S.exam?`<span class="badge timer" id="timerB"><svg class="fob" viewBox="0 0 22 30" aria-hidden="true"><path class="clip" d="M7 1.5 h8 a1.5 1.5 0 0 1 1.5 1.5 v3.5 h-11 v-3.5 a1.5 1.5 0 0 1 1.5 -1.5z M9.5 6.5 h3 v2.5 h-3z"/><circle cx="11" cy="19" r="9"/><path d="M11 11.5 v1.6 M18.5 19 h-1.6 M11 26.5 v-1.6 M3.5 19 h1.6"/><line id="fobH" x1="11" y1="19" x2="11" y2="13"/></svg><span id="timer" aria-live="off">${fmt(left())}</span></span>`:''}${q.hc?'<span class="badge" title="Contenu absent de tes cours : vérifie-le avec ton formateur">Hors de tes cours</span>':''}<span class="badge${q.t==='vf'?' trap':''}">${TYPES[q.t]}${q.t==='vf'?', attention piège':''}</span></span></div><div class="qbar"><div style="width:${S.i/S.list.length*100}%"></div></div>
+ ${c?`<details class="acc"${S.cas?(S.i===0?' open':''):' open'}><summary>${c.titre}</summary><div><p>${c.v}</p><p style="font-size:13px;color:var(--soft)">Source : ${c.src}</p></div></details>`:(S.sid?'':`<span class="kick"><i style="background:${D[it.sid].c}"></i>${D[it.sid].n}</span>`)}`}
+function drawQ(){if(S.i>=S.list.length)return result();
+ const {q}=S.list[S.i];S.state={sel:new Set(),answered:false};let h='';const ord=q.o?shuf(q.o.map((o,i)=>i)):[];
+ if(q.t==='qcm')h=`<div class="q">${q.q}</div><div class="opts">${ord.map(i=>`<button class="opt" data-a="${i}">${q.o[i]}</button>`).join('')}</div>`;
+ if(q.t==='intrus')h=`<div class="q">${q.q}</div><div class="opts grid">${ord.map(i=>`<button class="opt" data-a="${i}">${q.o[i]}</button>`).join('')}</div>`;
+ if(q.t==='multi')h=`<div class="q">${q.q}</div><p style="margin:0;color:var(--soft)">Coche toutes les bonnes réponses.</p><div class="opts">${ord.map(i=>`<button class="opt" aria-pressed="false" data-m="${i}"><span class="box"></span>${q.o[i]}</button>`).join('')}</div><div class="row"><button class="btn" id="val">Valider</button></div>`;
+ if(q.t==='vf')h=`<div class="q">« ${q.q} »</div><div class="vf"><button class="opt" data-vf="1">Vrai</button><button class="opt" data-vf="0">Faux</button></div>`;
+ if(q.t==='trous'){let k=0;const html=q.q.replace(/\[\[(.+?)\]\]/g,()=>`<input data-k="${k}" style="width:${Math.min(16,Math.max(5,q.q.match(/\[\[(.+?)\]\]/g)[k++].split('|')[0].replace(/\[\[|\]\]/g,'').length+3))}ch" aria-label="Mot manquant ${k}" autocomplete="off" autocapitalize="off" spellcheck="false">`);
+  h=`<p style="margin:0;color:var(--soft)">Complète les trous (les accents ne comptent pas).</p><div class="trous">${html}</div><div class="row"><button class="btn" id="val">Valider</button></div>`}
+ if(q.t==='redac')h=`<div class="q">${q.q}</div><textarea id="ta" placeholder="Rédige ta réponse en phrases, comme à l'évaluation…"></textarea><div class="row"><button class="btn" id="val">Voir le corrigé</button></div><div id="corr"></div>`;
+ paint(head()+h+`<div id="fbx" role="status"></div><div class="row qfoot">${P.tts?'<button class="btn alt" data-say="q">Écouter la question</button>':''}<button class="btn alt flag" data-report><svg viewBox="0 0 15 17" aria-hidden="true"><path d="M2 16V1.5M2 2h10l-2.5 3.5L12 9H2"/></svg>Signaler</button><button class="btn alt" data-quit>Quitter</button></div>`);
+ const f=book.querySelector('.opts .opt,.vf .opt,input,textarea');if(f&&!reduce)f.focus({preventScroll:true});
+ const v=$('#val');if(v)v.onclick=validate;
+ if(q.t==='trous')$$('.trous input').forEach(i=>i.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();validate()}}))}
+const pick=a=>a[Math.random()*a.length|0];
+function finish(ok,detail){const it=S.list[S.i],q=it.q;S.state.answered=true;if(ok)S.pts++;else S.wrong.push(it);learn(it.id,ok);save();
+ $$('#val').forEach(b=>b.remove());
+ if(S.exam&&S.exam.blind){$('#fbx').innerHTML=`<div class="fb"><b class="t">Réponse enregistrée.</b><p style="margin:0">La correction t'attend à la fin du partiel.</p></div><div class="row" style="margin-top:12px"><button class="btn coral" id="nx">${S.i+1<S.list.length?'Question suivante →':'Voir ma note'}</button></div>`;$('#nx').onclick=()=>{S.i++;drawQ()};$('#nx').focus({preventScroll:true});return}
+ $('#fbx').innerHTML=`<div class="fb ${ok?'good':'wrong'}"><b class="t">${ok?pick(['Bien vu !','Exact !','Bonne réponse !','Parfait !']):pick(['Pas tout à fait.','Raté, mais tu vas retenir.','À revoir.'])}</b>${detail||''}${q.e?`<p style="margin:6px 0 0">${q.e}</p>`:''}${passage(it)}<p style="margin:6px 0 0;font-size:13px;color:var(--soft)">${ok?`Cette question reviendra dans ${GAP[st.box[it.id].b-1]} jour${GAP[st.box[it.id].b-1]>1?'s':''}.`:'Cette question reviendra demain.'}</p></div>
+ <div class="row" style="margin-top:12px"><button class="btn coral" id="nx">${S.i+1<S.list.length?'Question suivante →':'Voir mon score'}</button></div>`;
+ $('#nx').onclick=()=>{S.i++;drawQ()};$('#nx').focus({preventScroll:true});$('#fbx').scrollIntoView({behavior:reduce?'auto':'smooth',block:'nearest'})}
+function validate(){if(S.state.answered)return;const {q}=S.list[S.i];
+ if(q.t==='multi'){const sel=S.state.sel,ok=q.a.length===sel.size&&q.a.every(x=>sel.has(x));
+  const BL=S.exam&&S.exam.blind;$$('.opt[data-m]').forEach(b=>{const i=+b.dataset.m,good=q.a.includes(i);b.disabled=true;if(BL){if(sel.has(i))b.classList.add('chosen');return}if(sel.has(i))b.classList.add(good?'good':'wrong');else if(good)b.classList.add('miss')});if(BL)return finish(ok);
+  finish(ok,ok?'':'<p style="margin:0">En pointillés vert : les bonnes réponses oubliées.</p>')}
+ if(q.t==='trous'){const ans=[...q.q.matchAll(/\[\[(.+?)\]\]/g)].map(m=>m[1].split('|'));let n=0;
+  $$('.trous input').forEach(inp=>{const a=ans[+inp.dataset.k],v=norm(inp.value),ok=v!==''&&a.some(x=>norm(x)===v);inp.disabled=true;if(ok)n++;if(S.exam&&S.exam.blind)return;inp.classList.add(ok?'good':'wrong');if(!ok)inp.insertAdjacentHTML('afterend',`<em>→ ${a[0]}</em>`)});
+  if(S.exam&&S.exam.blind)return finish(n===ans.length);finish(n===ans.length,`<p style="margin:0">${n} trou${n>1?'s':''} juste${n>1?'s':''} sur ${ans.length}.</p>`)}
+ if(q.t==='redac'){const raw=$('#ta').value;if(norm(raw).length<3){$('#ta').focus();return}
+  const cl=clauses(raw),hit=q.k.map(g=>grpHit(cl,g)),n=hit.filter(Boolean).length;$('#ta').disabled=true;$$('#val').forEach(b=>b.remove());
+  $('#corr').innerHTML=`<div class="fb"><b class="t">Le corrigé</b><p style="margin:0">${q.m}</p>
+  ${S.exam?'':`<p style="margin:10px 0 0"><b>Repères retrouvés dans ta réponse</b> : ${n} sur ${q.k.length} (il en faut au moins ${q.min}). C'est une aide : le correcteur ne comprend pas tout.</p>
+  <div class="kw">${q.k.map((g,i)=>`<span class="${hit[i]?'y':'n'}">${hit[i]?'<svg class="ck" style="margin:0 4px 0 0" viewBox="0 0 12 10" aria-hidden="true"><path d="M1.5 5.5 L4.5 8.5 L10.5 1.5"/></svg>':''}${g[0]}</span>`).join('')}</div>
+  ${n<q.min?'<p style="margin:0;color:var(--bad);font-weight:700">Il te manque probablement des éléments importants.</p>':''}`}
+  <p style="margin:12px 0 6px"><b>Compare avec le corrigé et note-toi honnêtement :</b></p>
+  <div class="row"><button class="btn alt" data-grade="ok">Complet</button><button class="btn alt" data-grade="part">Incomplet</button><button class="btn alt" data-grade="ko">Oubli grave ou contresens</button></div></div>`;
+  $('#corr').scrollIntoView({behavior:reduce?'auto':'smooth',block:'nearest'})}}
+function grade(g){if(S.state.answered)return;$$('[data-grade]').forEach(b=>{b.disabled=true;if(b.dataset.grade===g)b.classList.replace('alt','coral')});
+ finish(g==='ok',g==='part'?'<p style="margin:0">Relis le corrigé : la question reviendra demain pour consolider.</p>':g==='ko'?'<p style="margin:0">Relis la fiche du cours avant de continuer.</p>':'')}
+function choose(btn){if(S.state.answered)return;const {q}=S.list[S.i];
+ const BL=S.exam&&S.exam.blind;
+ if(BL&&(btn.dataset.a!=null||btn.dataset.vf!=null)){const ok=btn.dataset.a!=null?+btn.dataset.a===q.a:(btn.dataset.vf==='1')===q.a;S.state.pick=btn.dataset.a!=null?q.o[+btn.dataset.a]:btn.dataset.vf==='1'?'Vrai':'Faux';$$('.opt').forEach(b=>b.disabled=true);btn.classList.add('chosen');return finish(ok)}
+ if(btn.dataset.a!=null){const i=+btn.dataset.a,ok=i===q.a;S.state.pick=q.o[i];$$('.opt').forEach(b=>{b.disabled=true;if(+b.dataset.a===q.a)b.classList.add('good')});if(!ok)btn.classList.add('wrong');finish(ok)}
+ if(btn.dataset.vf!=null){const v=btn.dataset.vf==='1',ok=v===q.a;S.state.pick=v?'Vrai':'Faux';$$('.opt').forEach(b=>{b.disabled=true;if((b.dataset.vf==='1')===q.a)b.classList.add('good')});if(!ok)btn.classList.add('wrong');finish(ok,`<p style="margin:0">C'était <b>${q.a?'VRAI':'FAUX'}</b>.</p>`)}
+ if(btn.dataset.m!=null){const i=+btn.dataset.m,s=S.state.sel;s.has(i)?s.delete(i):s.add(i);btn.setAttribute('aria-pressed',s.has(i));btn.querySelector('.box').innerHTML=s.has(i)?'<svg class="ck" style="margin:0;width:13px;height:11px" viewBox="0 0 12 10" aria-hidden="true"><path d="M1.5 5.5 L4.5 8.5 L10.5 1.5"/></svg>':''}}
+function result(){clearInterval(TICK);const n=S.list.length,p=Math.round(S.pts/n*100);
+ if(S.full){st.last[S.full]=p;(st.lastN=st.lastN||{})[S.full]=D[S.full].quiz.length}if(S.cas)st.casd[S.cas]=p;if(S.day){daily(S.day);st.daily.done[S.day]=Math.max(st.daily.done[S.day]||0,p)}const BL=S.exam&&S.exam.blind,note=Math.round(S.pts/n*40)/2;if(BL){st.exams=(st.exams||[]).concat({d:today(),n:note}).slice(-20)}save();progress();
+ const msg=p>=90?'Tu maîtrises, bravo !':p>=70?(S.full?'Système validé ! Relis tes erreurs pour consolider.':'Bien joué ! Relis tes erreurs pour consolider.'):p>=50?'Pas mal, encore un tour et ce sera bon.':'Relis la fiche puis retente : ça va rentrer.';
+ paint(`<div class="big">${BL?String(note).replace('.',',')+' / 20':S.pts+' / '+n}</div><h2>${BL?S.pts+' bonnes réponses sur '+n+' — ':p+' % — '}${msg}</h2><p class="lead" style="margin-top:4px">${S.title} : terminé${S.exam?`, ${S.timeUp?'temps écoulé':'temps utilisé : '+fmt(Math.round((Date.now()-S.exam.start)/1000))}`:''}.</p>
+ ${S.wrong.length?`<h3 style="margin-top:18px">À revoir</h3><ul class="wrongs">${S.wrong.map(w=>`<li><b>${D[w.sid].n}</b> — ${w.q.q.replace(/\[\[(.+?)\]\]/g,(m,a)=>'«&nbsp;'+a.split('|')[0]+'&nbsp;»')}${BL&&w.q.t!=='trous'&&w.q.t!=='redac'?`<p class="ans">Réponse attendue : <b>${rpExpected(w.q)}</b></p>`:''}${BL&&w.q.e?`<p class="ans">${w.q.e}</p>`:''}<br><button class="btn alt" style="min-height:40px;margin-top:6px" data-open="${w.sid}" data-t="${D[w.sid].patho.length?'patho':'cours'}">Revoir le cours</button></li>`).join('')}</ul>`:'<p class="lead">Aucune erreur !</p>'}
+ <div class="row"><button class="btn alt" data-home>← Accueil</button><button class="btn coral" id="again">Recommencer</button>${S.wrong.length?'<button class="btn" id="redo">Refaire mes erreurs</button>':''}</div>`);
+ const last=S;$('#again').onclick=()=>last.exam?(last.exam.blind?startPartiel():startExam()):start(last.list,last.title,{full:last.full,day:last.day,cas:last.cas,sid:last.sid,ordered:last.ordered});
+ const r=$('#redo');if(r)r.onclick=()=>start(last.wrong,'Mes erreurs',{ordered:!!last.cas})}
+function errors(){cur=null;light(null);zoomTo([0,0,520,900]);pchips();start(st.err.map(item),'Mes erreurs',{empty:'Tu n\'as aucune erreur enregistrée pour le moment.'})}
+function mix(n){const ty=st.types;if(!ty.length){$('#mixMsg').hidden=false;return}
+ const all=ids.flatMap(sid=>D[sid].quiz.map(q=>item(q.id))).filter(x=>ty.includes(x.q.t));cur=null;light(null);zoomTo([0,0,520,900]);pchips();start(shuf(all).slice(0,n),'Quiz général')}
+
+document.addEventListener('click',e=>{const t=e.target.closest('button,[data-open]');if(!t)return;
+ if(t.closest('#atl'))return atClick(t);
+ if(t.matches('.opt'))return choose(t);
+ if(t.dataset.grade)return grade(t.dataset.grade);
+ if(t.dataset.open)return openSys(t.dataset.open,t.dataset.t);
+ if(t.dataset.tab){tab=t.dataset.tab;renderSys();book.scrollIntoView({behavior:reduce?'auto':'smooth',block:'nearest'});return}
+ if(t.dataset.mix)return mix(+t.dataset.mix);
+ if(t.dataset.full){const s=t.dataset.full;return start(D[s].quiz.map(q=>item(q.id)),D[s].n+' : toutes les questions',{sid:s,full:s})}
+ if(t.dataset.cas){const c=D[cur].cas.find(x=>x.id===t.dataset.cas);return start(c.q.map(q=>item(q.id)),'Situation clinique',{sid:cur,cas:c.id,ordered:true})}
+ if(t.dataset.day){const d=t.dataset.day;if(d==='*'){cur=null;light(null);zoomTo([0,0,520,900]);pchips()}return start(daily(d).map(item),d==='*'?'Défi du jour':'Série du jour : '+D[d].n,{sid:d==='*'?null:d,day:d})}
+ if(t.dataset.say)return say(t.dataset.say);
+ if(t.dataset.report!=null)return openReport();
+ if(t.id==='bExam')return startExam();
+ if(t.id==='bPartiel')return startPartiel();
+ if(t.id==='bDue')return startDue();
+ if(t.dataset.weak)return weak(t.dataset.weak);
+ if(t.id==='bOrg'||t.id==='zOrg')return startOrg();
+ if(t.id==='bOrgStop')return home();
+ if(t.id==='hPrefs'){const p=$('#prefs'),o=p.hidden;p.hidden=!o;t.setAttribute('aria-expanded',o);return}
+ if(t.closest('#prefs'))return prefClick(t);
+ if(t.hasAttribute('data-home')||t.hasAttribute('data-quit')){clearInterval(TICK);return cur&&t.hasAttribute('data-quit')?openSys(cur,'quiz'):home()}
+ if(t.id==='hMix'){home();setTimeout(()=>$('#mixT').scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'}),50);return}
+ if(t.id==='hErr')return errors();
+ if(t.id==='bkCopy'){const code=enc(st);$('#bkTa').value=code;$('#bkTa').select();try{navigator.clipboard.writeText(code).then(()=>$('#bkMsg').textContent='Code copié.',()=>$('#bkMsg').textContent='Copie le code affiché ci-dessus.')}catch(_){$('#bkMsg').textContent='Copie le code affiché ci-dessus.'}return}
+ if(t.id==='bkLoad'){try{const o=dec($('#bkTa').value);if(!o||typeof o!=='object'||!(o.v||o.last||o.best||o.err))throw 0;st=Object.assign({v:3,last:{},err:[],seen:{},box:{},casd:{},daily:null,types:Object.keys(TYPES)},o);if(!o.v||o.v<3)migrate();st.err=st.err.filter(k=>IX[k]);save();home();setTimeout(()=>alertMsg('Progression restaurée.'),50)}catch(_){$('#bkMsg').textContent='Ce code n\'est pas valide.';$('#bkMsg').style.color='var(--bad)'}return}});
+function alertMsg(m){const el=$('#bkMsg');if(el){el.textContent=m;el.style.color='var(--ok)';el.closest('details').open=true}}
+/* ---------- réglages d'affichage ---------- */
+let P={theme:'auto',size:1,contrast:0,font:0,motion:1,tts:0};
+try{P=Object.assign(P,JSON.parse(localStorage.getItem('ifas-prefs')||'{}'))}catch(e){}
+function applyPrefs(){const r=document.documentElement;
+ if(P.theme==='auto'){if(r.dataset.host)r.setAttribute('data-theme',r.dataset.host);else r.removeAttribute('data-theme')}else r.setAttribute('data-theme',P.theme);
+ P.contrast?r.dataset.contrast='1':delete r.dataset.contrast;P.font?r.dataset.font='1':delete r.dataset.font;P.motion?delete r.dataset.motion:r.dataset.motion='off';r.style.setProperty('--z',P.size);
+ $$('#prefs [data-pref]').forEach(g=>g.querySelectorAll('.tchip').forEach(b=>b.setAttribute('aria-pressed',String(P[g.dataset.pref])===b.dataset.v)));
+ $$('#prefs [data-tog]').forEach(b=>b.setAttribute('aria-pressed',!!P[b.dataset.tog]));
+ try{localStorage.setItem('ifas-prefs',JSON.stringify(P))}catch(e){}}
+function prefClick(t){const g=t.closest('[data-pref]');
+ if(g&&t.dataset.v){const k=g.dataset.pref;P[k]=k==='size'?+t.dataset.v:t.dataset.v}
+ if(t.dataset.tog){const k=t.dataset.tog;P[k]=P[k]?0:1;if(k==='tts'&&!P.tts)try{speechSynthesis.cancel()}catch(e){}}
+ applyPrefs();if(S&&!S.state?.answered&&t.dataset.tog==='tts')drawQ();else if(!S&&cur)renderSys();else if(!S&&!OQ)home()}
+function say(w){try{speechSynthesis.cancel();let txt='';
+ if(w==='pane')txt=$('.pane').innerText;
+ if(w==='q'){const it=S.list[S.i],q=it.q,clean=x=>x.replace(/<[^>]+>/g,'').replace(/\s*([?.!:])\s*$/,'$1'),shown=[...book.querySelectorAll('.opt[data-a],.opt[data-m]')].map(b=>b.innerText.trim());txt=(it.cas?clean(it.cas.v)+' ':'')+clean(q.q.replace(/\[\[(.+?)\]\]/g,'blanc'))+(shown.length?' Propositions, dans l\'ordre affiché : '+shown.join(' ; ')+'.':'')+(q.t==='vf'?' Vrai ou faux ?':'')}
+ const u=new SpeechSynthesisUtterance(txt);u.lang='fr-FR';u.rate=.95;speechSynthesis.speak(u)}catch(e){}}
+
+/* ---------- jours d'affilée, date d'évaluation ---------- */
+function streak(){const d=st.days||{};let t=today(),n=0;if(!d[t])t=addDays(t,-1);while(d[t]){n++;t=addDays(t,-1)}return n}
+function pills(){const n=streak(),ps=$('#pStreak'),pe=$('#pExam');
+ ps.hidden=!n;ps.innerHTML=`<b>${n}</b> jour${n>1?'s':''} d'affilée`;
+ if(st.examDate){const j=Math.round((new Date(st.examDate+'T12:00:00')-new Date(today()+'T12:00:00'))/864e5);pe.hidden=j<0;pe.innerHTML=j===0?'<b>Jour J</b> bon courage !':`<b>J-${j}</b> avant l'évaluation`}else pe.hidden=true}
+function examDateCard(){return `<div class="modes"><div class="mode"><h3>Mon évaluation</h3><p>Indique sa date pour afficher le compte à rebours en haut de la page.</p><div class="row"><label for="examDate">Date</label><input type="date" id="examDate" value="${st.examDate||''}"></div></div></div>`}
+/* ---------- répétition espacée : toutes les questions arrivées à échéance (quiz et situations) ---------- */
+const dueAll=()=>{const t=today(),B=st.box;return Object.keys(IX).filter(k=>B[k]&&B[k].due<=t).sort((a,b)=>B[a].due<B[b].due?-1:B[a].due>B[b].due?1:B[a].b-B[b].b)};
+function dueCard(){const n=dueAll().length,t=today(),up=[1,3,7].map(j=>{const d=addDays(t,j);return [j,Object.keys(IX).filter(k=>st.box[k]&&st.box[k].due>t&&st.box[k].due<=d).length]});
+ const nx=up.filter(x=>x[1]).map(([j,c])=>`${c} d'ici ${j===1?'demain':j+' jours'}`).join(', ');
+ return `<div class="mode"><h3>À revoir aujourd'hui</h3><p>${n?`<b>${n} question${n>1?'s':''}</b> à revoir aujourd'hui. `:'Rien à revoir aujourd\'hui. '}Une question ratée revient le lendemain ; réussie, elle revient après 1, 3, 7, 14 puis 30 jours.${nx?` À venir : ${nx}.`:''}</p>${n?`<button class="btn alt" id="bDue">Revoir ${n>30?'les 30 plus urgentes':n>1?'ces '+n+' questions':'cette question'}</button>`:''}</div>`}
+function startDue(){const l=dueAll().slice(0,30);cur=null;light(null);zoomTo([0,0,520,900]);pchips();start(l.map(item),'À revoir aujourd\'hui',{empty:'Aucune question à revoir aujourd\'hui.'})}
+/* ---------- tableau de progression par système (dernière réponse à chaque question) ---------- */
+function sysStats(sid){const ks=[...D[sid].quiz.map(q=>q.id),...(D[sid].cas||[]).flatMap(c=>c.q.map(q=>q.id))];let ok=0,ko=0,seen=0;
+ ks.forEach(k=>{const b=st.box[k];if(b){if(b.b>0)ok++;else ko++}if(b||st.seen[k])seen++});return {n:ks.length,ok,ko,seen,p:ok+ko?Math.round(100*ok/(ok+ko)):null}}
+function progCard(){const rows=ids.map(id=>Object.assign({id},sysStats(id))).sort((a,b)=>(a.p==null)-(b.p==null)||(a.p||0)-(b.p||0)||b.seen-a.seen);
+ const lvl=p=>p<50?['var(--bad)','fragile']:p<70?['var(--amber)','en cours']:['var(--ok)','solide'];
+ const ex=(st.exams||[]).slice(-5).reverse();
+ return `<details class="acc" id="progBox" style="margin-top:18px"${rows.some(r=>r.p!=null)?' open':''}><summary>Ma progression par système</summary><div>
+ <p style="margin:0;color:var(--soft);font-size:15px">Part de réponses justes à ta dernière tentative sur chaque question, du système le plus fragile au plus solide.</p>
+ <div class="psys">${rows.map(r=>{const [c,w]=r.p==null?['var(--line)','']:lvl(r.p);return `<div class="prow"><span><b>${D[r.id].n}</b><small>${r.seen} / ${r.n} questions faites${w?' · '+w:''}</small></span><span class="pbar" aria-hidden="true"><i style="width:${r.p||0}%;background:${c}"></i></span><span class="pv">${r.p==null?'<small>à faire</small>':r.p+' %'}</span>${r.ko?`<button class="btn alt" data-weak="${r.id}">${r.ko>1?'Refaire mes '+r.ko+' erreurs':'Refaire mon erreur'}</button>`:''}</div>`}).join('')}</div>
+ ${ex.length?`<p style="margin:12px 0 0"><b>Mes derniers partiels blancs :</b> ${ex.map(e=>`${String(e.n).replace('.',',')}/20 (${new Date(e.d+'T12:00:00').toLocaleDateString('fr-FR',{day:'numeric',month:'short'})})`).join(' · ')}</p>`:''}</div></details>`}
+function weak(sid){cur=null;light(null);zoomTo([0,0,520,900]);pchips();const ks=Object.keys(IX).filter(k=>IX[k].sid===sid&&st.box[k]&&st.box[k].b===0);start(ks.map(item),'Mes erreurs : '+D[sid].n,{empty:'Aucune erreur dans ce système.'})}
+/* ---------- partiel blanc : 20 questions de tous les systèmes, correction et note à la fin ---------- */
+function startPartiel(){const pools=ids.map(sid=>shuf(D[sid].quiz.filter(q=>q.t!=='redac')));const red=shuf(ids.flatMap(sid=>D[sid].quiz.filter(q=>q.t==='redac'))).slice(0,2);
+ const one=pools.map(p=>p[0]).filter(Boolean),rest=shuf(pools.flatMap(p=>p.slice(1))).slice(0,Math.max(0,20-one.length-red.length));
+ const list=shuf([...one,...rest].slice(0,20-red.length)).concat(red).map(q=>item(q.id)),total=list.reduce((t,x)=>t+(x.q.t==='redac'?240:x.q.t==='trous'||x.q.t==='multi'?90:60),0);
+ cur=null;light(null);zoomTo([0,0,520,900]);pchips();start(list,'Partiel blanc',{ordered:true,exam:{total,blind:true}});
+ if(innerWidth<=900)book.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'})}
+function modesCard(){return `<div class="modes">
+ ${dueCard()}
+ <div class="mode"><h3>Partiel blanc sur 20</h3><p>20 questions de tous les systèmes, en temps limité. La correction et ta note sur 20 arrivent à la fin, comme au vrai partiel.</p><button class="btn alt" id="bPartiel">Lancer le partiel</button></div>
+ <div class="mode"><h3>Examen blanc</h3><p>Une situation clinique tirée au hasard et 5 questions du même système, en temps limité, sans repères automatiques.</p><button class="btn alt" id="bExam">Lancer l'examen</button></div>
+ <div class="mode"><h3>Quiz des organes</h3><p>On te donne un organe, tu cliques au bon endroit sur la planche. 10 organes, sans les noms.</p><button class="btn alt" id="bOrg">Lancer le quiz</button></div>
+ ${mixForm()}</div>`}
+
+/* ---------- passage du cours lié à la question ---------- */
+const STOP=new Set('ide dans avec pour sans entre leurs selon toute toutes chaque cette celle comme quand quel quelle quels quelles avant apres plus moins tres elles elle ils doit faut peut sont etre avoir fait faire votre vous patient patiente aide soignant reponse exact piege vrai faux trouve intrus parmi suivants suivantes'.split(' '));
+function passage(it){const s=D[it.sid];if(!s)return'';const q=it.q;
+ // lien explicite (q.lk = "système|titre de la fiche") quand la question relève d'un autre système
+ if(q.lk){const [ls,lh]=q.lk.split('|'),f=D[ls]&&[...D[ls].cours,...D[ls].patho,...(D[ls].role?[{h:"Le rôle de l'AS",b:D[ls].role}]:[])].find(x=>x.h===lh);if(f)return `<details class="acc" style="margin-top:10px"><summary>Revoir le passage du cours : ${f.h}</summary><div>${f.b}</div></details>`;console.error('lk introuvable',q.id,q.lk)}
+ // seules les bonnes réponses d'un QCM orientent vers le cours (une mauvaise option, ex. « asthme », ne doit pas l'emporter) ; les sigles courts (OAP, AVC, BPCO) comptent
+ const good=q.t==='qcm'?[q.o[q.a]]:q.t==='multi'?(q.a||[]).map(i=>q.o[i]):(q.o||[]);
+ const raw=[q.q,good.join(' '),q.e||'',q.m||'',(q.k||[]).map(g=>g[0]).join(' ')].join(' ');
+ const words=[...new Set([...norm(raw).split(/[^a-z0-9]+/).filter(w=>w.length>=5&&!STOP.has(w)),...(raw.match(/\b[A-Z][A-Z0-9]{2,5}\b/g)||[]).map(norm).filter(w=>!STOP.has(w))])];
+ const has=(w,x)=>w.length>=5?x.includes(w):new RegExp('(^|[^a-z0-9])'+w+'([^a-z0-9]|$)').test(x);
+ const secs=[...s.cours.map(c=>({h:c.h,b:c.b})),...s.patho.map(c=>({h:c.h,b:c.b})),...(s.role?[{h:"Le rôle de l'AS",b:s.role}]:[])];if(!secs.length||!words.length)return'';
+ let best=null,bs=0;secs.forEach(x=>{const t=norm(x.h+' '+x.b.replace(/<[^>]+>/g,' '));const sc=words.filter(w=>has(w,t)).length+(words.some(w=>has(w,norm(x.h)))?2:0);if(sc>bs){bs=sc;best=x}});
+ return best&&bs>=2?`<details class="acc" style="margin-top:10px"><summary>Revoir le passage du cours : ${best.h}</summary><div>${best.b}</div></details>`:''}
+
+/* ---------- examen blanc chronométré ---------- */
+let TICK=0;
+const fmt=s=>Math.floor(Math.max(0,s)/60)+':'+String(Math.max(0,s)%60).padStart(2,'0');
+const left=()=>S&&S.exam?Math.round((S.exam.start+S.exam.total*1000-Date.now())/1000):0;
+function tick(){if(!S||!S.exam){clearInterval(TICK);return}const l=left(),el=$('#timer');if(el){el.textContent=fmt(l);$('#timerB').classList.toggle('low',l<=60);$('#fobH').style.transform=`rotate(${(Math.max(0,Math.min(1,1-l/S.exam.total))*360).toFixed(1)}deg)`}
+ if(l<=0){clearInterval(TICK);S.timeUp=true;for(let i=S.i;i<S.list.length;i++){if(i===S.i&&S.state&&S.state.answered)continue;S.wrong.push(S.list[i])}S.i=S.list.length;result()}}
+function startExam(){const all=ids.flatMap(sid=>(D[sid].cas||[]).map(c=>({sid,c})));if(!all.length)return;
+ const {sid,c}=all[Math.random()*all.length|0],extra=shuf(D[sid].quiz).slice(0,5);
+ const list=[...c.q.map(q=>item(q.id)),...extra.map(q=>item(q.id))],total=list.reduce((t,x)=>t+(x.q.t==='redac'?240:x.q.t==='trous'||x.q.t==='multi'?90:60),0);
+ cur=null;light(null);zoomTo([0,0,520,900]);pchips();start(list,'Examen blanc : '+D[sid].n,{ordered:true,exam:{total}});
+ if(innerWidth<=900)book.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'})}
+
+/* ---------- quiz des organes ---------- */
+const ORG=[['cerveau','le cerveau'],['moelle','la moelle épinière'],['trachee','la trachée'],['poumons','les poumons'],['diaphragme','le diaphragme'],['coeur','le cœur'],['aorte',"l'aorte"],['oesophage',"l'œsophage"],['foie','le foie'],['vesicule','la vésicule biliaire'],['estomac',"l'estomac"],['rate','la rate'],['pancreas','le pancréas'],['grele',"l'intestin grêle"],['colon','le côlon'],['reins','les reins'],['ureteres','les uretères'],['vessie','la vessie'],['surrenales','les glandes surrénales']];
+const ORGN=Object.fromEntries(ORG.map(o=>[o[0],o[1]]));
+let OQ=null;
+function startOrg(){if(view!=='3d')setView('3d');S=null;cur=null;clearInterval(TICK);light(null);zoomTo([0,0,520,900]);
+ OQ={list:shuf(ORG.map(o=>o[0])).slice(0,10),i:0,pts:0,lock:false};fig.classList.add('orgq');pchips();orgAsk();go3d();
+ paint(`<h2>Quiz des organes</h2><p class="lead">Fais tourner le corps si besoin, puis touche l'organe demandé en haut. Il s'allume en vert si c'est juste ; sinon, ton choix s'allume en rouge.</p><div class="fb" id="orgFb" role="status"><b class="t" id="orgScore">0 / 10</b><p style="margin:0" id="orgMsg">À toi de jouer.</p></div><div class="row"><button class="btn alt" id="bOrgStop">Arrêter</button></div>`);
+ $('#v3d').scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'})}
+function orgAsk(){const k=OQ.list[OQ.i];$('#plabel').innerHTML=`<b>Où se trouve ${ORGN[k]} ?</b>Question ${OQ.i+1} / ${OQ.list.length}`}
+function orgCheck3d(id){if(!OQ||OQ.lock)return;const k=OQ.list[OQ.i],ok=id===k;OQ.lock=true;V3&&V3.flash(id,ok);if(!ok)setTimeout(()=>V3&&V3.flash(k,true),300);
+ if(ok)OQ.pts++;$('#orgScore').textContent=OQ.pts+' / '+OQ.list.length;
+ $('#orgMsg').textContent=ok?`Exact : c'est bien ${ORGN[k]}.`:ORGN[id]?`Non, tu as touché ${ORGN[id]}. ${ORGN[k][0].toUpperCase()+ORGN[k].slice(1)} s'allume en vert.`:`Raté : ${ORGN[k]} s'allume en vert.`;
+ setTimeout(()=>{if(!OQ)return;OQ.i++;OQ.lock=false;
+  if(OQ.i>=OQ.list.length){const p=OQ.pts,n=OQ.list.length;$('#plabel').innerHTML=`<b>Terminé : ${p} / ${n}</b>Bravo pour l'effort !`;$('#orgMsg').textContent=p===n?'Parfait, tu connais ton anatomie !':'Relance le quiz pour t\'améliorer.';$('#orgFb').insertAdjacentHTML('afterend','<div class="row"><button class="btn coral" id="bOrg">Rejouer</button></div>');OQ=null;fig.classList.remove('orgq')}else orgAsk()},ok?900:1800)}
+function stopOrg(){if(!OQ)return;OQ=null;fig.classList.remove('orgq');$$('.okflash,.koflash').forEach(e=>e.classList.remove('okflash','koflash'))}
+$('#svg').addEventListener('click',e=>{if(!OQ)return;e.stopPropagation();e.preventDefault();if(OQ.lock)return;
+ const k=OQ.list[OQ.i],stack=document.elementsFromPoint(e.clientX,e.clientY).map(x=>x.closest('[data-organ]')).filter(x=>x&&ORGN[x.dataset.organ]),ok=stack.some(x=>x.dataset.organ===k),el=ok?stack.find(x=>x.dataset.organ===k):stack[0];OQ.lock=true;
+ $$(`[data-organ="${k}"]`).forEach(x=>x.classList.add('okflash'));if(!ok&&el)$$(`[data-organ="${el.dataset.organ}"]`).forEach(x=>x.classList.add('koflash'));
+ if(ok)OQ.pts++;$('#orgScore').textContent=OQ.pts+' / '+OQ.list.length;
+ $('#orgMsg').textContent=ok?`Exact : c'est bien ${ORGN[k]}.`:el?`Non, tu as cliqué sur ${ORGN[el.dataset.organ]}. ${ORGN[k][0].toUpperCase()+ORGN[k].slice(1)} est éclairé en vert.`:`Raté : ${ORGN[k]} est éclairé en vert.`;
+ setTimeout(()=>{if(!OQ)return;$$('.okflash,.koflash').forEach(x=>x.classList.remove('okflash','koflash'));OQ.i++;OQ.lock=false;
+  if(OQ.i>=OQ.list.length){const p=OQ.pts,n=OQ.list.length;$('#plabel').innerHTML=`<b>Terminé : ${p} / ${n}</b>Bravo pour l'effort !`;$('#orgMsg').textContent=p===n?'Parfait, tu connais ton anatomie !':'Relance le quiz pour t\'améliorer.';$('#orgFb').insertAdjacentHTML('afterend','<div class="row"><button class="btn coral" id="bOrg">Rejouer</button></div>');OQ=null;fig.classList.remove('orgq')}else orgAsk()},ok?900:1800)},true);
+
+$('#hSub').textContent=`IFAS CHU de Poitiers, ${BLOC.nom}. ${TAP} sur un organe pour ouvrir son cours.`;
+applyPrefs();
+
+/* ---------- nouveautés (une fois par mise à jour) ---------- */
+try{const r=JSON.parse(sessionStorage.getItem('ifas-reopen')||'null');if(r){sessionStorage.removeItem('ifas-reopen');setTimeout(()=>{if(r.cur)openSys(r.cur,r.tab);if(r.view&&r.view!=='front')setView(r.view)},50)}}catch(e){}
+setTimeout(()=>{if(view==='front'&&!OQ)setView('3d')});
+const PATCH='2026-12-15b';
+/* ---- signalement d'une question ---- */
+let RDB=null,RUID=null;
+(async()=>{try{const c=window.claude;if(!c||!c.use)return;const [d,u]=await Promise.all([c.use('db'),c.use('user')]);if(!d||!u)return;const id=await u.id();const w=u.can?await u.can('data.write'):null;if(id&&w!==false){RDB=d;RUID=id}}catch(e){}})();
+const plain=x=>String(x==null?'':x).replace(/\[\[(.+?)\]\]/g,(m,a)=>'['+a.split('|')[0]+']').replace(/<[^>]+>/g,'').replace(/&nbsp;/g,' ').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&amp;/g,'&').replace(/\s+/g,' ').trim();
+const rpAddr=()=>'';/* adresse reconstituée seulement au clic, jamais en clair dans le code */
+function rpExpected(q){if(q.t==='qcm'||q.t==='intrus')return q.o[q.a];if(q.t==='multi')return q.a.map(i=>q.o[i]).join(' ; ');if(q.t==='vf')return q.a?'Vrai':'Faux';if(q.t==='trous')return [...q.q.matchAll(/\[\[(.+?)\]\]/g)].map(m=>m[1].split('|')[0]).join(' | ');return q.m||''}
+function rpGiven(q){if(q.t==='multi')return [...S.state.sel].map(i=>q.o[i]).join(' ; ');if(q.t==='trous'){const v=$$('.trous input').map(i=>i.value.trim());return v.some(Boolean)?v.map(x=>x||'(vide)').join(' | '):''}if(q.t==='redac'){const t=$('#ta');return t?t.value.trim():''}return S.state.pick||''}
+function rpData(){const it=S.list[S.i],q=it.q;return {qid:it.id,systeme:D[it.sid].n,type:TYPES[q.t],situation:it.cas?plain(it.cas.titre):'',question:plain(q.q).slice(0,500),attendu:plain(rpExpected(q)).slice(0,500),reponse:(plain(rpGiven(q))||'(pas encore de réponse)').slice(0,600),date:new Date().toISOString(),version:PATCH,envoye:false}}
+function openReport(){if(!S||!S.list[S.i])return;const d=$('#report');$('#rpForm').reset();$('#rpMsg').textContent='';$('#rpSend').disabled=false;$('#rpSend').hidden=false;
+ const it=S.list[S.i];$('#rpQ').textContent=D[it.sid].n+' · '+plain(it.q.q).slice(0,180);d.showModal();$('#rpH').focus({preventScroll:true})}
+$('#rpSend').onclick=async()=>{const motifs=$$('#report input:checked').map(i=>i.value),com=$('#rpCom').value.trim().slice(0,500),m=$('#rpMsg');
+ if(!motifs.length&&!com){m.textContent='Coche au moins une case ou écris un mot.';return}
+ const r=Object.assign(rpData(),{motifs,commentaire:com});const b=$('#rpSend');b.disabled=true;m.textContent='Envoi…';
+ if(RDB&&RUID){try{const ref=RDB.doc('signalements/'+RUID),rid='r'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),snap=await ref.get();
+   if(snap.exists)await ref.update({[rid]:r});else await ref.set({[rid]:r});
+   m.textContent='Merci ! Ton signalement est bien enregistré : la question sera vérifiée.';b.hidden=true;m.scrollIntoView({block:'nearest'});return}catch(e){RDB=null}}
+ const body=['Signalement d\'une question du site de révision IFAS','','Question ('+r.qid+', '+r.systeme+', '+r.type+') : '+r.question.slice(0,300),r.situation?'Situation : '+r.situation:'','Réponse attendue : '+r.attendu.slice(0,300),'Ma réponse : '+r.reponse.slice(0,300),'Problème : '+(motifs.join(' ; ')||'—'),com?'Précision : '+com:'','','Version du site : '+PATCH].filter((x,i,a)=>x!==''||a[i-1]!=='').join('\n');
+ const href='mailto:'+rpAddr()+'?subject='+encodeURIComponent('Signalement IFAS — '+r.qid)+'&body='+encodeURIComponent(body);
+ m.innerHTML='';const p1=document.createElement('p');p1.style.margin='0 0 6px';p1.textContent='Dernière étape : envoie le mail préparé.';const a=document.createElement('a');a.href=href;a.textContent='Ouvrir ma messagerie avec le signalement';
+ const p2=document.createElement('p');p2.style.margin='6px 0 0';const cp=document.createElement('button');cp.type='button';cp.className='linkbtn';cp.textContent='ou copier le texte';cp.onclick=async()=>{try{await navigator.clipboard.writeText(rpAddr()+'\n\n'+body);cp.textContent='Copié : colle-le dans un mail à '+rpAddr()}catch(e){cp.textContent='À envoyer à '+rpAddr()}};
+ p2.append(cp);m.append(p1,a,p2);b.hidden=true;m.scrollIntoView({block:'nearest'});a.focus()};
+const showPatch=()=>{const d=$('#patch');if(d&&!d.open&&d.showModal){d.showModal();$('.pn').scrollTop=0;$('#patchH').focus({preventScroll:true})}};
+$('#patch').addEventListener('close',()=>{try{localStorage.setItem('ifas-patch',PATCH)}catch(e){}});
+$('#openPatch').onclick=showPatch;
+$('#patch').addEventListener('click',e=>{const b=e.target.closest('.pn-go');if(!b)return;$('#patch').close();if(view!=='front')setView('front');openSys(b.dataset.sys,b.dataset.tab2,b.dataset.h)});
+try{const seen=localStorage.getItem('ifas-patch');if(!hadData&&!seen)localStorage.setItem('ifas-patch',PATCH);else if(seen!==PATCH){st.daily=null;save();setTimeout(showPatch,350)}}catch(e){}
+/* ---------- page Lexique : toutes les définitions par ordre alphabétique ---------- */
+(function(){try{const LX=window.LEXIQUE||[];const btn=document.getElementById('hLex');if(!LX.length){if(btn)btn.hidden=true;return}
+ const nrm=t=>t.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+ const esc=t=>t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+ const strip=h=>h.replace(/<[^>]+>/g,' ');
+ const where=e=>{const re=new RegExp('(?<![\\p{L}\\p{N}])'+esc(e.m),e.c?'u':'iu');
+  for(const sid of ids)for(const part of ['cours','patho'])for(const f of (D[sid][part]||[]))if(re.test(strip(f.b)))return {sid,part,h:f.h,n:D[sid].n};return null};
+ const L=LX.map((e,i)=>({e,i,k:nrm(e.t),w:where(e)})).sort((a,b)=>a.k.localeCompare(b.k,'fr'));
+ const letter=x=>x.k.replace(/[^a-z]/g,'').charAt(0).toUpperCase();
+ function page(){cur=null;S=null;light(null);zoomTo([0,0,520,900]);pchips();
+  const groups={};for(const x of L)(groups[letter(x)]=groups[letter(x)]||[]).push(x);const Ls=Object.keys(groups).sort();
+  const item=x=>{const e=x.e;return `<dt id="lxd-${x.i}">${e.t}</dt><dd data-k="${nrm(e.t+' '+strip(e.d))}"><p>${e.d}</p>`+
+   (e.x?`<p>${e.x} <span class="lxs">(<a href="${e.xu}" target="_blank" rel="noopener">${e.xs}</a>, hors de tes cours)</span></p>`:'')+
+   (e.hc?`${e.cs?`<p class="lxs">${e.cs}</p>`:''}<span class="badge" title="Contenu absent de tes cours : vérifie-le avec ton formateur">Hors de tes cours</span><p class="lxs">Source : <a href="${e.u}" target="_blank" rel="noopener">${e.s}</a></p>`:'')+
+   (x.w?`<button type="button" class="lxgo" data-lxgo="${x.i}">Voir dans la fiche « ${x.w.h} » (${x.w.n})</button>`:'')+`</dd>`};
+  paint(`<div class="lxp"><h2>Lexique</h2><p class="lead">${L.length} termes des fiches, par ordre alphabétique. Les définitions viennent de tes cours ; celles marquées « Hors de tes cours » citent leur source officielle.</p>
+  <label class="sr" for="lxQ">Chercher un terme</label><input id="lxQ" class="lxq" type="search" placeholder="Chercher un mot" autocomplete="off">
+  <p id="lxN" class="sr" aria-live="polite"></p>
+  <nav class="lxab" aria-label="Aller à la lettre">${Ls.map(l=>`<a href="#lxl-${l}">${l}</a>`).join('')}</nav>
+  ${Ls.map(l=>`<section class="lxg" data-l="${l}"><h3 id="lxl-${l}">${l}</h3><dl>${groups[l].map(item).join('')}</dl></section>`).join('')}
+  <p class="lxnone lead" hidden>Aucun terme ne correspond. Essaie un autre mot.</p></div>`);
+  book.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'})}
+ function filter(q){q=nrm(q.trim());let n=0;
+  for(const sec of book.querySelectorAll('.lxg')){let any=false;
+   for(const dd of sec.querySelectorAll('dd')){const dt=dd.previousElementSibling,ok=!q||dd.dataset.k.includes(q);dd.hidden=dt.hidden=!ok;if(ok){any=true;n++}}
+   sec.hidden=!any}
+  book.querySelector('.lxab').hidden=!!q;book.querySelector('.lxnone').hidden=n>0;const N=document.getElementById('lxN');if(N)N.textContent=q?n+(n>1?' termes trouvés':' terme trouvé'):''}
+ btn.addEventListener('click',e=>{e.stopPropagation();page()},true);
+ book.addEventListener('input',e=>{if(e.target.id==='lxQ')filter(e.target.value)});
+ book.addEventListener('click',e=>{const a=e.target.closest('.lxab a');if(a){e.preventDefault();const t=document.getElementById(a.getAttribute('href').slice(1));if(t){t.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});t.setAttribute('tabindex','-1');t.focus({preventScroll:true})}return}
+  const g=e.target.closest('[data-lxgo]');if(g){e.stopPropagation();const x=L.find(y=>y.i===+g.dataset.lxgo);if(x&&x.w)openSys(x.w.sid,x.w.part,x.w.h)}},true);
+ window.lexPage=page}catch(e){console.warn('page lexique indisponible',e)}})();
+home();
+}
+
+/* ---------- lexique : bulle de définition au toucher ou au survol ---------- */
+(function(){try{const LX=window.LEXIQUE||[];if(!LX.length)return;
+ const esc=t=>t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+ const RX=LX.map((e,i)=>({i,len:e.m.length,re:new RegExp('(?<![\\p{L}\\p{N}])'+esc(e.m)+'(?:s|x)?®?(?![\\p{L}\\p{N}])',e.c?'u':'iu')})).sort((a,b)=>b.len-a.len);
+ const SKIP='h1,h2,h3,h4,summary,button,a,label,input,textarea,select,.lx,.badge,script,style,.qmeta,#atl';
+ function lexify(root){if(!root)return;const used=new Set();
+  const tw=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.nodeValue.trim()&&!(n.parentElement&&n.parentElement.closest(SKIP))?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT});
+  const nodes=[];while(tw.nextNode())nodes.push(tw.currentNode);
+  const hs=[...root.querySelectorAll('h3')];let hi=-1,seg=null;
+  for(let n of nodes){let guard=0;
+   while(hi+1<hs.length&&(hs[hi+1].compareDocumentPosition(n)&Node.DOCUMENT_POSITION_FOLLOWING))hi++;
+   const k=(n.parentElement&&n.parentElement.closest('details'))||hi;if(k!==seg){seg=k;used.clear()}
+   while(n&&guard++<20){let best=null;
+    for(const r of RX){if(used.has(r.i))continue;const m=r.re.exec(n.nodeValue);if(m&&(!best||m.index<best.m.index||(m.index===best.m.index&&m[0].length>best.m[0].length)))best={r,m}}
+    if(!best)break;used.add(best.r.i);
+    const after=n.splitText(best.m.index);const rest=after.splitText(best.m[0].length);
+    const b=document.createElement('button');b.type='button';b.className='lx';b.dataset.lx=best.r.i;b.setAttribute('aria-expanded','false');b.setAttribute('aria-haspopup','dialog');b.textContent=after.nodeValue;
+    after.replaceWith(b);n=rest}}}
+ const bub=document.createElement('div');bub.id='lxb';bub.setAttribute('role','dialog');bub.setAttribute('aria-label','Définition');bub.hidden=true;document.body.appendChild(bub);
+ let curB=null,hideT=0;const fine=matchMedia('(hover:hover) and (pointer:fine)');
+ function place(b){const z=parseFloat(getComputedStyle(document.body).zoom)||1,r=b.getBoundingClientRect(),bb=bub.getBoundingClientRect(),w=bb.width,h=bb.height,vw=innerWidth,vh=innerHeight;
+  let x=Math.min(Math.max(12,r.left+r.width/2-w/2),vw-w-12),y=r.bottom+8;if(y+h>vh-8&&r.top-h-8>8)y=r.top-h-8;y=Math.max(8,Math.min(y,vh-h-8));bub.style.left=(x/z)+'px';bub.style.top=(y/z)+'px'}
+ function open(b,focus){const e=LX[+b.dataset.lx];if(!e)return;if(curB&&curB!==b)curB.setAttribute('aria-expanded','false');curB=b;clearTimeout(hideT);
+  bub.innerHTML=`<div class="lxh"><span class="lxt">${e.t}</span><button type="button" class="lxc" aria-label="Fermer la définition">×</button></div><p>${e.d}</p>`+
+   (e.x?`<p>${e.x} <span class="lxs">(<a href="${e.xu}" target="_blank" rel="noopener">${e.xs}</a>, hors de tes cours)</span></p>`:'')+
+   (e.hc?`${e.cs?`<p class="lxs">${e.cs}</p>`:''}<span class="badge" title="Contenu absent de tes cours : vérifie-le avec ton formateur">Hors de tes cours</span><p class="lxs">Source : <a href="${e.u}" target="_blank" rel="noopener">${e.s}</a></p>`:'');
+  bub.hidden=false;b.setAttribute('aria-expanded','true');place(b);if(focus)bub.querySelector('.lxc').focus()}
+ function close(ret){if(bub.hidden)return;bub.hidden=true;if(curB){curB.setAttribute('aria-expanded','false');if(ret)curB.focus()}curB=null}
+ document.addEventListener('click',ev=>{const b=ev.target.closest('.lx');if(b){ev.preventDefault();ev.stopPropagation();if(curB===b&&!bub.hidden&&!fine.matches)close(false);else open(b,ev.detail===0);return}
+  if(ev.target.closest('.lxc')){close(true);return}if(!ev.target.closest('#lxb'))close(false)},true);
+ document.addEventListener('keydown',ev=>{if(ev.key==='Escape'&&!bub.hidden){ev.stopPropagation();close(true)}},true);
+
+ document.addEventListener('mouseover',ev=>{if(!fine.matches)return;const b=ev.target.closest&&ev.target.closest('.lx');if(b){clearTimeout(hideT);if(curB!==b||bub.hidden)open(b,false)}else if(ev.target.closest&&ev.target.closest('#lxb'))clearTimeout(hideT)});
+ document.addEventListener('mouseout',ev=>{if(!fine.matches||bub.hidden)return;const to=ev.relatedTarget;if(to&&to.closest&&(to.closest('#lxb')||to.closest('.lx')))return;if(ev.target.closest&&(ev.target.closest('.lx')||ev.target.closest('#lxb')))hideT=setTimeout(()=>close(false),250)});
+ addEventListener('scroll',()=>{if(curB&&!bub.hidden)place(curB)},{passive:true,capture:true});addEventListener('resize',()=>close(false));
+ const book=document.getElementById('book');let busy=false;
+ const run=()=>{busy=true;obs.disconnect();for(const el of book.querySelectorAll('.pane,#fbx,#corr'))if(!el.querySelector('.lx'))lexify(el);if(curB&&!document.contains(curB))close(false);obs.observe(book,{childList:true,subtree:true});busy=false};
+ const obs=new MutationObserver(()=>{if(!busy)run()});obs.observe(book,{childList:true,subtree:true});run();
+ window.lexify=lexify}catch(e){console.warn('lexique indisponible',e)}})();
+</script>
+<script>(function(){var f=document.getElementById('foot');if(f){var p=document.createElement('p');p.className='hl-note';p.innerHTML='Copie hors ligne. Pour signaler une question, utilise le <a href="https://claude.ai/artifact/2Y8CKp1kNWrkxnSWEnRoFx" target="_blank" rel="noopener">site principal<\/a>.';f.appendChild(p)}
+if('serviceWorker' in navigator)addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(e){console.warn('Mode hors ligne indisponible',e)})})})();</script>
+</body>
+</html>
