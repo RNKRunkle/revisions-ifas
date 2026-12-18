@@ -1,8 +1,8 @@
 /* Service worker de la copie hors ligne « Révisions IFAS ».
    Fichier généré par outils/publier.ps1 : ne pas le modifier à la main. */
-const VERSION = 'e550994f124a';
+const VERSION = '36c7e7178949';
 const CACHE = 'ifas-' + VERSION;
-const FICHIERS = ['./', 'anat.js', 'atlas-data.js', 'corps3d-data.json', 'corps3d-femme.json', 'corps3d.js', 'data.js', 'fonts/atkinson-400-latin-ext.woff2', 'fonts/atkinson-400-latin.woff2', 'fonts/atkinson-700-latin-ext.woff2', 'fonts/atkinson-700-latin.woff2', 'fonts/atkinson.css', 'fonts/signika-latin-ext-wght-normal.woff2', 'fonts/signika-latin-wght-normal.woff2', 'icons/apple-touch-icon.png', 'icons/icon-192.png', 'icons/icon-512.png', 'img/pl_p1040.webp', 'img/pl_p1158_f.webp', 'img/pl_p1158_m.webp', 'img/pl_p1162-001.webp', 'img/pl_p1162.webp', 'img/pl_p184.webp', 'img/pl_p253.webp', 'img/pl_p484.webp', 'img/pl_p697.webp', 'img/pl_p791.webp', 'img/pl_p886.webp', 'img/pl_p990.webp', 'index.html', 'lexique.js', 'manifest.webmanifest', 'vendor/three/examples/jsm/controls/OrbitControls.js', 'vendor/three/three.module.min.js'];
+const FICHIERS = ['./', 'anat.js', 'atlas-data.js', 'corps3d-data.json', 'corps3d-femme.json', 'corps3d.js', 'cours-liste.js', 'data.js', 'fonts/atkinson-400-latin-ext.woff2', 'fonts/atkinson-400-latin.woff2', 'fonts/atkinson-700-latin-ext.woff2', 'fonts/atkinson-700-latin.woff2', 'fonts/atkinson.css', 'fonts/signika-latin-ext-wght-normal.woff2', 'fonts/signika-latin-wght-normal.woff2', 'icons/apple-touch-icon.png', 'icons/icon-192.png', 'icons/icon-512.png', 'img/pl_p1040.webp', 'img/pl_p1158_f.webp', 'img/pl_p1158_m.webp', 'img/pl_p1162-001.webp', 'img/pl_p1162.webp', 'img/pl_p184.webp', 'img/pl_p253.webp', 'img/pl_p484.webp', 'img/pl_p697.webp', 'img/pl_p791.webp', 'img/pl_p886.webp', 'img/pl_p990.webp', 'index.html', 'lexique.js', 'manifest.webmanifest', 'vendor/three/examples/jsm/controls/OrbitControls.js', 'vendor/three/three.module.min.js'];
 
 self.addEventListener('install', e => {
   e.waitUntil((async () => {

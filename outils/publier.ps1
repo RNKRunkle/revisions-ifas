@@ -52,6 +52,9 @@ New-Item -ItemType Directory -Force -Path (Join-Path $Depot 'fonts') | Out-Null
 Get-ChildItem -Path $Source -File | Where-Object { $_.Extension -in '.js', '.json', '.html' } | Copy-Item -Destination $Depot -Force
 if (Test-Path (Join-Path $Source 'img')) { Get-ChildItem (Join-Path $Source 'img') -File | Copy-Item -Destination $imgDepot -Force }
 if (Test-Path (Join-Path $Source 'fonts')) { Get-ChildItem (Join-Path $Source 'fonts') -File | Copy-Item -Destination (Join-Path $Depot 'fonts') -Force }
+# Les PDF de cours (dossier cours/) ne sont pas dans la copie : liste vide, le bouton « Mes cours » se cache.
+$cl = Join-Path $Depot 'cours-liste.js'
+if (Test-Path $cl) { [System.IO.File]::WriteAllText($cl, "/* Copie hors ligne : les PDF de cours sont seulement sur le site principal. */`nwindow.COURS=[];`n", (New-Object System.Text.UTF8Encoding($false))) }
 
 # ---------- 2. Adaptation de index.html ----------
 Write-Host '2/4 Adaptation pour la copie hors ligne...'

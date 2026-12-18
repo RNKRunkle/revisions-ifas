@@ -384,6 +384,16 @@ table.cdar ul{margin:0;padding-left:1.1em}
 table.cdar col.c1{width:20%}table.cdar col.c2{width:22%}table.cdar col.c3{width:38%}table.cdar col.c4{width:20%}
 #atl{container-type:inline-size}
 @container (max-width:640px){table.cdar thead{display:none}table.cdar,table.cdar tbody,table.cdar tr,table.cdar td{display:block;width:100%}table.cdar tr{border:1px solid var(--line);border-radius:12px;margin-bottom:12px;overflow:hidden}table.cdar td{border:0;border-top:1px solid var(--line)}table.cdar td:first-child{border-top:0;background:var(--brandbg)}table.cdar td::before{content:attr(data-l);display:block;font-size:13px;font-weight:600;color:var(--soft)}}
+.cdp .cdg{margin:22px 0 4px;font-size:20px;color:var(--brand);border-bottom:1px solid var(--line);padding-bottom:4px}
+.cdp ul{list-style:none;margin:0;padding:0}
+.cdp li{display:flex;align-items:center;gap:10px 14px;flex-wrap:wrap;justify-content:space-between;padding:10px 0;border-bottom:1px solid color-mix(in srgb,var(--line) 60%,transparent)}
+.cdp li span{flex:1 1 220px;min-width:0;overflow-wrap:anywhere}
+.cdp li small{color:var(--soft);font-size:13.5px;margin-left:6px;white-space:nowrap}
+.cdp .cdb{font:inherit;font-size:15px;font-weight:600;color:var(--brand);background:var(--chip);border:1px solid var(--line);border-radius:10px;min-height:40px;padding:6px 14px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+.cdp .cdb:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+.cdp .cdb[aria-busy="true"]{opacity:.6;cursor:progress}
+.cdp .cdmsg{margin-top:12px;padding:10px 14px;border-radius:12px;background:var(--chip);border:1px solid var(--line)}
+.cdp .cdx{font-size:13px;margin-left:6px}
 </style>
 <link rel="stylesheet" href="fonts/atkinson.css">
 <link rel="manifest" href="manifest.webmanifest">
@@ -398,7 +408,7 @@ table.cdar col.c1{width:20%}table.cdar col.c2{width:22%}table.cdar col.c3{width:
   <div><h1>Mon corps de révision</h1><p id="hSub">IFAS CHU de Poitiers. Clique sur un organe pour ouvrir son cours.</p><div class="hmeta"><span class="pill" id="pStreak" hidden></span><span class="pill" id="pExam" hidden></span></div></div>
   <div class="hbar">
     <div class="prog" title="Un système est validé quand ton dernier passage sur toutes ses questions atteint 70 %"><svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="18" fill="none" stroke="var(--line)" stroke-width="6"/><circle id="ring" cx="22" cy="22" r="18" fill="none" stroke="var(--coral)" stroke-width="6" stroke-linecap="round" stroke-dasharray="113.1" stroke-dashoffset="113.1" transform="rotate(-90 22 22)" style="transition:stroke-dashoffset .5s"/></svg><div><b id="progTxt">0 / 8</b><small>systèmes validés</small></div></div>
-    <button class="btn mdefi" data-day="*">Commencer le défi</button><button class="btn alt" id="hErr">Mes erreurs</button><button class="btn alt" id="hLex">Lexique</button>
+    <button class="btn mdefi" data-day="*">Commencer le défi</button><button class="btn alt" id="hErr">Mes erreurs</button><button class="btn alt" id="hLex">Lexique</button><button class="btn alt" id="hCours">Mes cours</button>
     <button class="btn alt" id="hPrefs" aria-expanded="false" aria-controls="prefs">Affichage</button>
   </div>
 </header>
@@ -457,8 +467,31 @@ table.cdar col.c1{width:20%}table.cdar col.c2{width:22%}table.cdar col.c3{width:
 </section>
 <dialog id="patch" aria-labelledby="patchH">
  <form method="dialog" class="pn">
-  <p class="pn-date">Mise à jour du 15 décembre 2026 (soir)</p>
+  <p class="pn-date">Mise à jour du 16 décembre 2026</p>
   <h2 id="patchH" tabindex="-1">Quoi de neuf ?</h2>
+  <h3>L'appareil génital</h3>
+  <p class="pn-note">Tes fiches de travail sur l'appareil génital féminin et masculin deviennent des encadrés « Hors de tes cours », vérifiés sur ameli et l'Association française d'urologie. Aucune question n'en est tirée.</p>
+  <ul class="pn-list">
+   <li><button type="button" class="pn-go" data-sys="endocrinien" data-tab2="patho" data-h="L'appareil génital féminin et masculin"><b>L'appareil génital féminin et masculin</b> <span>Endocrinien : cycle menstruel, vaginites, endométriose, adénome de la prostate, torsion du testicule…</span></button></li>
+  </ul>
+  <h3>Tes cours à télécharger</h3>
+  <p class="pn-note">Nouveau bouton <b>Mes cours</b>, en haut à côté de « Lexique » : les 101 documents qui ont servi à construire le site, rangés par système, à télécharger un par un. Une confirmation s'affiche avant chaque téléchargement.</p>
+  <ul class="pn-list">
+   <li><button type="button" class="pn-go" data-sys="nerveux" data-tab2="patho" data-h="Les troubles des cinq sens"><b>Les troubles des cinq sens</b> <span>Nouveaux encadrés « Hors de tes cours » tirés de tes fiches de travail : surdité brusque, conjonctivite, zona…</span></button></li>
+  </ul>
+  <h3>Le cours « Les 5 sens »</h3><p class="pn-hint">Touche une ligne pour l'ouvrir.</p>
+  <ul class="pn-list">
+   <li><button type="button" class="pn-go" data-sys="nerveux" data-tab2="cours" data-h="Les cinq sens"><b>Les cinq sens</b> <span>Oreille, œil, nez, langue, peau : comment chaque sens fonctionne</span></button></li>
+   <li><button type="button" class="pn-go" data-sys="nerveux" data-tab2="patho" data-h="Les troubles des cinq sens"><b>Les troubles des cinq sens</b> <span>Presbyacousie, Ménière, cataracte, glaucome, DMLA, agueusie, mélanome…</span></button></li>
+  </ul>
+  <h3>Les exercices du module 4</h3><p class="pn-hint">Touche une ligne pour l'ouvrir.</p>
+  <ul class="pn-list">
+   <li><button type="button" class="pn-go" data-sys="mental" data-tab2="quiz" data-h="Situations cliniques"><b>3 situations de psychiatrie</b> <span>Mme D. (dépression), M. S. (délire, neuroleptiques), M. B. (angoisse, anxiolytique)</span></button></li>
+   <li><button type="button" class="pn-go" data-sys="soins" data-tab2="atelier"><b>2 tableaux de synthèse</b> <span>M. G. en rééducation (MPR) et Mme H. après une colectomie (chirurgie viscérale)</span></button></li>
+  </ul>
+  <p class="pn-note">34 nouvelles questions, dont 18 dans 4 situations cliniques (une sur les 5 sens). Les classes du Loxapac®, de l'Abilify® et du Lexomil® ne sont pas dans ton livret : ces 2 questions sont marquées « Hors de tes cours ». Nouveaux mots au lexique : anosmie, agueusie, presbyacousie, acouphène, DMLA…</p>
+  <hr style="border:0;border-top:1px solid var(--line);margin:22px 0 14px">
+  <p class="pn-date">Mise à jour précédente : 15 décembre 2026 (soir)</p>
   <h3>Nouvelles façons de réviser</h3>
   <p class="pn-note">Sur l'accueil, sous « Autres façons de réviser » :</p>
   <ul style="margin:6px 0 10px;padding-left:20px">
@@ -615,7 +648,7 @@ table.cdar col.c1{width:20%}table.cdar col.c2{width:22%}table.cdar col.c3{width:
 <footer id="foot">Contenu construit à partir de tes cours (IFAS CHU de Poitiers). Ta progression et tes erreurs restent dans ce navigateur : pense à copier ton code de sauvegarde. <button class="linkbtn" id="openPatch">Voir les nouveautés</button></footer>
 
 <script type="importmap">{"imports":{"three":"./vendor/three/three.module.min.js","three/addons/":"./vendor/three/examples/jsm/"}}</script><script src="atlas-data.js"></script><script src="anat.js"></script>
-<script src="data.js"></script><script src="lexique.js"></script>
+<script src="data.js"></script><script src="lexique.js"></script><script src="cours-liste.js"></script>
 <script>
 {
 const D=window.IFAS||{},ids=Object.keys(D),$=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -638,7 +671,7 @@ if(hadData&&(!saved.v||saved.v<3))migrate();
 ['last','seen','box','casd'].forEach(k=>{if(!st[k]||typeof st[k]!=='object')st[k]={}});
 st.err=(st.err||[]).filter(k=>IX[k]);if(!Array.isArray(st.types)||!st.types.length)st.types=Object.keys(TYPES);
 const done=id=>(st.last[id]||0)>=70;
-const ADDED={soins:134,digestif:20,respiratoire:27,peau:10,nerveux:16,endocrinien:11,locomoteur:34,cardio:5,urinaire:13};/* questions ajoutées les 4, 6, 8, 10, 12 et 15 décembre, pour ceux qui ont validé avant */
+const ADDED={soins:134,digestif:20,respiratoire:27,peau:10,nerveux:32,endocrinien:11,locomoteur:34,cardio:5,urinaire:13};/* questions ajoutées les 4, 6, 8, 10, 12, 15 et 16 décembre, pour ceux qui ont validé avant */
 const newQ=id=>{if(st.last[id]==null)return 0;const base=(st.lastN||{})[id]!=null?st.lastN[id]:D[id].quiz.length-(ADDED[id]||0);return Math.max(0,D[id].quiz.length-base)};
 const newBadge=id=>{const n=newQ(id);return n?` <span class="newq">+${n} nouvelle${n>1?'s':''}</span>`:''};
 const shuf=(a,r=Math.random)=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=r()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -1032,7 +1065,7 @@ applyPrefs();
 /* ---------- nouveautés (une fois par mise à jour) ---------- */
 try{const r=JSON.parse(sessionStorage.getItem('ifas-reopen')||'null');if(r){sessionStorage.removeItem('ifas-reopen');setTimeout(()=>{if(r.cur)openSys(r.cur,r.tab);if(r.view&&r.view!=='front')setView(r.view)},50)}}catch(e){}
 setTimeout(()=>{if(view==='front'&&!OQ)setView('3d')});
-const PATCH='2026-12-15b';
+const PATCH='2026-12-16c';
 /* ---- signalement d'une question ---- */
 let RDB=null,RUID=null;
 (async()=>{try{const c=window.claude;if(!c||!c.use)return;const [d,u]=await Promise.all([c.use('db'),c.use('user')]);if(!d||!u)return;const id=await u.id();const w=u.can?await u.can('data.write'):null;if(id&&w!==false){RDB=d;RUID=id}}catch(e){}})();
@@ -1091,6 +1124,38 @@ try{const seen=localStorage.getItem('ifas-patch');if(!hadData&&!seen)localStorag
  book.addEventListener('click',e=>{const a=e.target.closest('.lxab a');if(a){e.preventDefault();const t=document.getElementById(a.getAttribute('href').slice(1));if(t){t.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});t.setAttribute('tabindex','-1');t.focus({preventScroll:true})}return}
   const g=e.target.closest('[data-lxgo]');if(g){e.stopPropagation();const x=L.find(y=>y.i===+g.dataset.lxgo);if(x&&x.w)openSys(x.w.sid,x.w.part,x.w.h)}},true);
  window.lexPage=page}catch(e){console.warn('page lexique indisponible',e)}})();
+/* ---------- page Mes cours : téléchargement des PDF de cours (capacité downloads) ---------- */
+(function(){try{const C=window.COURS||[];const btn=document.getElementById('hCours');if(!C.length){if(btn)btn.hidden=true;return}
+ const ORD=g=>g.startsWith('Système')?0:g==='Santé mentale'?1:g.startsWith('Soins')?2:g.startsWith('Raisonnement')?3:4;
+ const groups=[...new Set(C.map(c=>c.g))].sort((a,b)=>ORD(a)-ORD(b)||a.localeCompare(b,'fr'));
+ const h=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const mo=o=>o<1048576?Math.max(1,Math.round(o/1024))+' Ko':(o/1048576).toFixed(1).replace('.',',')+' Mo';
+ let DL;const hasClaude=!!(window.claude&&window.claude.use);
+ if(hasClaude)window.claude.use('downloads').then(d=>{DL=d||null;const m=book.querySelector('.cdp');if(m)page()}).catch(()=>{DL=null});else DL=null;
+ function action(c,i){
+  if(!hasClaude)return `<a class="cdb" href="${h(c.p)}" download="${h(c.f)}">Télécharger</a>`;
+  if(DL===undefined)return `<button type="button" class="cdb" disabled aria-busy="true">Patiente…</button>`;
+  if(!DL)return '';
+  return `<button type="button" class="cdb" data-cd="${i}" aria-label="Télécharger ${h(c.t)}">Télécharger</button>`}
+ function page(){cur=null;S=null;light(null);zoomTo([0,0,520,900]);pchips();
+  const nb=C.length,ex=C.filter(c=>c.x).length;
+  const note=hasClaude&&DL===null?`<p class="cdmsg" role="status">Le téléchargement n'est pas possible dans cette fenêtre. Ouvre le site dans un navigateur, sur ordinateur ou sur téléphone, pour récupérer les fichiers.</p>`:'';
+  paint(`<div class="lxp cdp"><h2>Mes cours</h2><p class="lead">Les ${nb} documents qui ont servi à construire le site : les cours de l'IFAS (${nb-ex}) et les documents d'exercices (${ex}). Le manuel d'anatomie en anglais n'y est pas : il est trop lourd.</p>
+  <p class="lxs">Ces cours sont ceux de l'IFAS du CHU de Poitiers. Ils servent à tes révisions : ne les diffuse pas en dehors de ta promotion.</p>${note}
+  <p id="cdN" class="cdmsg" role="status" aria-live="polite" hidden></p>
+  ${groups.map(g=>`<section><h3 class="cdg">${h(g)}</h3><ul>${C.map((c,i)=>[c,i]).filter(([c])=>c.g===g).map(([c,i])=>`<li><span>${h(c.t)}${c.x?' <span class="badge cdx">Exercice</span>':''}<small>${c.p.endsWith('.pptx')?'PowerPoint':'PDF'}, ${mo(c.o)}</small></span>${action(c,i)}</li>`).join('')}</ul></section>`).join('')}</div>`);
+  book.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'})}
+ const MSG={declined:'Téléchargement annulé.',rate_limited:'Une demande de téléchargement est déjà ouverte. Réponds-y, puis réessaie.',host_unavailable:"Cette appli ne peut pas enregistrer de fichiers. Ouvre le site dans un navigateur ou sur un ordinateur.",too_large:'Ce fichier est trop lourd pour cet appareil.'};
+ async function save(c,b){const N=document.getElementById('cdN');const say=t=>{if(N){N.textContent=t;N.hidden=!t}};
+  b.setAttribute('aria-busy','true');b.disabled=true;say('');
+  try{const r=await fetch(c.p);if(!r.ok)throw {code:'fetch'};const blob=await r.blob();
+   const res=await DL.save({filename:c.f,data:blob});say(res&&res.status==='saved'?'« '+c.t+' » est enregistré.':'')}
+  catch(e){const k=e&&e.code;say(MSG[k]||(k==='fetch'?"Le fichier n'a pas pu être chargé. Vérifie ta connexion et réessaie.":"Le téléchargement n'est pas possible ici. Ouvre le site dans un navigateur."));
+   if(k&&!MSG[k]&&k!=='fetch'&&k!=='rate_limited'){DL=null;page();return}}
+  finally{b.removeAttribute('aria-busy');b.disabled=false}}
+ btn.addEventListener('click',e=>{e.stopPropagation();page()},true);
+ book.addEventListener('click',e=>{const b=e.target.closest('[data-cd]');if(!b||!DL)return;e.stopPropagation();const c=C[+b.dataset.cd];if(c&&!b.disabled)save(c,b)},true);
+ window.coursPage=page}catch(e){console.warn('page Mes cours indisponible',e)}})();
 home();
 }
 

@@ -78,5 +78,17 @@ window.LEXIQUE=[
 {t:"iatrogène",m:"iatrogène",d:"Provoqué par un traitement."},
 /* Thyroïde (ajout du 15 décembre, soir) */
 {t:"Hypothyroïdie",m:"hypothyroïdie",hc:1,d:"La thyroïde produit <b>moins d'hormones</b> que nécessaire : tout ralentit. Fatigue, prise de poids, constipation, sensation de froid, cœur plus lent, ongles et cheveux fins et cassants.",s:"CHUV, « Maladie thyroïdienne » (document du Genially de l'IFAS)",u:"https://www.chuv.ch/fr/chuv-home/patients-et-familles/specialites-medicales/atlas-medical-thematique/tete-et-cou/maladie-thyroidienne",cs:"Tes cours citent l'hypothyroïdie parmi les causes d'hypothermie."},
-{t:"Hyperthyroïdie",m:"hyperthyroïdie",hc:1,d:"La thyroïde produit <b>trop d'hormones</b> : tout s'accélère. Perte de poids, cœur rapide, nervosité, selles fréquentes, sueurs.",s:"CHUV, « Maladie thyroïdienne » (document du Genially de l'IFAS)",u:"https://www.chuv.ch/fr/chuv-home/patients-et-familles/specialites-medicales/atlas-medical-thematique/tete-et-cou/maladie-thyroidienne"}
+{t:"Hyperthyroïdie",m:"hyperthyroïdie",hc:1,d:"La thyroïde produit <b>trop d'hormones</b> : tout s'accélère. Perte de poids, cœur rapide, nervosité, selles fréquentes, sueurs.",s:"CHUV, « Maladie thyroïdienne » (document du Genially de l'IFAS)",u:"https://www.chuv.ch/fr/chuv-home/patients-et-familles/specialites-medicales/atlas-medical-thematique/tete-et-cou/maladie-thyroidienne"},
+/* Les 5 sens (cours « Les 5 sens », 16 décembre) */
+{t:"anosmie",m:"anosmie",d:"<b>Perte de l'odorat</b>, souvent associée à la perte du goût (agueusie)."},
+{t:"agueusie",m:"agueusie",d:"<b>Perte du goût</b>, le plus souvent liée à une sécheresse de la bouche ; plus rarement à une lésion des nerfs du goût et de l'odorat."},
+{t:"hypogueusie",m:"hypogueusie",d:"Perte <b>partielle</b> du goût : seuls quelques goûts sont ressentis (l'amer et le sucré, mais pas le salé, par exemple)."},
+{t:"dysgueusie",m:"dysgueusie",d:"Goût <b>faussé</b> : on ressent un goût différent du goût réel de l'aliment (sucré en mangeant acide). Plus rare."},
+{t:"presbyacousie",m:"presbyacousie",d:"Surdité due au <b>vieillissement</b> de l'oreille : perte progressive des sons <b>aigus</b>, plus ou moins des deux côtés."},
+{t:"acouphène",m:"acouphène",d:"Bruit parasite (sifflement, bourdonnement, grésillement) perçu <b>sans source sonore extérieure</b>."},
+{t:"DMLA",m:"DMLA",c:1,d:"Dégénérescence maculaire liée à l'âge : maladie de la zone centrale de la rétine (la macula). Vision <b>centrale</b> floue, vision périphérique conservée."},
+/* Appareil génital (16 décembre, fiches TPG) : hors des cours */
+{t:"corps jaune",m:"corps jaune",hc:1,d:"Ce que devient le follicule de l'ovaire après l'ovulation : il produit la <b>progestérone</b>.",s:"ameli, « Kyste ovarien : définition et causes » (26/01/2024)",u:"https://www.ameli.fr/assure/sante/themes/kyste-ovarien-ovaire/definition-causes"},
+{t:"endométriose",m:"endométriose",hc:1,d:"Maladie gynécologique <b>inflammatoire et chronique</b>, fréquente (près de 10 % des femmes en âge d'avoir des enfants), source de <b>douleurs chroniques</b> et d'<b>infertilité</b>.",s:"ameli, « Endométriose : définition et facteurs favorisants »",u:"https://www.ameli.fr/assure/sante/themes/endometriose/definition-facteurs-favorisants"},
+{t:"paraphimosis",m:"paraphimosis",hc:1,d:"Le prépuce, resté en arrière, <b>serre la base du gland</b>. Urgence : le traitement se fait dès le diagnostic.",s:"Association française d'urologie, référentiel du Collège d'urologie, item 50",u:"https://www.urofrance.org/lafu-academie/formation-du-college/referentiel-du-college-durologie-6eme-edition/chapitre-5-item-50-pathologie-genitoscrotale-chez-le-garcon-et-chez-lhomme/"}
 ];
