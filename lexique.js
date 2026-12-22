@@ -90,5 +90,26 @@ window.LEXIQUE=[
 /* Appareil génital (16 décembre, fiches TPG) : hors des cours */
 {t:"corps jaune",m:"corps jaune",hc:1,d:"Ce que devient le follicule de l'ovaire après l'ovulation : il produit la <b>progestérone</b>.",s:"ameli, « Kyste ovarien : définition et causes » (26/01/2024)",u:"https://www.ameli.fr/assure/sante/themes/kyste-ovarien-ovaire/definition-causes"},
 {t:"endométriose",m:"endométriose",hc:1,d:"Maladie gynécologique <b>inflammatoire et chronique</b>, fréquente (près de 10 % des femmes en âge d'avoir des enfants), source de <b>douleurs chroniques</b> et d'<b>infertilité</b>.",s:"ameli, « Endométriose : définition et facteurs favorisants »",u:"https://www.ameli.fr/assure/sante/themes/endometriose/definition-facteurs-favorisants"},
-{t:"paraphimosis",m:"paraphimosis",hc:1,d:"Le prépuce, resté en arrière, <b>serre la base du gland</b>. Urgence : le traitement se fait dès le diagnostic.",s:"Association française d'urologie, référentiel du Collège d'urologie, item 50",u:"https://www.urofrance.org/lafu-academie/formation-du-college/referentiel-du-college-durologie-6eme-edition/chapitre-5-item-50-pathologie-genitoscrotale-chez-le-garcon-et-chez-lhomme/"}
+{t:"paraphimosis",m:"paraphimosis",hc:1,d:"Le prépuce, resté en arrière, <b>serre la base du gland</b>. Urgence : le traitement se fait dès le diagnostic.",s:"Association française d'urologie, référentiel du Collège d'urologie, item 50",u:"https://www.urofrance.org/lafu-academie/formation-du-college/referentiel-du-college-durologie-6eme-edition/chapitre-5-item-50-pathologie-genitoscrotale-chez-le-garcon-et-chez-lhomme/"},
+/* Cancers (cours « Les cancers » et « Les conséquences des cancers ») ; signes et symptômes (Genially du cours) */
+{t:"métastase",m:"métastase",d:"Tumeur formée sur un <b>autre organe</b> par des cellules cancéreuses qui ont migré par les vaisseaux sanguins et lymphatiques."},
+{t:"cancer in situ",m:"in situ",d:"Tumeur <b>localisée</b>, non infiltrante : elle n'envahit pas les tissus voisins. C'est le cancer primitif."},
+{t:"carcinome",m:"carcinome",d:"Tumeur solide implantée sur un tissu, à la surface interne ou externe d'un organe."},
+{t:"sarcome",m:"sarcome",d:"Tumeur solide implantée sur un tissu de « support » : os, graisse, muscle."},
+{t:"leucémie",m:"leucémie",d:"Cancer des cellules sanguines : production d'un grand nombre de globules blancs <b>immatures</b> qui envahissent tous les organes."},
+{t:"lymphome",m:"lymphome",d:"Cancer qui se développe à partir des <b>lymphocytes</b> et envahit les ganglions ou d'autres organes."},
+{t:"myélome",m:"myélome",d:"Cancer qui se développe dans la <b>moelle osseuse</b>."},
+{t:"curage ganglionnaire",m:"curage ganglionnaire",d:"Ablation de la chaîne de ganglions lymphatiques, en cas d'extension du cancer."},
+{t:"lymphœdème",m:"lymphœdème",d:"Gonflement d'un membre (le « gros bras ») parce que la lymphe circule mal, après un curage ganglionnaire. Il peut apparaître des années après."},
+{t:"mucite",m:"mucite",d:"Inflammation <b>douloureuse de la bouche</b>, parfois avec des ulcérations proches d'aphtes ; effet de la chimiothérapie."},
+{t:"alopécie",m:"alopécie",d:"<b>Chute des cheveux</b>."},
+{t:"curiethérapie",m:"curiethérapie",d:"Radiothérapie <b>interne</b> : la source d'irradiation est implantée dans le corps."},
+{t:"tumorectomie",m:"tumorectomie",d:"Mastectomie partielle : ablation de la tumeur et d'une marge de tissu sain."},
+{t:"mastectomie",m:"mastectomie",d:"Ablation du sein : partielle (tumorectomie) ou totale."},
+{t:"trachéostomie",m:"trachéostomie",d:"La trachée est reliée directement à la peau, à l'avant du cou ; une canule maintient l'orifice ouvert."},
+{t:"urétérostomie",m:"urétérostomie",d:"Stomie urinaire : les deux uretères sont reliés à la peau ; une poche recueille les urines."},
+{t:"fibrose",m:"fibrose",d:"Effet tardif de la radiothérapie : la zone traitée devient dure et se rétracte."},
+{t:"symptôme",m:"symptôme",d:"Ce que le patient <b>ressent</b> ou dont il se plaint (fatigue, douleur) ; on ne peut pas l'observer directement."},
+{t:"signe clinique",m:"signe clinique",d:"Ce que le soignant <b>observe ou mesure</b> au lit du malade, par la vue, l'ouïe, l'odorat ou le toucher."},
+{t:"syndrome",m:"syndrome",d:"Groupe de signes ou de symptômes qui surviennent ensemble dans plusieurs maladies (syndrome infectieux, méningé, grippal)."}
 ];

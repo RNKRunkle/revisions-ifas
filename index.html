@@ -467,8 +467,24 @@ table.cdar col.c1{width:20%}table.cdar col.c2{width:22%}table.cdar col.c3{width:
 </section>
 <dialog id="patch" aria-labelledby="patchH">
  <form method="dialog" class="pn">
-  <p class="pn-date">Mise à jour du 16 décembre 2026</p>
+  <p class="pn-date">Mise à jour du 18 décembre 2026</p>
   <h2 id="patchH" tabindex="-1">Quoi de neuf ?</h2>
+  <h3>Un nouveau système : Cancers</h3><p class="pn-hint">Touche une ligne pour l'ouvrir.</p>
+  <ul class="pn-list">
+   <li><button type="button" class="pn-go" data-sys="cancers" data-tab2="cours" data-h="Qu'est-ce qu'un cancer ?"><b>Qu'est-ce qu'un cancer ?</b> <span>Types, 4 étapes jusqu'aux métastases, facteurs de risque, signes</span></button></li>
+   <li><button type="button" class="pn-go" data-sys="cancers" data-tab2="cours" data-h="Les traitements des cancers"><b>Les traitements</b> <span>Chirurgie, stomies, chimiothérapie, radiothérapie, hormonothérapie…</span></button></li>
+   <li><button type="button" class="pn-go" data-sys="cancers" data-tab2="patho" data-h="Les effets secondaires des traitements"><b>Les effets secondaires</b> <span>Mucite, fièvre après chimiothérapie, peau irradiée</span></button></li>
+   <li><button type="button" class="pn-go" data-sys="cancers" data-tab2="patho" data-h="Le lymphœdème"><b>Le lymphœdème</b> <span>Le « gros bras » après un curage ganglionnaire</span></button></li>
+   <li><button type="button" class="pn-go" data-sys="cancers" data-tab2="cours" data-h="Les conséquences des cancers"><b>Les conséquences</b> <span>Physiques, psychologiques, sociales ; droit à l'oubli</span></button></li>
+  </ul>
+  <h3>Deux autres cours</h3>
+  <ul class="pn-list">
+   <li><button type="button" class="pn-go" data-sys="soins" data-tab2="cours" data-h="Signe, symptôme, syndrome et diagnostic"><b>Signe, symptôme, syndrome et diagnostic</b> <span>Soins : ce que le patient ressent, ce que tu observes, ce que le médecin conclut</span></button></li>
+   <li><button type="button" class="pn-go" data-sys="peau" data-tab2="cours" data-h="Appliquer une crème ou une pommade"><b>Appliquer une crème ou une pommade</b> <span>Peau : la fiche technique, du tube nominatif à la traçabilité</span></button></li>
+  </ul>
+  <p class="pn-note">55 nouvelles questions, dont 14 dans 3 situations cliniques (Mme L. sous chimiothérapie, Mme C. et sa douleur au mollet, M. V. et sa crème). Les 5 cours sont dans « Mes cours ». Nouveaux mots au lexique : métastase, lymphœdème, mucite, symptôme, syndrome…</p>
+  <hr style="border:0;border-top:1px solid var(--line);margin:22px 0 14px">
+  <p class="pn-date">Mise à jour précédente : 16 décembre 2026</p>
   <h3>L'appareil génital</h3>
   <p class="pn-note">Tes fiches de travail sur l'appareil génital féminin et masculin deviennent des encadrés « Hors de tes cours », vérifiés sur ameli et l'Association française d'urologie. Aucune question n'en est tirée.</p>
   <ul class="pn-list">
@@ -671,7 +687,7 @@ if(hadData&&(!saved.v||saved.v<3))migrate();
 ['last','seen','box','casd'].forEach(k=>{if(!st[k]||typeof st[k]!=='object')st[k]={}});
 st.err=(st.err||[]).filter(k=>IX[k]);if(!Array.isArray(st.types)||!st.types.length)st.types=Object.keys(TYPES);
 const done=id=>(st.last[id]||0)>=70;
-const ADDED={soins:134,digestif:20,respiratoire:27,peau:10,nerveux:32,endocrinien:11,locomoteur:34,cardio:5,urinaire:13};/* questions ajoutées les 4, 6, 8, 10, 12, 15 et 16 décembre, pour ceux qui ont validé avant */
+const ADDED={soins:143,digestif:20,respiratoire:27,peau:19,nerveux:32,endocrinien:11,locomoteur:34,cardio:5,urinaire:13};/* questions ajoutées les 4, 6, 8, 10, 12, 15 et 16 décembre, pour ceux qui ont validé avant (18 décembre : +9 soins, +9 peau) */
 const newQ=id=>{if(st.last[id]==null)return 0;const base=(st.lastN||{})[id]!=null?st.lastN[id]:D[id].quiz.length-(ADDED[id]||0);return Math.max(0,D[id].quiz.length-base)};
 const newBadge=id=>{const n=newQ(id);return n?` <span class="newq">+${n} nouvelle${n>1?'s':''}</span>`:''};
 const shuf=(a,r=Math.random)=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=r()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -699,16 +715,18 @@ const dueCount=sid=>keysOf(sid).filter(k=>st.box[k]&&st.box[k].due<=today()).len
 const norm=s=>String(s).toLowerCase().replace(/œ/g,'oe').replace(/₂/g,'2').normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[’`]/g,"'").replace(/[,;:!?]/g,'.').replace(/[^a-z0-9.' ]+/g,' ').replace(/\s+/g,' ').trim();
 const NEG=/(^|[^a-z0-9])(ne|n|pas|jamais|sans|aucun|aucune|eviter|evite|evitez|ni|non|interdit)(?![a-z0-9])/;
 const esc=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+/* « vérifier s'il n'y a pas de rougeur » est une surveillance, pas une négation */
+const CHK=/((?:^|[^a-z0-9])(?:verifi|regard|surveill|observ|control|assur|recherch)[a-z]*(?![a-z0-9]).*?(?:si |s'|qu'|que )il )(?:n'y a|n'y ait|y a|y ait) (?:pas|aucun|aucune)(?![a-z0-9])/;
 const clauses=t=>norm(t).split(/[.;:!?]| et | puis | mais | ensuite | car | donc | ou /).map(c=>c.trim()).filter(Boolean);
 function grpHit(cl,g){const needNeg=/^ne (pas|jamais|rien|plus)/i.test(g[0]),stems=g.length>1?g.slice(1):g;
  return stems.some(raw=>{const exact=/\$$/.test(raw),s=norm(raw.replace(/\$$/,''));if(!s)return false;
   const re=new RegExp('(^|[^a-z0-9])'+esc(s)+(exact?'(?![a-z0-9])':'')),stemNeg=NEG.test(s);
-  return cl.some(c=>{const m=re.exec(c);if(!m)return false;if(needNeg)return NEG.test(c);if(stemNeg)return true;
+  return cl.some(c=>{const m=re.exec(c);if(!m)return false;if(needNeg)return NEG.test(c);if(stemNeg)return true;c=c.replace(CHK,'$1y a');const m2=re.exec(c);if(!m2)return false;
   /* une négation compte si elle précède le mot-clé ou le suit immédiatement (« je masse pas ») */
-  const e=m.index+m[0].length,zone=c.slice(0,e)+c.slice(e).match(/^\S*\s*\S*/)[0];return !NEG.test(zone)})})}
+  const e=m2.index+m2[0].length,zone=c.slice(0,e)+c.slice(e).match(/^\S*\s*\S*/)[0];return !NEG.test(zone)})})}
 
 /* ---------- zoom ---------- */
-const SEX='m';const Z={nerveux:[150,0,220,260],mental:[150,0,220,260],cardio:[177,116,196,220],respiratoire:[150,110,220,250],digestif:[160,315,200,215],urinaire:[160,370,200,175],peau:[0,0,520,900],locomoteur:[90,150,340,740],soins:[290,80,230,480],endocrinien:[120,265,280,250]};
+const SEX='m';const Z={nerveux:[150,0,220,260],mental:[150,0,220,260],cancers:[0,0,520,900],cardio:[177,116,196,220],respiratoire:[150,110,220,250],digestif:[160,315,200,215],urinaire:[160,370,200,175],peau:[0,0,520,900],locomoteur:[90,150,340,740],soins:[290,80,230,480],endocrinien:[120,265,280,250]};
 let vb=[0,0,520,900],anim,view='front';const TAP=matchMedia('(hover:none)').matches?'Touche':'Clique';
 function fit([x,y,w,h]){const r=svg.clientWidth/svg.clientHeight||.6;let W=w,H=h;if(W/H<r)W=H*r;else H=W/r;return[x+w/2-W/2,y+h/2-H/2,W,H]}
 function zoomTo(t){const to=fit(t),fr=vb.slice(),t0=performance.now(),dur=reduce?0:650;cancelAnimationFrame(anim);
@@ -737,7 +755,7 @@ $$('.views [data-view]').forEach(b=>b.onclick=()=>{if(OQ&&b.dataset.view!=='fron
 /* ---- Corps 3D ---- */
 if($('#zMus'))$('#zMus').onclick=async e=>{const b=e.currentTarget,on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);b.textContent=on?'Masquer les muscles':'Afficher les muscles';if(view!=='3d')setView('3d');const v=await V3P;if(!v)return;b.disabled=true;await v.setMuscles(on);b.disabled=false};
 $('#zSkin').onclick=async e=>{const b=e.currentTarget,on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);b.textContent=on?'Masquer la peau':'Afficher la peau';const v=await V3P;v&&v.setSkin(on)};
-const F3={nerveux:['cerveau','moelle','yeux'],cardio:['coeur','aorte'],respiratoire:['poumons','trachee'],digestif:['foie','estomac','grele','colon'],urinaire:['reins','vessie'],endocrinien:['surrenales','thyroide','pancreas'],locomoteur:['squelette'],mental:['cerveau'],peau:['peau'],soins:null};
+const F3={nerveux:['cerveau','moelle','yeux'],cardio:['coeur','aorte'],respiratoire:['poumons','trachee'],digestif:['foie','estomac','grele','colon'],urinaire:['reins','vessie'],endocrinien:['surrenales','thyroide','pancreas'],locomoteur:['squelette'],mental:['cerveau'],cancers:null,peau:['peau'],soins:null};
 let V3=null,V3P=null;
 $$('[data-pan]').forEach(b=>{let t=null;const go=()=>V3&&V3.pan(+b.dataset.pan);b.onpointerdown=e=>{e.preventDefault();go();t=setInterval(go,120)};const stop=()=>{clearInterval(t);t=null};b.onpointerup=b.onpointerleave=b.onpointercancel=stop;b.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}}});
 function go3d(){if(!V3P)V3P=import('./corps3d.js').then(m=>m.corps3d($('#v3d'),{sex:SEXP,onProgress:(g,t)=>{const l=$('.v3d-load');if(l)l.textContent=`Chargement du corps en 3D… ${t?Math.round(100*g/t)+' %':(g/1e6).toFixed(1)+' Mo'}`},onPick:(id,o)=>{if(OQ)return orgCheck3d(id);const sys=o&&o.sys;const t=$('#v3dTag');t.textContent=o?o.n:id;t.hidden=false;if(sys&&D[sys]&&sys!==cur)openSys(sys)}})).then(v=>{V3=v;window.__v3=v;$('.v3d-load')?.remove();return v}).catch(e=>{$('.v3d-load').textContent='La 3D ne s\'affiche pas sur cet appareil : utilise l\'onglet Planche ; tes cours et quiz sont juste en dessous.';console.warn(e)});
@@ -1065,7 +1083,7 @@ applyPrefs();
 /* ---------- nouveautés (une fois par mise à jour) ---------- */
 try{const r=JSON.parse(sessionStorage.getItem('ifas-reopen')||'null');if(r){sessionStorage.removeItem('ifas-reopen');setTimeout(()=>{if(r.cur)openSys(r.cur,r.tab);if(r.view&&r.view!=='front')setView(r.view)},50)}}catch(e){}
 setTimeout(()=>{if(view==='front'&&!OQ)setView('3d')});
-const PATCH='2026-12-16c';
+const PATCH='2026-12-18';
 /* ---- signalement d'une question ---- */
 let RDB=null,RUID=null;
 (async()=>{try{const c=window.claude;if(!c||!c.use)return;const [d,u]=await Promise.all([c.use('db'),c.use('user')]);if(!d||!u)return;const id=await u.id();const w=u.can?await u.can('data.write'):null;if(id&&w!==false){RDB=d;RUID=id}}catch(e){}})();
@@ -1126,7 +1144,7 @@ try{const seen=localStorage.getItem('ifas-patch');if(!hadData&&!seen)localStorag
  window.lexPage=page}catch(e){console.warn('page lexique indisponible',e)}})();
 /* ---------- page Mes cours : téléchargement des PDF de cours (capacité downloads) ---------- */
 (function(){try{const C=window.COURS||[];const btn=document.getElementById('hCours');if(!C.length){if(btn)btn.hidden=true;return}
- const ORD=g=>g.startsWith('Système')?0:g==='Santé mentale'?1:g.startsWith('Soins')?2:g.startsWith('Raisonnement')?3:4;
+ const ORD=g=>g.startsWith('Système')?0:g==='Santé mentale'||g==='Cancers'?1:g.startsWith('Soins')?2:g.startsWith('Raisonnement')?3:4;
  const groups=[...new Set(C.map(c=>c.g))].sort((a,b)=>ORD(a)-ORD(b)||a.localeCompare(b,'fr'));
  const h=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const mo=o=>o<1048576?Math.max(1,Math.round(o/1024))+' Ko':(o/1048576).toFixed(1).replace('.',',')+' Mo';
