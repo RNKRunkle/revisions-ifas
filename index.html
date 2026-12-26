@@ -49,7 +49,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Signika,"Sego
 b,strong{font-weight:600}
 h1,h2,h3,h4{font-family:var(--fd);font-weight:600;line-height:1.15;text-wrap:balance;margin:0;letter-spacing:-.01em}
 button{font:inherit;color:inherit}
-:focus-visible{outline:3px solid var(--brand);outline-offset:2px}::selection{background:color-mix(in srgb,var(--brand) 28%,transparent);color:inherit}textarea,input{caret-color:var(--brand)}html{scrollbar-color:color-mix(in srgb,var(--ink) 28%,transparent) transparent}
+:focus-visible{outline:3px solid var(--brand);outline-offset:2px}mark{background:color-mix(in srgb,var(--brand) 28%,transparent);color:inherit;border-radius:4px;padding:1px 3px}::selection{background:color-mix(in srgb,var(--brand) 28%,transparent);color:inherit}textarea,input{caret-color:var(--brand)}html{scrollbar-color:color-mix(in srgb,var(--ink) 28%,transparent) transparent}
 .skip{position:absolute;left:-9999px;top:8px;z-index:10;background:var(--ink);color:var(--paper);padding:10px 16px;border-radius:10px;font-weight:600}
 .skip:focus{left:12px}
 
@@ -438,7 +438,7 @@ table.cdar col.c1{width:20%}table.cdar col.c2{width:22%}table.cdar col.c3{width:
       </svg>
       <div class="tip" id="tip"></div>
       <div id="plate" class="atlpl" hidden></div>
-      <div id="v3d" class="v3d"><p class="v3d-load">Chargement du corps en 3D…</p><p class="v3d-cred">Modèles 3D : BodyParts3D, © The Database Center for Life Science (CC BY-SA 2.1 JP) · rendu three.js</p><p class="v3d-tag" id="v3dTag" hidden></p><div class="v3d-nav" role="group" aria-label="Se déplacer le long du corps"><button type="button" data-pan="1" aria-label="Monter vers la tête">▲</button><button type="button" data-pan="-1" aria-label="Descendre vers les pieds">▼</button></div></div>
+      <div id="v3d" class="v3d"><p class="v3d-load">Chargement du corps en 3D…</p><p class="v3d-cred">Modèles 3D : BodyParts3D, © The Database Center for Life Science (CC BY-SA 2.1 JP), modifiés · rendu three.js</p><p class="v3d-tag" id="v3dTag" hidden></p><div class="v3d-nav" role="group" aria-label="Se déplacer le long du corps"><button type="button" data-pan="1" aria-label="Monter vers la tête">▲</button><button type="button" data-pan="-1" aria-label="Descendre vers les pieds">▼</button></div></div>
 
     </div>
 <div class="ecg" aria-hidden="true"><svg viewBox="0 0 300 60"><path d="M0 34 H40 C44 34 46 28 50 28 C54 28 56 34 60 34 H74 L78 38 L84 6 L90 44 L94 34 H112 C122 34 126 22 136 22 C146 22 150 34 160 34 H300" fill="none" stroke="#c9c2ba" stroke-width="2"/><text x="50" y="20" font-size="15" font-weight="700" text-anchor="middle" fill="#3b3632">P</text><text x="84" y="57" font-size="15" font-weight="700" text-anchor="middle" fill="#3b3632">QRS</text><path class="tr" d="M0 34 H40 C44 34 46 28 50 28 C54 28 56 34 60 34 H74 L78 38 L84 6 L90 44 L94 34 H112 C122 34 126 22 136 22 C146 22 150 34 160 34 H300" fill="none" stroke="#c4323b" stroke-width="2.4" stroke-linecap="round"/></svg><div class="txt"><p><b>Onde P</b> : signal des oreillettes, qui se contractent juste après.</p><p><b>QRS</b> : signal des ventricules, qui éjectent le sang.</p><p><i style="background:#3e5fb4"></i>Sang pauvre en oxygène <i style="background:#c4323b;margin-left:8px"></i>riche en oxygène</p></div></div>
@@ -467,8 +467,21 @@ table.cdar col.c1{width:20%}table.cdar col.c2{width:22%}table.cdar col.c3{width:
 </section>
 <dialog id="patch" aria-labelledby="patchH">
  <form method="dialog" class="pn">
-  <p class="pn-date">Mise à jour du 18 décembre 2026</p>
+  <p class="pn-date">Mise à jour du 26 décembre 2026</p>
   <h2 id="patchH" tabindex="-1">Quoi de neuf ?</h2>
+  <h3>Un code de sauvegarde beaucoup plus court</h3>
+  <p class="pn-note">Sur l'accueil, « Sauvegarder ou restaurer ma progression » donne maintenant un code 15 à 40 fois plus court. Tes anciens codes marchent toujours.</p>
+  <hr style="border:0;border-top:1px solid var(--line);margin:22px 0 14px">
+  <p class="pn-date">Mise à jour précédente : 23 décembre 2026</p>
+  <h3>Le corps 3D est refait</h3>
+  <ul style="margin:6px 0 10px;padding-left:20px">
+   <li><b>Plus lisible :</b> la peau et les os sont transparents, sans traits superposés.</li>
+   <li><b>Une vraie version femme :</b> silhouette, bassin et organes adaptés.</li>
+   <li><b>Moelle épinière et thyroïde :</b> elles sont maintenant visibles, en forme simplifiée.</li>
+  </ul>
+  <p class="pn-note">Les QCM sont rééquilibrés : dans 125 questions, la bonne réponse ne se devine plus à sa longueur. Une quarantaine de questions sont aussi plus claires ou corrigées. Pour l'oxygène, une seule règle : sur prescription, en présence de l'IDE ou du médecin.</p>
+  <hr style="border:0;border-top:1px solid var(--line);margin:22px 0 14px">
+  <p class="pn-date">Mise à jour précédente : 18 décembre 2026</p>
   <h3>Un nouveau système : Cancers</h3><p class="pn-hint">Touche une ligne pour l'ouvrir.</p>
   <ul class="pn-list">
    <li><button type="button" class="pn-go" data-sys="cancers" data-tab2="cours" data-h="Qu'est-ce qu'un cancer ?"><b>Qu'est-ce qu'un cancer ?</b> <span>Types, 4 étapes jusqu'aux métastases, facteurs de risque, signes</span></button></li>
@@ -687,7 +700,7 @@ if(hadData&&(!saved.v||saved.v<3))migrate();
 ['last','seen','box','casd'].forEach(k=>{if(!st[k]||typeof st[k]!=='object')st[k]={}});
 st.err=(st.err||[]).filter(k=>IX[k]);if(!Array.isArray(st.types)||!st.types.length)st.types=Object.keys(TYPES);
 const done=id=>(st.last[id]||0)>=70;
-const ADDED={soins:143,digestif:20,respiratoire:27,peau:19,nerveux:32,endocrinien:11,locomoteur:34,cardio:5,urinaire:13};/* questions ajoutées les 4, 6, 8, 10, 12, 15 et 16 décembre, pour ceux qui ont validé avant (18 décembre : +9 soins, +9 peau) */
+const ADDED={soins:142,digestif:20,respiratoire:27,peau:19,nerveux:32,endocrinien:11,locomoteur:34,cardio:5,urinaire:13};/* questions ajoutées les 4, 6, 8, 10, 12, 15 et 16 décembre, pour ceux qui ont validé avant (18 décembre : +9 soins, +9 peau) */
 const newQ=id=>{if(st.last[id]==null)return 0;const base=(st.lastN||{})[id]!=null?st.lastN[id]:D[id].quiz.length-(ADDED[id]||0);return Math.max(0,D[id].quiz.length-base)};
 const newBadge=id=>{const n=newQ(id);return n?` <span class="newq">+${n} nouvelle${n>1?'s':''}</span>`:''};
 const shuf=(a,r=Math.random)=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=r()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -712,11 +725,13 @@ function daily(sid){const t=today();if(!st.daily||st.daily.date!==t)st.daily={da
 const dailyDone=sid=>st.daily&&st.daily.date===today()&&st.daily.done[sid]!=null?st.daily.done[sid]:null;
 const dueCount=sid=>keysOf(sid).filter(k=>st.box[k]&&st.box[k].due<=today()).length;
 /* correction des rédactions : début de mot, négation par proposition */
-const norm=s=>String(s).toLowerCase().replace(/œ/g,'oe').replace(/₂/g,'2').normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[’`]/g,"'").replace(/[,;:!?]/g,'.').replace(/[^a-z0-9.' ]+/g,' ').replace(/\s+/g,' ').trim();
+const norm=s=>String(s).toLowerCase().replace(/œ/g,'oe').replace(/[₂²]/g,'2').normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[’`]/g,"'").replace(/[,;:!?]/g,'.').replace(/[^a-z0-9.' ]+/g,' ').replace(/\s+/g,' ').trim();
 const NEG=/(^|[^a-z0-9])(ne|n|pas|jamais|sans|aucun|aucune|eviter|evite|evitez|ni|non|interdit)(?![a-z0-9])/;
 const esc=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
 /* « vérifier s'il n'y a pas de rougeur » est une surveillance, pas une négation */
 const CHK=/((?:^|[^a-z0-9])(?:verifi|regard|surveill|observ|control|assur|recherch)[a-z]*(?![a-z0-9]).*?(?:si |s'|qu'|que )il )(?:n'y a|n'y ait|y a|y ait) (?:pas|aucun|aucune)(?![a-z0-9])/;
+/* texte à trous : l'article devant la réponse ne compte pas (« l'hématose » = « hématose ») */
+const sansArt=s=>s.replace(/^(?:(?:l|d)(?:'| ) ?|(?:le|la|les|un|une|du|des|de) )(?=\S)/,'');
 const clauses=t=>norm(t).split(/[.;:!?]| et | puis | mais | ensuite | car | donc | ou /).map(c=>c.trim()).filter(Boolean);
 function grpHit(cl,g){const needNeg=/^ne (pas|jamais|rien|plus)/i.test(g[0]),stems=g.length>1?g.slice(1):g;
  return stems.some(raw=>{const exact=/\$$/.test(raw),s=norm(raw.replace(/\$$/,''));if(!s)return false;
@@ -806,7 +821,46 @@ function saveBox(){return `<details class="acc" style="margin-top:12px"><summary
  <div class="row"><button class="btn" id="bkCopy">Copier mon code de sauvegarde</button></div>
  <textarea id="bkTa" placeholder="Colle ici un code de sauvegarde pour le restaurer…" style="min-height:90px;margin-top:10px"></textarea>
  <div class="row" style="margin-top:8px"><button class="btn alt" id="bkLoad">Restaurer ce code</button><span id="bkMsg" style="font-weight:700"></span></div></div></details>`}
-const enc=o=>btoa(unescape(encodeURIComponent(JSON.stringify(o)))),dec=s=>JSON.parse(decodeURIComponent(escape(atob(s.trim()))));
+/* code de sauvegarde compact « IFAS2.… » : une question = 3 bits (pas vue, boîte 0 à 5, cas à part) + le jour où elle a été vue ; l'échéance et l'erreur s'en déduisent (voir learn).
+   Les questions sont repérées par leur identifiant (préfixe haché + numéro), jamais par leur position. Tout nouveau champ de st doit être ajouté ici, sinon il n'est pas sauvegardé. */
+const hash=s=>{let h=2166136261;for(let i=0;i<s.length;i++)h=Math.imul(h^s.charCodeAt(i),16777619);h^=h>>>15;return Math.imul(h,2246822507)>>>0};
+const dayN=s=>Math.max(0,Math.round(Date.parse(s+'T00:00:00Z')/864e5)||0),dayS=n=>new Date(n*864e5).toISOString().slice(0,10);
+function bkGroups(){const G={},H={},g=k=>G[k]=G[k]||{k,h:hash(k)>>>12,q:[]};g('*');ids.forEach(s=>{g(s);[...(D[s].cas||[]),...(D[s].ateliers||[])].forEach(c=>g(c.id))});
+ for(const id in IX){const m=/^(.*?)-?(\d+)$/.exec(id);if(m)g(m[1]).q[+m[2]]=id;else console.error('sauvegarde : identifiant sans numéro',id)}
+ for(const k in G){if(H[G[k].h])console.error('sauvegarde : préfixes confondus',k,H[G[k].h].k);H[G[k].h]=G[k]}return H}
+function enc(o){let s='';const w=(x,n)=>s+=x.toString(2).padStart(n,'0'),v=x=>{while(x>7){w(8|x&7,4);x=Math.floor(x/8)}w(x,4)},opt=(x,f)=>{w(x==null?0:1,1);if(x!=null)f(x)},pct=x=>w(Math.max(0,Math.min(100,Math.round(x)||0)),7);
+ const box=o.box||{},seen=o.seen||{},days=o.days||{},E=new Set(o.err),ex=o.exams||[],tk=Object.keys(TYPES);
+ const T=[...new Set([...Object.keys(days),...Object.keys(IX).map(k=>seen[k]),...ex.map(e=>e.d)].map(dayN))].filter(Boolean).sort((a,b)=>a-b),W=T.length.toString(2).length,at=d=>w(T.indexOf(dayN(d))+1,W);
+ v(T.length);T.forEach((d,i)=>{v(d-(T[i-1]||0));w(days[dayS(d)]?1:0,1)});
+ v(tk.length);tk.forEach(t=>w(o.types.includes(t)?1:0,1));v(dayN(o.examDate));
+ v(ex.length);ex.forEach(e=>{at(e.d);w(Math.max(0,Math.min(40,Math.round(e.n*2)||0)),6)});
+ const dn=o.daily&&o.daily.date===today()&&Object.keys(o.daily.done||{}).length?o.daily.done:null;v(dn?dayN(o.daily.date):0);
+ const used=id=>id&&(box[id]||seen[id]||E.has(id));
+ for(const {k,h,q} of Object.values(bkGroups())){const c=(o.casd||{})[k],l=(o.last||{})[k],ln=(o.lastN||{})[k],d=dn?dn[k]:null;let n=q.length;while(n&&!used(q[n-1]))n--;
+  if(!n&&c==null&&l==null&&ln==null&&d==null)continue;
+  w(1,1);w(h,20);opt(c,pct);opt(l,pct);opt(ln,v);opt(d,pct);v(n);
+  for(let i=0;i<n;i++){const id=q[i],b=box[id],sd=dayN(seen[id]);if(!used(id)){w(0,3);continue}
+   if(b&&sd&&dayN(b.due)===sd+(b.b?GAP[b.b-1]:1)&&E.has(id)===!b.b){w(b.b+1,3);at(seen[id]);continue}
+   w(7,3);opt(b,x=>{w(x.b,3);v(dayN(x.due))});opt(seen[id],at);w(E.has(id)?1:0,1)}}
+ w(0,1);let r='';for(let i=0;i<s.length;i+=8)r+=String.fromCharCode(parseInt(s.slice(i,i+8).padEnd(8,'0'),2));
+ const c=hash(r);return 'IFAS2.'+btoa(String.fromCharCode(c>>>8&255,c&255)+r).replace(/=+$/,'')}
+function dec(t){t=t.replace(/\s+/g,'');if(!t.startsWith('IFAS2.'))return JSON.parse(decodeURIComponent(escape(atob(t))));/* ancien code : JSON en base64 */
+ const raw=atob(t.slice(6)),r=raw.slice(2),c=hash(r);if(raw.length<3||raw.charCodeAt(0)!==(c>>>8&255)||raw.charCodeAt(1)!==(c&255))throw 0;
+ let p=0;const s=[...r].map(x=>x.charCodeAt(0).toString(2).padStart(8,'0')).join(''),w=n=>parseInt(s.slice(p,p+=n),2),v=()=>{let x=0,m=1,g;do{g=w(4);x+=(g&7)*m;m*=8}while(g&8);return x},opt=f=>w(1)?f():null,pct=()=>w(7);
+ const o={v:3,last:{},lastN:{},err:[],seen:{},box:{},casd:{},daily:null,types:[],days:{},exams:[],examDate:null},T=[0];
+ const nT=v(),W=nT.toString(2).length,at=()=>T[w(W)];for(let i=0;i<nT;i++){T.push(T[i]+v());if(w(1))o.days[dayS(T[i+1])]=1}
+ const tk=Object.keys(TYPES);for(let i=0,n=v();i<n;i++)if(w(1)&&tk[i])o.types.push(tk[i]);if(!o.types.length)o.types=tk;
+ const ed=v();if(ed)o.examDate=dayS(ed);
+ for(let n=v();n--;){const d=dayS(at());o.exams.push({d,n:w(6)/2})}
+ const dd=v();if(dd)o.daily={date:dayS(dd),sets:{},done:{}};
+ const H=bkGroups();while(w(1)){const g=H[w(20)]||{q:[]},put=(m,x)=>{if(g.k&&x!=null)m[g.k]=x};
+  put(o.casd,opt(pct));put(o.last,opt(pct));put(o.lastN,opt(v));put(dd?o.daily.done:{},opt(pct));
+  for(let i=0,n=v();i<n;i++){const z=w(3);if(!z)continue;let b,sd,er;
+   if(z<7){const d=at();b={b:z-1,due:dayS(d+(z>1?GAP[z-2]:1))};sd=dayS(d);er=z===1}
+   else{b=opt(()=>({b:w(3),due:dayS(v())}));sd=opt(at);if(sd!=null)sd=sd?dayS(sd):1;er=w(1)}
+   const id=g.q[i];if(!id)continue;/* question retirée du site */
+   if(b)o.box[id]=b;if(sd)o.seen[id]=sd;if(er)o.err.push(id)}}
+ return o}
 
 function openSys(id,t,focusH){AT=null;document.body.classList.remove('is-home');stopOrg();clearInterval(TICK);cur=id;tab=t||'cours';S=null;light(id);if(view==='3d')go3d();zoomTo(view==='front'?Z[id]:[0,0,520,900]);progress();renderSys();
  if(innerWidth<=900&&!focusH)$('.plate').scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});if(focusH)setTimeout(()=>{const el=[...book.querySelectorAll('h3,summary')].find(x=>x.textContent.trim().startsWith(focusH));if(!el)return;const d=el.closest('details');if(d)d.open=true;el.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'})},reduce?0:420)}
@@ -917,7 +971,7 @@ function validate(){if(S.state.answered)return;const {q}=S.list[S.i];
   const BL=S.exam&&S.exam.blind;$$('.opt[data-m]').forEach(b=>{const i=+b.dataset.m,good=q.a.includes(i);b.disabled=true;if(BL){if(sel.has(i))b.classList.add('chosen');return}if(sel.has(i))b.classList.add(good?'good':'wrong');else if(good)b.classList.add('miss')});if(BL)return finish(ok);
   finish(ok,ok?'':'<p style="margin:0">En pointillés vert : les bonnes réponses oubliées.</p>')}
  if(q.t==='trous'){const ans=[...q.q.matchAll(/\[\[(.+?)\]\]/g)].map(m=>m[1].split('|'));let n=0;
-  $$('.trous input').forEach(inp=>{const a=ans[+inp.dataset.k],v=norm(inp.value),ok=v!==''&&a.some(x=>norm(x)===v);inp.disabled=true;if(ok)n++;if(S.exam&&S.exam.blind)return;inp.classList.add(ok?'good':'wrong');if(!ok)inp.insertAdjacentHTML('afterend',`<em>→ ${a[0]}</em>`)});
+  $$('.trous input').forEach(inp=>{const a=ans[+inp.dataset.k],v=norm(inp.value),ok=v!==''&&a.some(x=>norm(x)===v||sansArt(norm(x))===sansArt(v));inp.disabled=true;if(ok)n++;if(S.exam&&S.exam.blind)return;inp.classList.add(ok?'good':'wrong');if(!ok)inp.insertAdjacentHTML('afterend',`<em>→ ${a[0]}</em>`)});
   if(S.exam&&S.exam.blind)return finish(n===ans.length);finish(n===ans.length,`<p style="margin:0">${n} trou${n>1?'s':''} juste${n>1?'s':''} sur ${ans.length}.</p>`)}
  if(q.t==='redac'){const raw=$('#ta').value;if(norm(raw).length<3){$('#ta').focus();return}
   const cl=clauses(raw),hit=q.k.map(g=>grpHit(cl,g)),n=hit.filter(Boolean).length;$('#ta').disabled=true;$$('#val').forEach(b=>b.remove());
@@ -1030,9 +1084,11 @@ function modesCard(){return `<div class="modes">
 
 /* ---------- passage du cours lié à la question ---------- */
 const STOP=new Set('ide dans avec pour sans entre leurs selon toute toutes chaque cette celle comme quand quel quelle quels quelles avant apres plus moins tres elles elle ils doit faut peut sont etre avoir fait faire votre vous patient patiente aide soignant reponse exact piege vrai faux trouve intrus parmi suivants suivantes'.split(' '));
+/* q.hl = extrait exact de la fiche à surligner dans le passage */
+const surligne=(q,b)=>q.hl?b.replace(q.hl,m=>`<mark>${m}</mark>`):b;
 function passage(it){const s=D[it.sid];if(!s)return'';const q=it.q;
  // lien explicite (q.lk = "système|titre de la fiche") quand la question relève d'un autre système
- if(q.lk){const [ls,lh]=q.lk.split('|'),f=D[ls]&&[...D[ls].cours,...D[ls].patho,...(D[ls].role?[{h:"Le rôle de l'AS",b:D[ls].role}]:[])].find(x=>x.h===lh);if(f)return `<details class="acc" style="margin-top:10px"><summary>Revoir le passage du cours : ${f.h}</summary><div>${f.b}</div></details>`;console.error('lk introuvable',q.id,q.lk)}
+ if(q.lk){const [ls,lh]=q.lk.split('|'),f=D[ls]&&[...D[ls].cours,...D[ls].patho,...(D[ls].role?[{h:"Le rôle de l'AS",b:D[ls].role}]:[])].find(x=>x.h===lh);if(f)return `<details class="acc" style="margin-top:10px"><summary>Revoir le passage du cours : ${f.h}</summary><div>${surligne(q,f.b)}</div></details>`;console.error('lk introuvable',q.id,q.lk)}
  // seules les bonnes réponses d'un QCM orientent vers le cours (une mauvaise option, ex. « asthme », ne doit pas l'emporter) ; les sigles courts (OAP, AVC, BPCO) comptent
  const good=q.t==='qcm'?[q.o[q.a]]:q.t==='multi'?(q.a||[]).map(i=>q.o[i]):(q.o||[]);
  const raw=[q.q,good.join(' '),q.e||'',q.m||'',(q.k||[]).map(g=>g[0]).join(' ')].join(' ');
@@ -1040,7 +1096,7 @@ function passage(it){const s=D[it.sid];if(!s)return'';const q=it.q;
  const has=(w,x)=>w.length>=5?x.includes(w):new RegExp('(^|[^a-z0-9])'+w+'([^a-z0-9]|$)').test(x);
  const secs=[...s.cours.map(c=>({h:c.h,b:c.b})),...s.patho.map(c=>({h:c.h,b:c.b})),...(s.role?[{h:"Le rôle de l'AS",b:s.role}]:[])];if(!secs.length||!words.length)return'';
  let best=null,bs=0;secs.forEach(x=>{const t=norm(x.h+' '+x.b.replace(/<[^>]+>/g,' '));const sc=words.filter(w=>has(w,t)).length+(words.some(w=>has(w,norm(x.h)))?2:0);if(sc>bs){bs=sc;best=x}});
- return best&&bs>=2?`<details class="acc" style="margin-top:10px"><summary>Revoir le passage du cours : ${best.h}</summary><div>${best.b}</div></details>`:''}
+ return best&&bs>=2?`<details class="acc" style="margin-top:10px"><summary>Revoir le passage du cours : ${best.h}</summary><div>${surligne(q,best.b)}</div></details>`:''}
 
 /* ---------- examen blanc chronométré ---------- */
 let TICK=0;
@@ -1083,7 +1139,7 @@ applyPrefs();
 /* ---------- nouveautés (une fois par mise à jour) ---------- */
 try{const r=JSON.parse(sessionStorage.getItem('ifas-reopen')||'null');if(r){sessionStorage.removeItem('ifas-reopen');setTimeout(()=>{if(r.cur)openSys(r.cur,r.tab);if(r.view&&r.view!=='front')setView(r.view)},50)}}catch(e){}
 setTimeout(()=>{if(view==='front'&&!OQ)setView('3d')});
-const PATCH='2026-12-18';
+const PATCH='2026-12-26';
 /* ---- signalement d'une question ---- */
 let RDB=null,RUID=null;
 (async()=>{try{const c=window.claude;if(!c||!c.use)return;const [d,u]=await Promise.all([c.use('db'),c.use('user')]);if(!d||!u)return;const id=await u.id();const w=u.can?await u.can('data.write'):null;if(id&&w!==false){RDB=d;RUID=id}}catch(e){}})();

@@ -91,6 +91,14 @@ if('serviceWorker' in navigator)addEventListener('load',function(){navigator.ser
 $h = Remplacer $h '</body>' $pied 'balise </body>'
 Ecrire $idx $h
 
+# Modules three.js utilisés par le site : chacun doit exister dans vendor/ (sinon le corps 3D casse)
+foreach ($f in Get-ChildItem -Path $Depot -File -Filter '*.js') {
+  foreach ($m in [regex]::Matches((Lire $f.FullName), "from\s+['""]three/addons/([^'""]+)['""]")) {
+    $mod = 'vendor/three/examples/jsm/' + $m.Groups[1].Value
+    if (-not (Test-Path (Join-Path $Depot $mod))) { Stop-Erreur "$($f.Name) utilise $mod, absent de la copie : ajoute-le depuis three.js $THREE_VERSION." }
+  }
+}
+
 # Prénom retiré des commentaires du code
 foreach ($f in Get-ChildItem -Path $Depot -File -Filter '*.js') {
   $t = Lire $f.FullName
