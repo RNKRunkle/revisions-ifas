@@ -269,6 +269,29 @@ details.acc summary::-webkit-details-marker{display:none}
 details.acc summary::after{content:"";width:9px;height:9px;border-right:2px solid var(--soft);border-bottom:2px solid var(--soft);transform:rotate(45deg);flex:none;margin-right:4px;transition:transform .2s}
 details.acc[open] summary::after{transform:rotate(-135deg)}
 details.acc>div{padding:0 16px 12px}
+/* présentation des cours : sommaire, fiche aérée, Me tester */
+.som{list-style:none;margin:0!important;padding:0!important}.som li{margin:0!important}.som li+li{border-top:1px solid var(--line)}
+.som button{width:100%;border:0;background:none;text-align:left;padding:12px 2px;min-height:56px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;line-height:1.3;cursor:pointer}
+.som button:hover b{color:var(--brand)}.som span{font-size:14px;color:var(--soft);white-space:nowrap}.som .lu{color:var(--ok);font-weight:600}
+.fbar{position:sticky;top:0;z-index:3;background:var(--paper);border-bottom:1px solid var(--line);padding:4px 0;display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:15px;color:var(--soft)}
+.fbar button{border:0;background:none;min-height:44px;padding:4px 0;color:var(--brand);font-weight:600;cursor:pointer}
+.plan{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:3px;margin:0 -3px 12px}.plan::-webkit-scrollbar{display:none}
+.plan button{flex:none;border:1px solid var(--line);background:var(--chip);border-radius:999px;min-height:44px;padding:4px 14px;font-size:15px;cursor:pointer}.plan button:hover{border-color:var(--ink)}
+.tst{display:flex;align-items:center;gap:12px;margin:0 0 18px}.tst .btn{flex:1}.tst span{font-size:15px;color:var(--soft)}
+.fnav{display:grid;gap:8px}
+.pane.aer{scroll-margin-top:64px}.aer h3,.aer h3:first-child{font-size:27px;margin:0 0 14px;outline:none}
+.aer section{scroll-margin-top:64px}.aer section+section{margin-top:30px}
+.aer section>h4{margin:0 0 16px;padding:11px 14px;border-radius:10px;background:color-mix(in srgb,var(--sc) 24%,var(--paper));font-size:19px}
+.aer p{margin:0;line-height:1.6}.aer p+p{margin-top:10px}
+.aer .its{margin:0;padding:0;list-style:none}.aer .its>li{margin:0}
+.aer ol.its{counter-reset:n}.aer ol.its>li{counter-increment:n;padding-left:32px;position:relative}.aer ol.its>li::before{content:counter(n);position:absolute;left:2px;font-weight:600;color:var(--brand)}
+.aer .it{padding:14px 0}.aer .its>.it+.it{border-top:1px solid var(--line)}.aer section>.it:first-child,.aer h4+.it,.aer h4+.its>.it:first-child,.aer section>.its:first-child>.it:first-child{padding-top:0}
+.aer .t{font-weight:600;font-size:18px;line-height:1.3;color:var(--brand);margin-bottom:4px}.aer .t::first-letter,.aer .d>p:first-child::first-letter{text-transform:uppercase}
+.aer .it ul{margin:8px 0 0;padding-left:1.15em}.aer .it ul li{margin:5px 0;line-height:1.5}.ess{border:2px solid var(--sc);border-radius:14px;padding:16px;margin:0 0 26px}.aer .ess h4{margin:0 0 8px;font-size:19px}.aer .ess ul{margin:0;padding-left:1.15em}.aer .ess li{margin:7px 0;line-height:1.5}.aer .key{padding:16px}.aer .hcb>.badge{margin-bottom:6px}.aer .hcs{margin-top:10px}
+.aer .vals{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;border:0;margin:12px 0}
+.aer .val,.aer .val:first-child{display:block;border:0;background:var(--chip);border-radius:12px;padding:12px 14px}.aer .val b{font-size:20px;white-space:normal}.aer .val span{display:block;text-align:left;font-size:16px}.aer .val span[hidden],.aer .d[hidden]{display:none}
+.voir{display:block;width:100%;margin-top:6px;border:1.5px dashed var(--sc);background:var(--paper);border-radius:10px;min-height:48px;padding:8px 14px;text-align:left;color:var(--soft);font-size:16px;cursor:pointer}.voir:hover{border-color:var(--brand);color:var(--brand)}
+.lecture .hl{display:none}
 .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .types{display:flex;flex-wrap:wrap;gap:8px}
 .tchip{border:1px solid var(--line);background:var(--paper);border-radius:999px;min-height:40px;padding:6px 14px;cursor:pointer;font-weight:500;font-size:14px}
@@ -467,8 +490,17 @@ table.cdar col.c1{width:20%}table.cdar col.c2{width:22%}table.cdar col.c3{width:
 </section>
 <dialog id="patch" aria-labelledby="patchH">
  <form method="dialog" class="pn">
-  <p class="pn-date">Mise à jour du 26 décembre 2026</p>
+  <p class="pn-date">Mise à jour du 27 décembre 2026</p>
   <h2 id="patchH" tabindex="-1">Quoi de neuf ?</h2>
+  <h3>Des cours plus lisibles</h3>
+  <ul style="margin:6px 0 10px;padding-left:20px">
+   <li><b>Une fiche à la fois :</b> chaque système s'ouvre sur un sommaire, avec le temps de lecture et les fiches déjà lues.</li>
+   <li><b>Des blocs aérés :</b> le mot important est seul sur sa ligne, l'explication est dessous.</li>
+   <li><b>Me tester :</b> cache les explications d'une fiche. Récite, puis touche « Voir la réponse ».</li>
+  </ul>
+  <p class="pn-note">Les fiches sont complétées d'après les cours, avec « L'essentiel » en haut. Les fiches marquées « Lue » restent sur cet appareil : elles ne sont pas dans le code de sauvegarde.</p>
+  <hr style="border:0;border-top:1px solid var(--line);margin:22px 0 14px">
+  <p class="pn-date">Mise à jour précédente : 26 décembre 2026</p>
   <h3>Un code de sauvegarde beaucoup plus court</h3>
   <p class="pn-note">Sur l'accueil, « Sauvegarder ou restaurer ma progression » donne maintenant un code 15 à 40 fois plus court. Tes anciens codes marchent toujours.</p>
   <hr style="border:0;border-top:1px solid var(--line);margin:22px 0 14px">
@@ -677,7 +709,7 @@ table.cdar col.c1{width:20%}table.cdar col.c2{width:22%}table.cdar col.c3{width:
 <footer id="foot">Contenu construit à partir de tes cours (IFAS CHU de Poitiers). Ta progression et tes erreurs restent dans ce navigateur : pense à copier ton code de sauvegarde. <button class="linkbtn" id="openPatch">Voir les nouveautés</button></footer>
 
 <script type="importmap">{"imports":{"three":"./vendor/three/three.module.min.js","three/addons/":"./vendor/three/examples/jsm/"}}</script><script src="atlas-data.js"></script><script src="anat.js"></script>
-<script src="data.js"></script><script src="lexique.js"></script><script src="cours-liste.js"></script>
+<script src="data.js"></script><script src="fiches-completes.js"></script><script src="lexique.js"></script><script src="cours-liste.js"></script>
 <script>
 {
 const D=window.IFAS||{},ids=Object.keys(D),$=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -700,7 +732,7 @@ if(hadData&&(!saved.v||saved.v<3))migrate();
 ['last','seen','box','casd'].forEach(k=>{if(!st[k]||typeof st[k]!=='object')st[k]={}});
 st.err=(st.err||[]).filter(k=>IX[k]);if(!Array.isArray(st.types)||!st.types.length)st.types=Object.keys(TYPES);
 const done=id=>(st.last[id]||0)>=70;
-const ADDED={soins:142,digestif:20,respiratoire:27,peau:19,nerveux:32,endocrinien:11,locomoteur:34,cardio:5,urinaire:13};/* questions ajoutées les 4, 6, 8, 10, 12, 15 et 16 décembre, pour ceux qui ont validé avant (18 décembre : +9 soins, +9 peau) */
+const ADDED={soins:142,digestif:20,respiratoire:27,peau:21,nerveux:30,endocrinien:11,locomoteur:34,cardio:5,urinaire:13};/* questions ajoutées les 4, 6, 8, 10, 12, 15 et 16 décembre, pour ceux qui ont validé avant (18 décembre : +9 soins, +9 peau) */
 const newQ=id=>{if(st.last[id]==null)return 0;const base=(st.lastN||{})[id]!=null?st.lastN[id]:D[id].quiz.length-(ADDED[id]||0);return Math.max(0,D[id].quiz.length-base)};
 const newBadge=id=>{const n=newQ(id);return n?` <span class="newq">+${n} nouvelle${n>1?'s':''}</span>`:''};
 const shuf=(a,r=Math.random)=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=r()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -862,8 +894,8 @@ function dec(t){t=t.replace(/\s+/g,'');if(!t.startsWith('IFAS2.'))return JSON.pa
    if(b)o.box[id]=b;if(sd)o.seen[id]=sd;if(er)o.err.push(id)}}
  return o}
 
-function openSys(id,t,focusH){AT=null;document.body.classList.remove('is-home');stopOrg();clearInterval(TICK);cur=id;tab=t||'cours';S=null;light(id);if(view==='3d')go3d();zoomTo(view==='front'?Z[id]:[0,0,520,900]);progress();renderSys();
- if(innerWidth<=900&&!focusH)$('.plate').scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});if(focusH)setTimeout(()=>{const el=[...book.querySelectorAll('h3,summary')].find(x=>x.textContent.trim().startsWith(focusH));if(!el)return;const d=el.closest('details');if(d)d.open=true;el.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'})},reduce?0:420)}
+function openSys(id,t,focusH){AT=null;document.body.classList.remove('is-home');stopOrg();clearInterval(TICK);cur=id;tab=t||'cours';S=null;TST=false;FI=null;if(focusH&&D[id][tab]&&D[id][tab].findIndex){const i=D[id][tab].findIndex(x=>x.h.trim().startsWith(focusH));FI=i<0?null:i}light(id);if(view==='3d')go3d();zoomTo(view==='front'?Z[id]:[0,0,520,900]);progress();renderSys();
+ if(innerWidth<=900&&!focusH)$('.plate').scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});if(focusH)setTimeout(()=>{const el=book.querySelector('.pane');if(!el)return;el.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'})},reduce?0:420)}
 
 /* ---------- ateliers : tableau de synthèse clinique (CDAR) ---------- */
 let AT=null;
@@ -920,12 +952,66 @@ function atClick(t){
    else if(kind==='res'){if(it.ok){tot++;if(v)ok++}}
    else{tot++;if(!!v===!!it.ok)ok++}});
   AT.last=ok;AT.lastTot=tot;AT.pts+=ok;AT.tot+=tot;AT.checked=true;atPaint();const f=$('#atl .fb');if(f){f.setAttribute('tabindex','-1');f.focus({preventScroll:true});f.scrollIntoView({behavior:reduce?'auto':'smooth',block:'nearest'})}}}
+/* ---------- présentation des fiches : le HTML du cours entre, des blocs aérés sortent, sans changer un mot ---------- */
+let FI=null,TST=false;/* fiche ouverte (null = sommaire), mode Me tester */
+const LUS=(()=>{try{return new Set(JSON.parse(localStorage.getItem('ifas-lues')||'[]'))}catch(e){return new Set()}})();
+const cleLu=(f,t=tab)=>cur+'|'+t+'|'+f.h;
+const brut=e=>e.innerHTML.replace(/&nbsp;/g,'\u00a0');
+function phrases(html){const out=[],n=(s,r)=>(s.match(r)||[]).length;let c='';
+ for(const p of html.split(/(?<=[.!?](?:<\/b>)?)\s+(?=(?:<b>)?[A-ZÀÂÉÈÊÎÔÛÇŒ])/)){c=c?c+' '+p:p;
+  const ouvert=n(c,/\(/g)>n(c,/\)/g)||n(c,/«/g)>n(c,/»/g)||n(c,/<\w/g)-n(c,/<br/g)>n(c,/<\//g)||n(c,/</g)!==n(c,/>/g)||/(^|[\s(>])(M|Dr|Pr|Mme|ex|p|cf|art)\.$/.test(c);
+  if(!ouvert){out.push(c);c=''}}
+ if(c)out.push(c);return out}
+/* « mot : explication » → [mot, explication] ; une phrase conjuguée n'est pas un titre */
+const VERBE=/(?<!\p{L})(est|sont|fait|font|peut|peuvent|doit|doivent|suffit|appuie|a|ont|ne)(?![\p{L}−+])/iu;
+function terme(h){let m,r=null;
+ if(m=h.match(/^\s*<b>([^<:]{2,70}?)\s*<\/b>((?:\s*\([^()<:]*\))?)\s*:\s*([\s\S]+)$/))r=[m[1]+m[2],m[3]];
+ else if(m=h.match(/^\s*<b>([^<:]{2,70}?)\s*:\s*<\/b>\s*([\s\S]+)$/))r=[m[1],m[2]];
+ else if(m=h.match(/^\s*<b>([^<:]{2,70}?)\s*:\s*([^<]+)<\/b>([\s\S]*)$/))r=[m[1],'<b>'+m[2]+'</b>'+m[3]];
+ else if(m=h.match(/^\s*([^<:.;()]{2,50}?)\s*:\s+([\s\S]+)$/))r=[m[1],m[2]];
+ return r&&!VERBE.test(r[0])?r:null}
+const lignes=h=>phrases(h).map(p=>`<p>${p}</p>`).join('');
+function bloc(h,tag){const t=terme(h);return t?`<${tag} class="it"><div class="t">${t[0]}</div><div class="d">${lignes(t[1])}</div></${tag}>`:`<${tag} class="it">${lignes(h)}</${tag}>`}
+/* une puce peut finir par une sous-liste : elle reste avec son explication */
+function itemListe(li){const l=li.lastElementChild;if(!li.querySelector('ul,ol,p,div'))return bloc(brut(li),'li');
+ if(!l||!/^[UO]L$/.test(l.tagName)||li.querySelectorAll('ul,ol,p,div').length>1)return `<li class="it">${li.innerHTML}</li>`;
+ const c=li.cloneNode(true);c.lastElementChild.remove();const h=brut(c).trim(),q=h.match(/^(?:<b>)?([^<:]{2,60}?)(?:<\/b>)?\s*:$/),t=terme(h)||(q&&!VERBE.test(q[1])?[q[1],'']:null);
+ return t?`<li class="it"><div class="t">${t[0]}</div><div class="d">${lignes(t[1])}${l.outerHTML}</div></li>`:`<li class="it">${lignes(h)}${l.outerHTML}</li>`}
+function noeud(e){if(e.nodeType===3)return e.textContent.trim()?`<p>${e.textContent}</p>`:'';if(e.nodeType!==1)return'';
+ const g=e.tagName.toLowerCase();
+ if((g==='ul'||g==='ol')&&!e.className)return `<${g} class="its">${[...e.children].map(li=>itemListe(li)).join('')}</${g}>`;
+ if(g==='p'&&!e.className)return bloc(brut(e),'div');
+ if(g==='div'&&e.className==='hcb')return `<div class="hcb">${[...e.childNodes].map(noeud).join('')}</div>`;
+ if(g==='div'&&e.className==='key'&&!e.querySelector('p,ul,ol,div,h4'))return `<div class="key">${lignes(brut(e))}</div>`;
+ return e.outerHTML}
+function aere(html){const b=document.createElement('template');
+ b.innerHTML=html.replace(/ ([;:!?»])/g,'\u00a0$1').replace(/« /g,'«\u00a0').replace(/(\d) (°C|%|min|h|cm|mL|L)(?![\wé])/g,'$1\u00a0$2');
+ const S=[{h:'',b:''}];for(const e of b.content.childNodes)if(e.tagName==='H4')S.push({h:e.innerHTML,b:''});else S[S.length-1].b+=noeud(e);
+ return S.filter(s=>s.h||s.b)}
+const CACHE='.pane .d,.pane .val span';
+function ficheHTML(f){const S=aere(f.b),T=S.filter(s=>s.h),n=S.reduce((x,s)=>x+(s.b.match(/class="(d|val)"/g)||[]).length,0);let i=0;
+ return `<h3 tabindex="-1">${f.h}</h3><div class="hl">${T.length>1?`<div class="plan" role="group" aria-label="Parties de la fiche">${T.map((s,k)=>`<button data-sec="${k}">${s.h}</button>`).join('')}</div>`:''}${n>2?`<div class="tst"><button class="btn${TST?' alt':''}" data-tst>${TST?'Revenir à la lecture':'Me tester sur cette fiche'}</button>${TST?'<span id="tstN" aria-live="polite"></span>':''}</div>`:''}</div>`+
+  (f.e&&f.e.length&&!TST?`<div class="ess"><h4>L'essentiel</h4><ul>${f.e.map(x=>`<li>${x}</li>`).join('')}</ul></div>`:'')+
+  S.map(s=>`<section${s.h?` data-s="${i++}"`:''}>${s.h?`<h4>${s.h}</h4>`:''}${s.b}</section>`).join('')}
+function sommaire(L){const n=L.filter(f=>LUS.has(cleLu(f))).length,min=f=>Math.max(1,Math.round(f.b.replace(/<[^>]+>/g,' ').split(/\s+/).length/200));
+ return `<p>${L.length} fiches${n?`, ${n} lue${n>1?'s':''}`:''}. Ouvre celle que tu veux réviser.</p><ol class="som">${L.map((f,i)=>`<li><button data-fi="${i}"><b>${f.h}</b>${LUS.has(cleLu(f))?'<span class="lu">Lue</span>':`<span>${min(f)} min</span>`}</button></li>`).join('')}</ol>`}
+function compteTest(){const e=$('#tstN');if(e)e.textContent=`${$$(CACHE).filter(x=>!x.hidden).length} sur ${$$(CACHE).length} vues`}
+function cache(){for(const d of $$(CACHE)){d.hidden=true;const b=document.createElement('button');b.type='button';b.className='voir hl';b.textContent='Voir la réponse';d.before(b)}compteTest()}
+function versFiche(){const p=$('.pane'),h=p&&p.querySelector('h3');if(h)h.focus({preventScroll:true});if(p)p.scrollIntoView({behavior:'auto',block:'start'})}
+function ficheClic(t){const d=t.dataset;
+ if(t.matches('.voir')){const x=t.nextElementSibling;x.hidden=false;x.tabIndex=-1;t.remove();x.focus({preventScroll:true});compteTest();return true}
+ if(d.sec!==undefined){const s=$(`.pane section[data-s="${d.sec}"]`);if(s)s.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});return true}
+ if(d.tst!==undefined){TST=!TST;renderSys();const b=$('[data-tst]');if(b)b.focus({preventScroll:true});return true}
+ if(d.lu!==undefined&&FI!==null&&D[cur][tab][FI]){LUS.add(cleLu(D[cur][tab][FI]));try{localStorage.setItem('ifas-lues',JSON.stringify([...LUS]))}catch(e){}}
+ if(d.fi!==undefined||d.lu){FI=+(d.fi??d.lu);TST=false;renderSys();versFiche();return true}
+ if(d.som!==undefined){const i=FI;FI=null;TST=false;renderSys();const b=$(`[data-fi="${i}"]`);if(b){b.focus({preventScroll:true});b.scrollIntoView({behavior:'auto',block:'center'})}return true}
+ return false}
 function renderSys(){const s=D[cur],tabs=[['cours','Le cours'],...(s.patho.length?[['patho','Maladies']]:[]),['role',"Rôle de l'AS"],['quiz',"S'entraîner"],...(s.ateliers?[['atelier','Tableau de synthèse']]:[])];
  let body='';
  if(tab==='atelier')body='<div id="atl">'+atHTML()+'</div>';
- if(tab==='cours')body=s.cours.map(c=>`<h3>${c.h}</h3>${c.b}`).join('');
- if(tab==='patho')body=`<p>${s.patho.length} fiches. Ouvre-les une par une :</p>`+s.patho.map((p,i)=>`<details class="acc"${i?'':' open'}><summary>${p.h}</summary><div>${p.b}</div></details>`).join('');
- if(tab==='role')body=`<h3>Ce que fait l'aide-soignant</h3>${s.role}`;
+ const L=tab==='cours'||tab==='patho'?s[tab]:null,seul=L&&L.length===1;if(L&&(seul||FI>=L.length))FI=seul?0:null;const f=L&&FI!==null?L[FI]:null;
+ if(L)body=f?ficheHTML(f):sommaire(L);
+ if(tab==='role')body=ficheHTML({h:"Ce que fait l'aide-soignant",b:s.role});
  if(tab==='quiz'){const c={};s.quiz.forEach(q=>c[q.t]=(c[q.t]||0)+1);
   const dn=dailyDone(cur),ds=daily(cur),due=ds.filter(k=>st.box[k]&&st.box[k].due<=today()).length,nn=ds.filter(k=>!st.seen[k]).length;
   body=`<h3>Série du jour : ${ds.length} questions</h3><p>Renouvelée chaque jour à minuit. Aujourd'hui : ${due?`<b>${due}</b> à revoir, `:''}<b>${nn}</b> jamais vue${nn>1?'s':''}, le reste parmi celles qui reviennent bientôt.${dn!=null?` <b>Faite aujourd'hui : ${dn} %.</b>`:''}</p>
@@ -936,8 +1022,8 @@ function renderSys(){const s=D[cur],tabs=[['cours','Le cours'],...(s.patho.lengt
  const next=tabs[tabs.findIndex(x=>x[0]===tab)+1];
  paint(`<h2 class="sysh"><i style="background:${s.c}" aria-hidden="true"></i>${s.n}${done(cur)?' <span class="badge" style="color:var(--ok);border-color:var(--ok)">Validé<svg class="ck" viewBox="0 0 12 10" aria-hidden="true"><path d="M1.5 5.5 L4.5 8.5 L10.5 1.5"/></svg></span>':''}</h2><p class="lead">${s.intro}</p>
  <div class="tabs" role="tablist" style="--sc:${s.c}">${tabs.map(([k,l])=>`<button class="tab" role="tab" aria-selected="${tab===k}" data-tab="${k}">${l}</button>`).join('')}</div>
- ${P.tts?'<div class="row"><button class="btn alt" data-say="pane">Écouter cette fiche</button></div>':''}<div class="pane">${body}</div>
- <div class="row"><button class="btn alt" data-home>← Accueil</button>${next?`<button class="btn" data-tab="${next[0]}">${next[1]} →</button>`:''}</div>`);const at=$('.tab[aria-selected=true]');if(at&&at.parentNode.scrollWidth>at.parentNode.clientWidth)at.parentNode.scrollLeft=at.offsetLeft-at.parentNode.offsetLeft-24}
+ ${P.tts?`<div class="row"><button class="btn alt" data-say="pane">${L&&!f?'Écouter le sommaire':'Écouter cette fiche'}</button></div>`:''}${f&&!seul?`<div class="fbar" style="margin-top:8px"><button data-som>Toutes les fiches</button><span>${FI+1} sur ${L.length}</span></div>`:''}<div class="pane${f||tab==='role'?' aer':''}" style="--sc:${s.c}">${body}</div>
+ ${f&&!seul?`<div class="fnav">${FI<L.length-1?`<button class="btn" data-lu="${FI+1}">Fiche suivante : ${L[FI+1].h}</button>`:next?`<button class="btn" data-lu data-tab="${next[0]}">${next[1]} →</button>`:''}<button class="btn alt" data-lu data-som>Toutes les fiches</button></div>`:`<div class="row"><button class="btn alt" data-home>← Accueil</button>${next?`<button class="btn" data-tab="${next[0]}">${next[1]} →</button>`:''}</div>`}`);if(TST)cache();const at=$('.tab[aria-selected=true]');if(at&&at.parentNode.scrollWidth>at.parentNode.clientWidth)at.parentNode.scrollLeft=at.offsetLeft-at.parentNode.offsetLeft-24}
 
 /* ---------- quiz ---------- */
 function start(list,title,o={}){document.body.classList.remove('is-home');list=list.filter(Boolean);
@@ -1007,7 +1093,8 @@ document.addEventListener('click',e=>{const t=e.target.closest('button,[data-ope
  if(t.matches('.opt'))return choose(t);
  if(t.dataset.grade)return grade(t.dataset.grade);
  if(t.dataset.open)return openSys(t.dataset.open,t.dataset.t);
- if(t.dataset.tab){tab=t.dataset.tab;renderSys();book.scrollIntoView({behavior:reduce?'auto':'smooth',block:'nearest'});return}
+ if(ficheClic(t))return;
+ if(t.dataset.tab){tab=t.dataset.tab;FI=null;TST=false;renderSys();book.scrollIntoView({behavior:reduce?'auto':'smooth',block:'nearest'});return}
  if(t.dataset.mix)return mix(+t.dataset.mix);
  if(t.dataset.full){const s=t.dataset.full;return start(D[s].quiz.map(q=>item(q.id)),D[s].n+' : toutes les questions',{sid:s,full:s})}
  if(t.dataset.cas){const c=D[cur].cas.find(x=>x.id===t.dataset.cas);return start(c.q.map(q=>item(q.id)),'Situation clinique',{sid:cur,cas:c.id,ordered:true})}
@@ -1042,7 +1129,7 @@ function prefClick(t){const g=t.closest('[data-pref]');
  if(t.dataset.tog){const k=t.dataset.tog;P[k]=P[k]?0:1;if(k==='tts'&&!P.tts)try{speechSynthesis.cancel()}catch(e){}}
  applyPrefs();if(S&&!S.state?.answered&&t.dataset.tog==='tts')drawQ();else if(!S&&cur)renderSys();else if(!S&&!OQ)home()}
 function say(w){try{speechSynthesis.cancel();let txt='';
- if(w==='pane')txt=$('.pane').innerText;
+ if(w==='pane'){book.classList.add('lecture');txt=$('.pane').innerText;book.classList.remove('lecture')}
  if(w==='q'){const it=S.list[S.i],q=it.q,clean=x=>x.replace(/<[^>]+>/g,'').replace(/\s*([?.!:])\s*$/,'$1'),shown=[...book.querySelectorAll('.opt[data-a],.opt[data-m]')].map(b=>b.innerText.trim());txt=(it.cas?clean(it.cas.v)+' ':'')+clean(q.q.replace(/\[\[(.+?)\]\]/g,'blanc'))+(shown.length?' Propositions, dans l\'ordre affiché : '+shown.join(' ; ')+'.':'')+(q.t==='vf'?' Vrai ou faux ?':'')}
  const u=new SpeechSynthesisUtterance(txt);u.lang='fr-FR';u.rate=.95;speechSynthesis.speak(u)}catch(e){}}
 
@@ -1139,7 +1226,7 @@ applyPrefs();
 /* ---------- nouveautés (une fois par mise à jour) ---------- */
 try{const r=JSON.parse(sessionStorage.getItem('ifas-reopen')||'null');if(r){sessionStorage.removeItem('ifas-reopen');setTimeout(()=>{if(r.cur)openSys(r.cur,r.tab);if(r.view&&r.view!=='front')setView(r.view)},50)}}catch(e){}
 setTimeout(()=>{if(view==='front'&&!OQ)setView('3d')});
-const PATCH='2026-12-26';
+const PATCH='2026-12-27';
 /* ---- signalement d'une question ---- */
 let RDB=null,RUID=null;
 (async()=>{try{const c=window.claude;if(!c||!c.use)return;const [d,u]=await Promise.all([c.use('db'),c.use('user')]);if(!d||!u)return;const id=await u.id();const w=u.can?await u.can('data.write'):null;if(id&&w!==false){RDB=d;RUID=id}}catch(e){}})();
