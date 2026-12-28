@@ -894,8 +894,8 @@ function dec(t){t=t.replace(/\s+/g,'');if(!t.startsWith('IFAS2.'))return JSON.pa
    if(b)o.box[id]=b;if(sd)o.seen[id]=sd;if(er)o.err.push(id)}}
  return o}
 
-function openSys(id,t,focusH){AT=null;document.body.classList.remove('is-home');stopOrg();clearInterval(TICK);cur=id;tab=t||'cours';S=null;TST=false;FI=null;if(focusH&&D[id][tab]&&D[id][tab].findIndex){const i=D[id][tab].findIndex(x=>x.h.trim().startsWith(focusH));FI=i<0?null:i}light(id);if(view==='3d')go3d();zoomTo(view==='front'?Z[id]:[0,0,520,900]);progress();renderSys();
- if(innerWidth<=900&&!focusH)$('.plate').scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});if(focusH)setTimeout(()=>{const el=book.querySelector('.pane');if(!el)return;el.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'})},reduce?0:420)}
+function openSys(id,t,focusH){AT=null;document.body.classList.remove('is-home');stopOrg();clearInterval(TICK);cur=id;tab=t||'cours';S=null;TST=false;FI=null;if(focusH&&(tab==='cours'||tab==='patho')){const i=D[id][tab].findIndex(x=>x.h.trim().startsWith(focusH));FI=i<0?null:i}light(id);if(view==='3d')go3d();zoomTo(view==='front'?Z[id]:[0,0,520,900]);progress();renderSys();
+ if(innerWidth<=900&&!focusH)$('.plate').scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});if(focusH)setTimeout(()=>{const el=(tab==='quiz'&&[...book.querySelectorAll('.pane h3')].find(x=>x.textContent.startsWith(focusH)))||book.querySelector('.pane');if(!el)return;el.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'})},reduce?0:420)}
 
 /* ---------- ateliers : tableau de synthèse clinique (CDAR) ---------- */
 let AT=null;
